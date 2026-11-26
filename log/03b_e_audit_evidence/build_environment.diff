@@ -1,0 +1,391 @@
+2,5c2,20
+<   1) craype-x86-milan                 5) gpu/1.0                      9) python/3.11-24.1.0           13) cray-libsci/25.09.0        17) cmake/3.30.2
+<   2) libfabric/1.22.0                 6) sqs/2.0                     10) cray-dsmml/0.3.1             14) craype-accel-host          18) cray-hdf5-parallel/1.14.3.7
+<   3) craype-network-ofi               7) numba-cuda-580-patch        11) PrgEnv-intel/8.6.0 (prgenv)  15) craype/2.7.35       (c)    19) cray-netcdf-hdf5parallel/4.9.2.1
+<   4) xpmem/2.11.5-1.3_g73ade43320bc   8) conda/Miniforge3-25.11.0-1  12) intel/2025.3       (c)       16) cray-mpich/9.0.1    (mpi)  20) cray-parallel-netcdf/1.12.3.19
+---
+>   1) craype-x86-milan
+>   2) libfabric/2.3.1
+>   3) craype-network-ofi
+>   4) xpmem/2.11.5-1.3_g73ade43320bc
+>   5) gpu/1.0
+>   6) sqs/2.0
+>   7) conda/Miniforge3-26.9.4-1
+>   8) python/3.13-26.11.0
+>   9) cray-dsmml/0.3.1
+>  10) PrgEnv-intel/8.6.0               (prgenv)
+>  11) intel/2025.3                     (c)
+>  12) cray-libsci/25.09.0
+>  13) craype-accel-host
+>  14) craype/2.7.35                    (c)
+>  15) cray-mpich/9.0.1                 (mpi)
+>  16) cmake/3.30.2
+>  17) cray-hdf5-parallel/1.14.3.7
+>  18) cray-netcdf-hdf5parallel/4.9.2.1
+>  19) cray-parallel-netcdf/1.12.3.19
+14a30,31
+> KIRO_TELEMETRY_CLIENT_ID=57bae66d-a85d-46e1-98a0-aeecc96ecf2f
+> KIRO_CHAT_CLI_BIN_IDENTITY=unix:122:1363338350:213029352:1790384932747105361
+17c34
+< CONDA_SHLVL=2
+---
+> CONDA_SHLVL=1
+19d35
+< JUPYTERHUB_OAUTH_CLIENT_ALLOWED_SCOPES=[]
+22a39
+> LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:/opt/intel/oneapi/compiler/2025.3/opt/compiler/lib:/opt/intel/oneapi/compiler/2025.3/lib:/opt/cray/libfabric/2.3.1/lib64
+24,25d40
+< LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:/opt/intel/oneapi/compiler/2025.3/opt/compiler/lib:/opt/intel/oneapi/compiler/2025.3/lib:/opt/cray/libfabric/1.22.0/lib64
+< JUPYTERHUB_CLIENT_ID=jupyterhub-user-tianyihu-perlmutter-login-node-base
+27c42
+< CONDA_EXE=/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/bin/conda
+---
+> CONDA_EXE=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/conda
+30,31c45
+< PYTHONFAULTHANDLER=
+< _ModuleTable017_=e30sCnJlZl9jb3VudCA9IDEsCnN0YWNrRGVwdGggPSAxLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAibnVtYmEtY3VkYS01ODAtcGF0Y2giLAp3ViA9ICJNLip6ZmluYWwiLAp9LApweXRob24gPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvcHl0aG9uLzMuMTEtMjQuMS4wLmx1YSIsCmZ1bGxOYW1lID0gInB5dGhvbi8zLjExLTI0LjEuMCIsCmxvYWRPcmRlciA9IDksCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAicHl0aG9uLzMuMTEtMjQuMS4wIiwKd1YgPSAiMDAwMDAwMDAzLjAwMDAwMDAxMS4qemZpbmFsLS4wMDAwMDAwMjQuMDAwMDAwMDAxLip6ZmluYWwiLAp9LApzcXMgPSB7CmZu
+---
+> _ModuleTable017_=c3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJweXRob24vMy4xMy0yNi4xMS4wIiwKd1YgPSAiXjAwMDAwMDAzLjAwMDAwMDAxMy4qemZpbmFsLS4wMDAwMDAwMjYuMDAwMDAwMDExLip6ZmluYWwiLAp9LApzcXMgPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvc3FzLzIuMC5sdWEiLApmdWxsTmFtZSA9ICJzcXMvMi4wIiwKbG9hZE9yZGVyID0gNiwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJzcXMiLAp3ViA9ICIwMDAwMDAwMDIuKnpmaW5hbCIsCn0sCnhwbWVtID0gewpmbiA9ICIvb3B0L2NyYXkvbW9kdWxlZmlsZXMveHBtZW0vMi4xMS41LTEuM19nNzNhZGU0
+34,36c48,50
+< __LMOD_REF_COUNT_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/bin:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/bin:1;/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/bin:1;/opt/cray/pe/hdf5/1.14.3.7/bin:1;/global/common/software/nersc9/cmake/3.30.2/bin:1;/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/bin:1;/opt/cray/pe/mpich/9.0.1/bin:1;/opt/cray/pe/craype/2.7.35/bin:1;/opt/intel/oneapi/mkl/2025.3/bin:1;/opt/intel/oneapi/compiler/2025.3/bin:1;/global/homes/t/tianyihu/.local/bin:3;/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/bin:1;/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/condabin:1;/global/homes/t/tianyihu/.local/perlmutter/python-3.11/bin:1;/global/common/software/nersc9/jupyter/ex/26-08/nersc-utils:1;/opt/nersc/pe/bin:1;/global/common/software/nersc/bin:1;/global/common/software/nersc9/sqs/2.0/bin:1;/opt/cray/libfabric/1.22.0/bin:1;/usr/local/bin:1;/usr/bin:1;/bin:1;/usr/lib/mit/bin:1;/usr/lib/mit/sbin:1;/opt/cray/pe/bin:1
+< JUPYTER_SERVER_ROOT=/
+< _ModuleTable002_=cGkgPSAiY3JheS1tcGljaCIsCm5ldGNkZiA9ICJjcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwiLApwYXJhbGxlbF9uZXRjZGYgPSAiY3JheS1wYXJhbGxlbC1uZXRjZGYiLApwbmV0Y2RmID0gImNyYXktcGFyYWxsZWwtbmV0Y2RmIiwKfSwKbVQgPSB7ClsiUHJnRW52LWludGVsIl0gPSB7CmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvcmUvUHJnRW52LWludGVsLzguNi4wLmx1YSIsCmZ1bGxOYW1lID0gIlByZ0Vudi1pbnRlbC84LjYuMCIsCmxvYWRPcmRlciA9IDExLApwcm9wVCA9IHsKdHlwZV8gPSB7CnByZ2VudiA9IDEsCn0sCn0sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiUHJnRW52LWludGVsLzguNi4wIiwK
+---
+> __LMOD_REF_COUNT_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/bin:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/bin:1;/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/bin:1;/opt/cray/pe/hdf5/1.14.3.7/bin:1;/global/common/software/nersc9/cmake/3.30.2/bin:1;/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/bin:1;/opt/cray/pe/mpich/9.0.1/bin:1;/opt/cray/pe/craype/2.7.35/bin:1;/opt/intel/oneapi/mkl/2025.3/bin:1;/opt/intel/oneapi/compiler/2025.3/bin:1;/global/homes/t/tianyihu/.local/bin:3;/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/bin:1;/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/condabin:1;/global/homes/t/tianyihu/.local/perlmutter/python-3.13/26.11.0/bin:1;/opt/nersc/pe/bin:1;/global/common/software/nersc/bin:1;/global/common/software/nersc9/sqs/2.0/bin:1;/opt/cray/libfabric/2.3.1/bin:1;/usr/local/bin:1;/usr/bin:1;/bin:1;/usr/lib/mit/bin:1;/usr/lib/mit/sbin:1;/opt/cray/pe/bin:1
+> _ModuleTable002_=cGkgPSAiY3JheS1tcGljaCIsCm5ldGNkZiA9ICJjcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwiLApwYXJhbGxlbF9uZXRjZGYgPSAiY3JheS1wYXJhbGxlbC1uZXRjZGYiLApwbmV0Y2RmID0gImNyYXktcGFyYWxsZWwtbmV0Y2RmIiwKfSwKbVQgPSB7ClsiUHJnRW52LWludGVsIl0gPSB7CmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvcmUvUHJnRW52LWludGVsLzguNi4wLmx1YSIsCmZ1bGxOYW1lID0gIlByZ0Vudi1pbnRlbC84LjYuMCIsCmxvYWRPcmRlciA9IDEwLApwcm9wVCA9IHsKdHlwZV8gPSB7CnByZ2VudiA9IDEsCn0sCn0sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiUHJnRW52LWludGVsLzguNi4wIiwK
+> KIRO_LOCAL_SANDBOX_ROLLOUT_ENABLED=0
+39c53
+< SSH_CONNECTION=128.55.206.113 19786 128.55.64.40 22
+---
+> SSH_CONNECTION=128.55.64.10 56584 128.55.64.35 22
+42c56
+< LMOD_FAMILY_CONDA_ENV_VERSION=3.11-24.1.0
+---
+> LMOD_FAMILY_CONDA_ENV_VERSION=3.13-26.11.0
+46d59
+< JUPYTER_LOG_FILE=/global/homes/t/tianyihu/.jupyter-perlmutter.log
+68d80
+< TZ=America/Los_Angeles
+70c82,83
+< _ModuleTable019_=MDAwMi4wMDAwMDAwMTEuMDAwMDAwMDA1Lip6ZmluYWwtLjAwMDAwMDAwMS4wMDAwMDAwMDMuKl8uKmcuMDAwMDAwMDczLiphZGUuMDAwMDQzMzIwLipiYy4qemZpbmFsIiwKfSwKfSwKbXBhdGhBID0gewoiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvcGFyYWxsZWwtbmV0Y2RmL2NyYXktbXBpY2gvOC4wL2NyYXktcGFyYWxsZWwtbmV0Y2RmLzEuMTIuMyIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbmV0Y2RmLWhkZjVwYXJhbGxlbC9jcmF5LWhkZjUtcGFyYWxsZWwvMS4xNC4zL2NyYXktbmV0Y2RmLWhkZjVwYXJhbGxlbC80LjkuMiIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvaGRmNS1wYXJhbGxlbC9pbnRlbC8yMDIzLjIvb2ZpLzEu
+---
+> TZ=America/Los_Angeles
+> _ModuleTable019_=bGVzL25ldGNkZi1oZGY1cGFyYWxsZWwvY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuMy9jcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwvNC45LjIiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2hkZjUtcGFyYWxsZWwvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjAvY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuMyIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbXBpL2ludGVsLzIwMjMuMi9vZmkvMS4wL2NyYXktbXBpY2gvOC4wIgosICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb21uZXQvaW50ZWwvMjAyMy4yL29maS8xLjAiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbXBpbGVyL2ludGVsLzIwMjMuMiIK
+76c89
+< NERSC_FAMILY_CONDA_ENV_VERSION=3.11-24.1.0
+---
+> NERSC_FAMILY_CONDA_ENV_VERSION=3.13-26.11.0
+79c92
+< _ModuleTable008_=dHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXktbXBpY2gvOS4wLjEiLAp3ViA9ICIwMDAwMDAwMDkuMDAwMDAwMDAwLjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKWyJjcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwiXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL25ldGNkZi1oZGY1cGFyYWxsZWwvY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuMy9jcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwvNC45LjJcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9oZGY1LXBhcmFsbGVsL2ludGVsLzIwMjMuMi9vZmkvMS4wL2NyYXktbXBpY2gvOC4wL2NyYXktaGRmNS1w
+---
+> _ModuleTable008_=IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5LW1waWNoLzkuMC4xIiwKd1YgPSAiMDAwMDAwMDA5LjAwMDAwMDAwMC4wMDAwMDAwMDEuKnpmaW5hbCIsCn0sClsiY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsIl0gPSB7CmFjdGlvbkEgPSB7CiJwcmVwZW5kX3BhdGgoXCJNT0RVTEVQQVRIXCIsXCIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9uZXRjZGYtaGRmNXBhcmFsbGVsL2NyYXktaGRmNS1wYXJhbGxlbC8xLjE0LjMvY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsLzQuOS4yXCIpIiwKfSwKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvaGRmNS1wYXJhbGxlbC9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMC9jcmF5
+84,85c97,98
+< HOSTNAME=login31
+< NERSC_FAMILY_CONDA_VERSION=Miniforge3-25.11.0-1
+---
+> HOSTNAME=login26
+> NERSC_FAMILY_CONDA_VERSION=Miniforge3-26.9.4-1
+87c100
+< OLDPWD=/global/homes/t/tianyihu/E3SM_Hu/case_run/SOIL_project/NEON_ctrl
+---
+> OLDPWD=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc
+93a107
+> AGENT_CONTEXT_OUT=/tmp/agent-context-out-403634-1795600525069071155-toolu_bdrk_01JAMyFYFoFsnadBR83b9DMu.fifo
+95c109
+< GPG_TTY=/dev/pts/56
+---
+> GPG_TTY=/dev/pts/51
+101,102c115
+< _ModuleTable007_=bGlic2NpLzI1LjA5LjAiLAp3ViA9ICIwMDAwMDAwMjUuMDAwMDAwMDA5Lip6ZmluYWwiLAp9LApbImNyYXktbXBpY2giXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL21waS9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMFwiKSIsCn0sCmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbW5ldC9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzkuMC4xLmx1YSIsCmZ1bGxOYW1lID0gImNyYXktbXBpY2gvOS4wLjEiLApsb2FkT3JkZXIgPSAxNiwKcHJvcFQgPSB7CnR5cGVfID0gewptcGkgPSAxLAp9LAp9LApzdGFja0RlcHRoID0gMCwKc3Rh
+< JUPYTER_SERVER_URL=http://0.0.0.0:40285/user/tianyihu/perlmutter-login-node-base/
+---
+> _ModuleTable007_=ICJjcmF5LWxpYnNjaS8yNS4wOS4wIiwKd1YgPSAiMDAwMDAwMDI1LjAwMDAwMDAwOS4qemZpbmFsIiwKfSwKWyJjcmF5LW1waWNoIl0gPSB7CmFjdGlvbkEgPSB7CiJwcmVwZW5kX3BhdGgoXCJNT0RVTEVQQVRIXCIsXCIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9tcGkvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjBcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb21uZXQvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC85LjAuMS5sdWEiLApmdWxsTmFtZSA9ICJjcmF5LW1waWNoLzkuMC4xIiwKbG9hZE9yZGVyID0gMTUsCnByb3BUID0gewp0eXBlXyA9IHsKbXBpID0gMSwKfSwKfSwKc3RhY2tEZXB0aCA9
+104a118
+> KIRO_FEED_FILE=/global/homes/t/tianyihu/.local/share/kiro-cli/feed.json
+108c122
+< CONDA_PREFIX=/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311
+---
+> CONDA_PREFIX=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python
+119,120c133,134
+< __LMOD_REF_COUNT_LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:1;/opt/intel/oneapi/compiler/2025.3/opt/compiler/lib:1;/opt/intel/oneapi/compiler/2025.3/lib:1;/opt/cray/libfabric/1.22.0/lib64:1
+< __LMOD_REF_COUNT_PKG_CONFIG_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib/pkgconfig:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib/pkgconfig:1;/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib/pkgconfig:1;/opt/cray/pe/craype/2.7.35/pkg-config:1;/opt/intel/oneapi/mkl/2025.3/lib/pkgconfig:1;/opt/intel/oneapi/compiler/2025.3/lib/pkgconfig:1;/opt/cray/pe/dsmml/0.3.1/dsmml/lib/pkgconfig:1;/opt/cray/libfabric/1.22.0/lib64/pkgconfig:1
+---
+> __LMOD_REF_COUNT_LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:1;/opt/intel/oneapi/compiler/2025.3/opt/compiler/lib:1;/opt/intel/oneapi/compiler/2025.3/lib:1;/opt/cray/libfabric/2.3.1/lib64:1
+> __LMOD_REF_COUNT_PKG_CONFIG_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib/pkgconfig:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib/pkgconfig:1;/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib/pkgconfig:1;/opt/cray/pe/craype/2.7.35/pkg-config:1;/opt/intel/oneapi/mkl/2025.3/lib/pkgconfig:1;/opt/intel/oneapi/compiler/2025.3/lib/pkgconfig:1;/opt/cray/pe/dsmml/0.3.1/dsmml/lib/pkgconfig:1;/opt/cray/libfabric/2.3.1/lib64/pkgconfig:1
+123,124d136
+< JUPYTERHUB_OAUTH_ACCESS_SCOPES=["access:servers!server=tianyihu/perlmutter-login-node-base", "access:servers!user=tianyihu"]
+< JUPYTER_RUNTIME_DIR=/tmp/jupyter-runtime-afa233e7-bc71-415d-9656-963228dd3a28
+127c139
+< _ModuleTable015_=VEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbXBpbGVyL2ludGVsLzIwMjMuMlwiKSIsICJwcmVwZW5kX3BhdGgoXCJNT0RVTEVQQVRIXCIsXCIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb21uZXQvaW50ZWwvMjAyMy4yL29maS8xLjBcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb3JlL2ludGVsLzIwMjUuMy5sdWEiLApmdWxsTmFtZSA9ICJpbnRlbC8yMDI1LjMiLApsb2FkT3JkZXIgPSAxMiwKcHJvcFQgPSB7CnR5cGVfID0gewpjb21waWxlciA9IDEsCn0sCn0sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiaW50ZWwvMjAyNS4zIiwKd1YgPSAiMDAwMDAyMDI1LjAw
+---
+> _ModuleTable015_=TU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29tcGlsZXIvaW50ZWwvMjAyMy4yXCIpIiwgInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbW5ldC9pbnRlbC8yMDIzLjIvb2ZpLzEuMFwiKSIsCn0sCmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvcmUvaW50ZWwvMjAyNS4zLmx1YSIsCmZ1bGxOYW1lID0gImludGVsLzIwMjUuMyIsCmxvYWRPcmRlciA9IDExLApwcm9wVCA9IHsKdHlwZV8gPSB7CmNvbXBpbGVyID0gMSwKfSwKfSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJpbnRlbC8yMDI1LjMiLAp3ViA9ICIwMDAw
+129c141,142
+< _CONDA_EXE=/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/bin/conda
+---
+> GIT_EDITOR=true
+> _CONDA_EXE=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/conda
+132c145
+< _ModuleTable004_=YWRPcmRlciA9IDgsCnByb3BUID0ge30sCnJlZl9jb3VudCA9IDEsCnN0YWNrRGVwdGggPSAxLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY29uZGEiLAp3ViA9ICIqbWluaWZvcmdlLjAwMDAwMDAwMy4qemZpbmFsLS4wMDAwMDAwMjUuMDAwMDAwMDExLip6ZmluYWwtLjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKWyJjcmF5LWRzbW1sIl0gPSB7CmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvcmUvY3JheS1kc21tbC8wLjMuMS5sdWEiLApmdWxsTmFtZSA9ICJjcmF5LWRzbW1sLzAuMy4xIiwKbG9hZE9yZGVyID0gMTAsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAxLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheS1kc21tbCIs
+---
+> _ModuleTable004_=T3JkZXIgPSA3LApwcm9wVCA9IHt9LApyZWZfY291bnQgPSAxLApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNvbmRhIiwKd1YgPSAiKm1pbmlmb3JnZS4wMDAwMDAwMDMuKnpmaW5hbC0uMDAwMDAwMDI2LjAwMDAwMDAwOS4wMDAwMDAwMDQuKnpmaW5hbC0uMDAwMDAwMDAxLip6ZmluYWwiLAp9LApbImNyYXktZHNtbWwiXSA9IHsKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29yZS9jcmF5LWRzbW1sLzAuMy4xLmx1YSIsCmZ1bGxOYW1lID0gImNyYXktZHNtbWwvMC4zLjEiLApsb2FkT3JkZXIgPSA5LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXkt
+137d149
+< __LMOD_REF_COUNT_PYTHONPATH=/global/common/software/nersc9/numba-cuda-580-patch/patch:1;/opt/nersc/pymon:1
+141d152
+< ESMFMKFILE=/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/lib/esmf.mk
+146d156
+< JUPYTERHUB_ACTIVITY_URL=https://jupyter.nersc.gov/hub/api/users/tianyihu/activity
+148,149c158,159
+< XDG_SESSION_ID=31762
+< PROJ_DATA=/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/share/proj
+---
+> XDG_SESSION_ID=37516
+> PROJ_DATA=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/share/proj
+151c161
+< JUPYTERHUB_SERVICE_URL=http://0.0.0.0:40285/user/tianyihu/perlmutter-login-node-base/
+---
+> KIRO_VOICE_SUPPORTED=0
+154d163
+< JUPYTERHUB_BASE_URL=/
+158d166
+< CONDA_PREFIX_1=/global/common/software/nersc/pe/conda-envs/24.1.0/python-3.11/nersc-python
+165c173,174
+< _ModuleTable012_=ImNyYXlwZS1hY2NlbC1ob3N0IiwKbG9hZE9yZGVyID0gMTQsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheXBlLWFjY2VsLWhvc3QiLAp3ViA9ICJNLip6ZmluYWwiLAp9LApbImNyYXlwZS1uZXR3b3JrLW9maSJdID0gewphY3Rpb25BID0gewoicHJlcGVuZF9wYXRoKFwiTU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbmV0L29maS8xLjBcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jcmF5cGUtdGFyZ2V0cy9kZWZhdWx0L2NyYXlwZS1uZXR3b3JrLW9maS5sdWEiLApmdWxsTmFtZSA9ICJjcmF5cGUtbmV0d29yay1vZmkiLApsb2FkT3JkZXIg
+---
+> KIRO_TUI_READY_FILE=/tmp/kiro-tui-ready-28931f78-c185-4c8b-b90b-a7ff0848920f/ready
+> _ModuleTable012_=TmFtZSA9ICJjcmF5cGUtYWNjZWwtaG9zdCIsCmxvYWRPcmRlciA9IDEzLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXlwZS1hY2NlbC1ob3N0IiwKd1YgPSAiTS4qemZpbmFsIiwKfSwKWyJjcmF5cGUtbmV0d29yay1vZmkiXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL25ldC9vZmkvMS4wXCIpIiwKfSwKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdC9jcmF5cGUtbmV0d29yay1vZmkubHVhIiwKZnVsbE5hbWUgPSAiY3JheXBlLW5ldHdvcmstb2ZpIiwKbG9h
+172c181,182
+< __LMOD_REF_COUNT_MODULEPATH=/opt/cray/pe/lmod/modulefiles/parallel-netcdf/cray-mpich/8.0/cray-parallel-netcdf/1.12.3:1;/opt/cray/pe/lmod/modulefiles/netcdf-hdf5parallel/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2:1;/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3:1;/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0:2;/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0:1;/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2:1;/opt/cray/pe/lmod/modulefiles/mix_compilers:1;/opt/cray/pe/lmod/modulefiles/net/ofi/1.0:1;/opt/cray/pe/lmod/modulefiles/cpu/x86-milan/1.0:1;/opt/cray/pe/modulefiles/Linux:1;/opt/cray/pe/modulefiles/Core:1;/opt/cray/pe/lmod/lmod/modulefiles/Core:1;/opt/cray/pe/lmod/modulefiles/core:1;/opt/cray/pe/lmod/modulefiles/craype-targets/default:1;/global/common/software/nersc/pe/modulefiles_hotfixes:1;/opt/nersc/pe/modulefiles:1;/usr/share/lmod/lmod/modulefiles/Core:1;/opt/cray/modulefiles:1
+---
+> __LMOD_REF_COUNT_MODULEPATH=/opt/cray/pe/lmod/modulefiles/parallel-netcdf/cray-mpich/8.0/cray-parallel-netcdf/1.12.3:1;/opt/cray/pe/lmod/modulefiles/netcdf-hdf5parallel/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2:1;/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3:1;/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0:2;/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0:1;/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2:1;/opt/cray/pe/lmod/modulefiles/mix_compilers:1;/opt/cray/pe/lmod/modulefiles/net/ofi/1.0:1;/opt/cray/pe/lmod/modulefiles/cpu/x86-milan/1.0:1;/opt/cray/pe/modulefiles/Linux:1;/opt/cray/pe/modulefiles/Core:1;/opt/cray/pe/lmod/lmod/modulefiles/Core:1;/opt/cray/pe/lmod/modulefiles/core:1;/opt/cray/pe/lmod/modulefiles/craype-targets/default:1;/global/common/software/nersc/pe/modulefiles_hotfixes:1;/opt/nersc/pe/modulefiles:1;/opt/cray/modulefiles:1
+> KIRO_CHAT_CLI_BIN=/global/u1/t/tianyihu/.local/bin/kiro-cli-chat
+176a187
+> KIRO_INFRA_SAFETY_ROLLOUT_ENABLED=0
+178,179c189,191
+< CONDA_ENVS_DIRS=/global/common/software/nersc/pe/conda-envs/24.1.0/python-3.11
+< PWD=/global/u1/t/tianyihu/E3SM_Hu/case_run/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup
+---
+> CONDA_ENVS_DIRS=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13
+> KIRO_TELEMETRY_OTLP_ENDPOINT=https://prod.us-east-1.telemetry-v2.kiro.dev
+> PWD=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/case/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup
+181d192
+< LINES=73
+185c196,197
+< CONDA_PYTHON_EXE=/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/bin/python
+---
+> CONDA_PYTHON_EXE=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/python
+> KIRO_TUI_TELEMETRY_KEY_FILE=/tmp/kiro-tui-telemetry-16fbea35-a5c0-4548-aa1a-a22d9eacc2d5.key
+190d201
+< JUPYTERHUB_PUBLIC_HUB_URL=
+195,197c206,209
+< HOST=login31
+< SSH_CLIENT=128.55.206.113 19786 22
+< __LMOD_REF_COUNT_LMOD_MODULERCFILE=/opt/nersc/pe/etc/lmod/modulerc.lua:1
+---
+> TERM_PROGRAM=tmux
+> HOST=login26
+> SSH_CLIENT=128.55.64.10 56584 22
+> TERM_PROGRAM_VERSION=3.3a
+198a211,212
+> __LMOD_REF_COUNT_LMOD_MODULERCFILE=/opt/nersc/pe/etc/lmod/modulerc.lua:1
+> KIRO_CHAT_CLI_FALLBACK_BIN=/global/homes/t/tianyihu/.local/share/kiro-cli/run/chat-cli-2.24.1
+203a218,219
+> AWS_EXECUTION_ENV=AmazonQ-For-CLI Version/2.24.1 acp-client/kiro-tui
+> TMUX=/run/tmux/108219/default,1443289,0
+211d226
+< JUPYTERHUB_PUBLIC_URL=
+214d228
+< JUPYTERHUB_USER=tianyihu
+218a233
+> JSC_numberOfGCMarkers=1
+223a239
+> KIRO_TUI_READY_TOKEN=b92d3d85-52e2-472d-8d21-95c46e035f9a
+229c245,246
+< GSETTINGS_SCHEMA_DIR=/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/share/glib-2.0/schemas
+---
+> GSETTINGS_SCHEMA_DIR=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/share/glib-2.0/schemas
+> KIRO_TUI_FORCE_COLOR=2
+237a255
+> KIRO_VERSION_OVERRIDE=2.24.1
+246c264,265
+< _ModuleTable021_=L2NyYXkvcGUvbW9kdWxlZmlsZXMvTGludXgiLCAiL29wdC9jcmF5L3BlL21vZHVsZWZpbGVzL0NvcmUiCiwgIi9vcHQvY3JheS9wZS9sbW9kL2xtb2QvbW9kdWxlZmlsZXMvQ29yZSIsICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb3JlIiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NyYXlwZS10YXJnZXRzL2RlZmF1bHQiLCAiL2dsb2JhbC9jb21tb24vc29mdHdhcmUvbmVyc2MvcGUvbW9kdWxlZmlsZXNfaG90Zml4ZXMiCiwgIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMiLCAiL3Vzci9zaGFyZS9sbW9kL2xtb2QvbW9kdWxlZmlsZXMvQ29yZSIsICIvb3B0L2NyYXkvbW9kdWxlZmlsZXMiLAp9LApzeXN0ZW1CYXNlTVBBVEggPSAiL29wdC9jcmF5
+---
+> _ModuleTable021_=c2MvcGUvbW9kdWxlZmlsZXNfaG90Zml4ZXMiCiwgIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMiLCAiL29wdC9jcmF5L21vZHVsZWZpbGVzIiwKfSwKc3lzdGVtQmFzZU1QQVRIID0gIi9vcHQvY3JheS9wZS9tb2R1bGVmaWxlcy9MaW51eDovb3B0L2NyYXkvcGUvbW9kdWxlZmlsZXMvQ29yZTovb3B0L2NyYXkvcGUvbG1vZC9sbW9kL21vZHVsZWZpbGVzL0NvcmU6L29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29yZTovb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jcmF5cGUtdGFyZ2V0cy9kZWZhdWx0Oi9nbG9iYWwvY29tbW9uL3NvZnR3YXJlL25lcnNjL3BlL21vZHVsZWZpbGVzX2hvdGZpeGVzOi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXM6L29wdC9jcmF5
+> KIRO_TURN_MARKER_DIR=/global/homes/t/tianyihu/.local/share/kiro-cli/run/turn-markers
+248d266
+< JUPYTERHUB_ROOT_DIR=/
+251,252c269,270
+< LID=260910-181406
+< _ModuleTable010_=Y2RmL2NyYXktbXBpY2gvOC4wL2NyYXktcGFyYWxsZWwtbmV0Y2RmLzEuMTIuM1wiKSIsCn0sCmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL21waS9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMC9jcmF5LXBhcmFsbGVsLW5ldGNkZi8xLjEyLjMuMTkubHVhIiwKZnVsbE5hbWUgPSAiY3JheS1wYXJhbGxlbC1uZXRjZGYvMS4xMi4zLjE5IiwKbG9hZE9yZGVyID0gMjAsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheS1wYXJhbGxlbC1uZXRjZGYvMS4xMi4zLjE5IiwKd1YgPSAiMDAwMDAwMDAxLjAwMDAwMDAxMi4wMDAwMDAwMDMuMDAwMDAwMDE5Lip6ZmluYWwiLAp9LApjcmF5
+---
+> LID=261125-015605
+> _ModuleTable010_=bGVsLW5ldGNkZi9jcmF5LW1waWNoLzguMC9jcmF5LXBhcmFsbGVsLW5ldGNkZi8xLjEyLjNcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9tcGkvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjAvY3JheS1wYXJhbGxlbC1uZXRjZGYvMS4xMi4zLjE5Lmx1YSIsCmZ1bGxOYW1lID0gImNyYXktcGFyYWxsZWwtbmV0Y2RmLzEuMTIuMy4xOSIsCmxvYWRPcmRlciA9IDE5LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXktcGFyYWxsZWwtbmV0Y2RmLzEuMTIuMy4xOSIsCndWID0gIjAwMDAwMDAwMS4wMDAwMDAwMTIuMDAwMDAwMDAzLjAwMDAwMDAxOS4qemZpbmFsIiwK
+255a274
+> KIRO_LITE_ROLLOUT_ENABLED=0
+261c280,281
+< LOADEDMODULES=craype-x86-milan:libfabric/1.22.0:craype-network-ofi:xpmem/2.11.5-1.3_g73ade43320bc:gpu/1.0:sqs/2.0:numba-cuda-580-patch:conda/Miniforge3-25.11.0-1:python/3.11-24.1.0:cray-dsmml/0.3.1:PrgEnv-intel/8.6.0:intel/2025.3:cray-libsci/25.09.0:craype-accel-host:craype/2.7.35:cray-mpich/9.0.1:cmake/3.30.2:cray-hdf5-parallel/1.14.3.7:cray-netcdf-hdf5parallel/4.9.2.1:cray-parallel-netcdf/1.12.3.19
+---
+> KIRO_ENABLED_FEATURES=["voice","remote_sandbox","v2_non_interactive","tangent","remote_changelog","cloud_config","session_dashboard"]
+> LOADEDMODULES=craype-x86-milan:libfabric/2.3.1:craype-network-ofi:xpmem/2.11.5-1.3_g73ade43320bc:gpu/1.0:sqs/2.0:conda/Miniforge3-26.9.4-1:python/3.13-26.11.0:cray-dsmml/0.3.1:PrgEnv-intel/8.6.0:intel/2025.3:cray-libsci/25.09.0:craype-accel-host:craype/2.7.35:cray-mpich/9.0.1:cmake/3.30.2:cray-hdf5-parallel/1.14.3.7:cray-netcdf-hdf5parallel/4.9.2.1:cray-parallel-netcdf/1.12.3.19
+265d284
+< JUPYTERHUB_OAUTH_SCOPES=["access:servers!server=tianyihu/perlmutter-login-node-base", "access:servers!user=tianyihu"]
+267,268c286,287
+< _ModuleTable006_=LApsb2FkT3JkZXIgPSAxOCwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5LWhkZjUtcGFyYWxsZWwvMS4xNC4zLjciLAp3ViA9ICIwMDAwMDAwMDEuMDAwMDAwMDE0LjAwMDAwMDAwMy4wMDAwMDAwMDcuKnpmaW5hbCIsCn0sClsiY3JheS1saWJzY2kiXSA9IHsKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29tcGlsZXIvaW50ZWwvMjAyMy4yL2NyYXktbGlic2NpLzI1LjA5LjAubHVhIiwKZnVsbE5hbWUgPSAiY3JheS1saWJzY2kvMjUuMDkuMCIsCmxvYWRPcmRlciA9IDEzLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXkt
+< __LMOD_REF_COUNT_MANPATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/share/man:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/share/man:1;/opt/cray/pe/mpich/9.0.1/ofi/man:1;/opt/cray/pe/mpich/9.0.1/man/mpich:1;/opt/cray/pe/craype/2.7.35/man:1;/opt/cray/pe/libsci/25.09.0/share/man:1;/opt/intel/oneapi/compiler/2025.3/share/man:1;/opt/cray/pe/dsmml/0.3.1/dsmml/man:1;/opt/cray/libfabric/1.22.0/share/man:1;/opt/cray/pe/lmod/lmod/share/man:1;/usr/local/man:1;/usr/share/man:1
+---
+> _ModuleTable006_=MTQuMy43IiwKbG9hZE9yZGVyID0gMTcsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuMy43IiwKd1YgPSAiMDAwMDAwMDAxLjAwMDAwMDAxNC4wMDAwMDAwMDMuMDAwMDAwMDA3Lip6ZmluYWwiLAp9LApbImNyYXktbGlic2NpIl0gPSB7CmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbXBpbGVyL2ludGVsLzIwMjMuMi9jcmF5LWxpYnNjaS8yNS4wOS4wLmx1YSIsCmZ1bGxOYW1lID0gImNyYXktbGlic2NpLzI1LjA5LjAiLApsb2FkT3JkZXIgPSAxMiwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9
+> __LMOD_REF_COUNT_MANPATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/share/man:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/share/man:1;/opt/cray/pe/mpich/9.0.1/ofi/man:1;/opt/cray/pe/mpich/9.0.1/man/mpich:1;/opt/cray/pe/craype/2.7.35/man:1;/opt/cray/pe/libsci/25.09.0/share/man:1;/opt/intel/oneapi/compiler/2025.3/share/man:1;/opt/cray/pe/dsmml/0.3.1/dsmml/man:1;/opt/cray/libfabric/2.3.1/share/man:1;/opt/cray/pe/lmod/lmod/share/man:1;/usr/local/man:1;/usr/share/man:1
+272d290
+< JUPYTERHUB_SERVICE_PREFIX=/user/tianyihu/perlmutter-login-node-base/
+274c292
+< _ModuleTable003_=d1YgPSAiMDAwMDAwMDA4LjAwMDAwMDAwNi4qemZpbmFsIiwKfSwKY21ha2UgPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvY21ha2UvMy4zMC4yLmx1YSIsCmZ1bGxOYW1lID0gImNtYWtlLzMuMzAuMiIsCmxvYWRPcmRlciA9IDE3LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNtYWtlLzMuMzAuMiIsCndWID0gIjAwMDAwMDAwMy4wMDAwMDAwMzAuMDAwMDAwMDAyLip6ZmluYWwiLAp9LApjb25kYSA9IHsKZm4gPSAiL29wdC9uZXJzYy9wZS9tb2R1bGVmaWxlcy9jb25kYS9NaW5pZm9yZ2UzLTI1LjExLjAtMS5sdWEiLApmdWxsTmFtZSA9ICJjb25kYS9NaW5pZm9yZ2UzLTI1LjExLjAtMSIsCmxv
+---
+> _ModuleTable003_=d1YgPSAiMDAwMDAwMDA4LjAwMDAwMDAwNi4qemZpbmFsIiwKfSwKY21ha2UgPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvY21ha2UvMy4zMC4yLmx1YSIsCmZ1bGxOYW1lID0gImNtYWtlLzMuMzAuMiIsCmxvYWRPcmRlciA9IDE2LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNtYWtlLzMuMzAuMiIsCndWID0gIjAwMDAwMDAwMy4wMDAwMDAwMzAuMDAwMDAwMDAyLip6ZmluYWwiLAp9LApjb25kYSA9IHsKZm4gPSAiL29wdC9uZXJzYy9wZS9tb2R1bGVmaWxlcy9jb25kYS9NaW5pZm9yZ2UzLTI2LjkuNC0xLmx1YSIsCmZ1bGxOYW1lID0gImNvbmRhL01pbmlmb3JnZTMtMjYuOS40LTEiLApsb2Fk
+276c294,296
+< CONDA_PROMPT_MODIFIER=(OLMT_pm_TianyiPY311) 
+---
+> KIRO_VERSION=2.24.1
+> CONDA_PROMPT_MODIFIER=(nersc-python) 
+> SSH_TTY=/dev/pts/2
+278c298,299
+< _ModuleTable022_=L3BlL21vZHVsZWZpbGVzL0xpbnV4Oi9vcHQvY3JheS9wZS9tb2R1bGVmaWxlcy9Db3JlOi9vcHQvY3JheS9wZS9sbW9kL2xtb2QvbW9kdWxlZmlsZXMvQ29yZTovb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb3JlOi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NyYXlwZS10YXJnZXRzL2RlZmF1bHQ6L2dsb2JhbC9jb21tb24vc29mdHdhcmUvbmVyc2MvcGUvbW9kdWxlZmlsZXNfaG90Zml4ZXM6L29wdC9uZXJzYy9wZS9tb2R1bGVmaWxlczovdXNyL3NoYXJlL2xtb2QvbG1vZC9tb2R1bGVmaWxlcy9Db3JlOi9vcHQvY3JheS9tb2R1bGVmaWxlcyIsCn0K
+---
+> _ModuleTable022_=L21vZHVsZWZpbGVzIiwKfQo=
+> KIRO_TELEMETRY_ENABLED=true
+282,284c303,304
+< NERSC_PYMON_UUID=e797a0a0-8041-4ea8-9a45-2e95a663dcf9
+< COLUMNS=201
+< _ModuleTable013_=PSAzLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXlwZS1uZXR3b3JrLW9maSIsCndWID0gIk0uKnpmaW5hbCIsCn0sClsiY3JheXBlLXg4Ni1taWxhbiJdID0gewphY3Rpb25BID0gewoicHJlcGVuZF9wYXRoKFwiTU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3B1L3g4Ni1taWxhbi8xLjBcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jcmF5cGUtdGFyZ2V0cy9kZWZhdWx0L2NyYXlwZS14ODYtbWlsYW4ubHVhIiwKZnVsbE5hbWUgPSAiY3JheXBlLXg4Ni1taWxhbiIsCmxvYWRPcmRlciA9IDEsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAw
+---
+> NERSC_PYMON_UUID=7e5f08f1-36a0-43f8-9171-36382a315318
+> _ModuleTable013_=ZE9yZGVyID0gMywKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5cGUtbmV0d29yay1vZmkiLAp3ViA9ICJNLip6ZmluYWwiLAp9LApbImNyYXlwZS14ODYtbWlsYW4iXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NwdS94ODYtbWlsYW4vMS4wXCIpIiwKfSwKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdC9jcmF5cGUteDg2LW1pbGFuLmx1YSIsCmZ1bGxOYW1lID0gImNyYXlwZS14ODYtbWlsYW4iLApsb2FkT3JkZXIgPSAxLApwcm9wVCA9IHt9LApzdGFja0Rl
+288d307
+< JUPYTERHUB_SERVER_NAME=perlmutter-login-node-base
+290c309
+< _CONDA_ROOT=/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1
+---
+> _CONDA_ROOT=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1
+292c311
+< _ModuleTable016_=MDAwMDAwMy4qemZpbmFsIiwKfSwKbGliZmFicmljID0gewpmbiA9ICIvb3B0L2NyYXkvbW9kdWxlZmlsZXMvbGliZmFicmljLzEuMjIuMCIsCmZ1bGxOYW1lID0gImxpYmZhYnJpYy8xLjIyLjAiLApsb2FkT3JkZXIgPSAyLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImxpYmZhYnJpYyIsCndWID0gIl4wMDAwMDAwMS4wMDAwMDAwMjIuKnpmaW5hbCIsCn0sClsibnVtYmEtY3VkYS01ODAtcGF0Y2giXSA9IHsKZm4gPSAiL29wdC9uZXJzYy9wZS9tb2R1bGVmaWxlcy9udW1iYS1jdWRhLTU4MC1wYXRjaC5sdWEiLApmdWxsTmFtZSA9ICJudW1iYS1jdWRhLTU4MC1wYXRjaCIsCmxvYWRPcmRlciA9IDcsCnByb3BUID0g
+---
+> _ModuleTable016_=MDIwMjUuMDAwMDAwMDAzLip6ZmluYWwiLAp9LApsaWJmYWJyaWMgPSB7CmZuID0gIi9vcHQvY3JheS9tb2R1bGVmaWxlcy9saWJmYWJyaWMvMi4zLjEiLApmdWxsTmFtZSA9ICJsaWJmYWJyaWMvMi4zLjEiLApsb2FkT3JkZXIgPSAyLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImxpYmZhYnJpYyIsCndWID0gIl4wMDAwMDAwMi4wMDAwMDAwMDMuMDAwMDAwMDAxLip6ZmluYWwiLAp9LApweXRob24gPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvcHl0aG9uLzMuMTMtMjYuMTEuMC5sdWEiLApmdWxsTmFtZSA9ICJweXRob24vMy4xMy0yNi4xMS4wIiwKbG9hZE9yZGVyID0gOCwKcHJvcFQgPSB7fSwK
+296c315
+< _ModuleTable009_=YXJhbGxlbC8xLjE0LjMvY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsLzQuOS4yLjEubHVhIiwKZnVsbE5hbWUgPSAiY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsLzQuOS4yLjEiLApsb2FkT3JkZXIgPSAxOSwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwvNC45LjIuMSIsCndWID0gIjAwMDAwMDAwNC4wMDAwMDAwMDkuMDAwMDAwMDAyLjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKWyJjcmF5LXBhcmFsbGVsLW5ldGNkZiJdID0gewphY3Rpb25BID0gewoicHJlcGVuZF9wYXRoKFwiTU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvcGFyYWxsZWwtbmV0
+---
+> _ModuleTable009_=LWhkZjUtcGFyYWxsZWwvMS4xNC4zL2NyYXktbmV0Y2RmLWhkZjVwYXJhbGxlbC80LjkuMi4xLmx1YSIsCmZ1bGxOYW1lID0gImNyYXktbmV0Y2RmLWhkZjVwYXJhbGxlbC80LjkuMi4xIiwKbG9hZE9yZGVyID0gMTgsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsLzQuOS4yLjEiLAp3ViA9ICIwMDAwMDAwMDQuMDAwMDAwMDA5LjAwMDAwMDAwMi4wMDAwMDAwMDEuKnpmaW5hbCIsCn0sClsiY3JheS1wYXJhbGxlbC1uZXRjZGYiXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL3BhcmFs
+298c317,318
+< TERM=xterm-256color
+---
+> TERM=screen-256color
+> KIRO_SESSION_ID=c8272649-6ca1-4caf-a3ed-3c2817997864
+303d322
+< UDUNITS2_XML_PATH=/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/share/udunits/udunits2.xml
+308c327
+< LMOD_FAMILY_CONDA_VERSION=Miniforge3-25.11.0-1
+---
+> LMOD_FAMILY_CONDA_VERSION=Miniforge3-26.9.4-1
+311c330
+< MAMBA_ROOT_PREFIX=/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1
+---
+> MAMBA_ROOT_PREFIX=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1
+313d331
+< NERSC_JUPYTER=1
+319d336
+< JUPYTERHUB_DEFAULT_URL=/lab/tree/global/homes/t/tianyihu
+322,323c339
+< _ModuleTable018_=ID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvc3FzLzIuMC5sdWEiLApmdWxsTmFtZSA9ICJzcXMvMi4wIiwKbG9hZE9yZGVyID0gNiwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJzcXMiLAp3ViA9ICIwMDAwMDAwMDIuKnpmaW5hbCIsCn0sCnhwbWVtID0gewpmbiA9ICIvb3B0L2NyYXkvbW9kdWxlZmlsZXMveHBtZW0vMi4xMS41LTEuM19nNzNhZGU0MzMyMGJjIiwKZnVsbE5hbWUgPSAieHBtZW0vMi4xMS41LTEuM19nNzNhZGU0MzMyMGJjIiwKbG9hZE9yZGVyID0gNCwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJ4cG1lbSIsCndWID0gIjAwMDAw
+< PYXTERM_DIMENSIONS=80x25
+---
+> _ModuleTable018_=MzMyMGJjIiwKZnVsbE5hbWUgPSAieHBtZW0vMi4xMS41LTEuM19nNzNhZGU0MzMyMGJjIiwKbG9hZE9yZGVyID0gNCwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJ4cG1lbSIsCndWID0gIjAwMDAwMDAwMi4wMDAwMDAwMTEuMDAwMDAwMDA1Lip6ZmluYWwtLjAwMDAwMDAwMS4wMDAwMDAwMDMuKl8uKmcuMDAwMDAwMDczLiphZGUuMDAwMDQzMzIwLipiYy4qemZpbmFsIiwKfSwKfSwKbXBhdGhBID0gewoKIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL3BhcmFsbGVsLW5ldGNkZi9jcmF5LW1waWNoLzguMC9jcmF5LXBhcmFsbGVsLW5ldGNkZi8xLjEyLjMiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZp
+327a344
+> KIRO_CLI_ACP_CLIENT_NAME=kiro-tui
+328a346
+> TMUX_PANE=%0
+330d347
+< JUPYTERHUB_API_URL=https://jupyter.nersc.gov/hub/api
+333d349
+< PYTHONPATH=/global/u1/t/tianyihu/E3SM_Hu/cime:/global/u1/t/tianyihu/E3SM_Hu/cime/CIME/Tools:/global/common/software/nersc9/numba-cuda-580-patch/patch:/opt/nersc/pymon
+335c351
+< JUPYTERHUB_COOKIE_HOST_PREFIX_ENABLED=0
+---
+> PYTHONPATH=/global/u1/t/tianyihu/E3SM_Hu/cime:/global/u1/t/tianyihu/E3SM_Hu/cime/CIME/Tools:/opt/nersc/pymon
+337,338d352
+< GIT_PYTHON_REFRESH=quiet
+< JUPYTERHUB_HOST=
+341c355
+< MANPATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/share/man:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/share/man:/opt/cray/pe/mpich/9.0.1/ofi/man:/opt/cray/pe/mpich/9.0.1/man/mpich:/opt/cray/pe/craype/2.7.35/man:/opt/cray/pe/libsci/25.09.0/share/man:/opt/intel/oneapi/compiler/2025.3/share/man:/opt/cray/pe/dsmml/0.3.1/dsmml/man:/opt/cray/libfabric/1.22.0/share/man:/opt/cray/pe/lmod/lmod/share/man:/usr/local/man:/usr/share/man
+---
+> MANPATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/share/man:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/share/man:/opt/cray/pe/mpich/9.0.1/ofi/man:/opt/cray/pe/mpich/9.0.1/man/mpich:/opt/cray/pe/craype/2.7.35/man:/opt/cray/pe/libsci/25.09.0/share/man:/opt/intel/oneapi/compiler/2025.3/share/man:/opt/cray/pe/dsmml/0.3.1/dsmml/man:/opt/cray/libfabric/2.3.1/share/man:/opt/cray/pe/lmod/lmod/share/man:/usr/local/man:/usr/share/man
+344d357
+< JPY_API_TOKEN=f13bc7721ac74df284a4a355beafe4f7
+350c363
+< __LMOD_REF_COUNT_CONDA_ENVS_DIRS=/global/common/software/nersc/pe/conda-envs/24.1.0/python-3.11:1
+---
+> __LMOD_REF_COUNT_CONDA_ENVS_DIRS=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13:1
+353c366
+< MODULEPATH=/opt/cray/pe/lmod/modulefiles/parallel-netcdf/cray-mpich/8.0/cray-parallel-netcdf/1.12.3:/opt/cray/pe/lmod/modulefiles/netcdf-hdf5parallel/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2:/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0:/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0:/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2:/opt/cray/pe/lmod/modulefiles/mix_compilers:/opt/cray/pe/lmod/modulefiles/net/ofi/1.0:/opt/cray/pe/lmod/modulefiles/cpu/x86-milan/1.0:/opt/cray/pe/modulefiles/Linux:/opt/cray/pe/modulefiles/Core:/opt/cray/pe/lmod/lmod/modulefiles/Core:/opt/cray/pe/lmod/modulefiles/core:/opt/cray/pe/lmod/modulefiles/craype-targets/default:/global/common/software/nersc/pe/modulefiles_hotfixes:/opt/nersc/pe/modulefiles:/usr/share/lmod/lmod/modulefiles/Core:/opt/cray/modulefiles
+---
+> MODULEPATH=/opt/cray/pe/lmod/modulefiles/parallel-netcdf/cray-mpich/8.0/cray-parallel-netcdf/1.12.3:/opt/cray/pe/lmod/modulefiles/netcdf-hdf5parallel/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2:/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0:/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0:/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2:/opt/cray/pe/lmod/modulefiles/mix_compilers:/opt/cray/pe/lmod/modulefiles/net/ofi/1.0:/opt/cray/pe/lmod/modulefiles/cpu/x86-milan/1.0:/opt/cray/pe/modulefiles/Linux:/opt/cray/pe/modulefiles/Core:/opt/cray/pe/lmod/lmod/modulefiles/Core:/opt/cray/pe/lmod/modulefiles/core:/opt/cray/pe/lmod/modulefiles/craype-targets/default:/global/common/software/nersc/pe/modulefiles_hotfixes:/opt/nersc/pe/modulefiles:/opt/cray/modulefiles
+361c374
+< JUPYTERHUB_OAUTH_CALLBACK_URL=/user/tianyihu/perlmutter-login-node-base/oauth_callback
+---
+> XDG_RUNTIME_DIR=/run/user/108219
+372c385
+< PYTHONUSERBASE=/global/homes/t/tianyihu/.local/perlmutter/python-3.11
+---
+> PYTHONUSERBASE=/global/homes/t/tianyihu/.local/perlmutter/python-3.13/26.11.0
+377d389
+< JUPYTERHUB_API_TOKEN=f13bc7721ac74df284a4a355beafe4f7
+379,380c391,393
+< XDG_CONFIG_DIRS=/global/common/software/nersc9/jupyter/ex/26-08/etc/jupytext:/etc/xdg
+< PATH=/global/u1/t/tianyihu/E3SM_Hu/externals/ninja/bin:/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/bin:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/bin:/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/bin:/opt/cray/pe/hdf5/1.14.3.7/bin:/global/common/software/nersc9/cmake/3.30.2/bin:/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/bin:/opt/cray/pe/mpich/9.0.1/bin:/opt/cray/pe/craype/2.7.35/bin:/opt/intel/oneapi/mkl/2025.3/bin:/opt/intel/oneapi/compiler/2025.3/bin:/global/homes/t/tianyihu/.local/bin:/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/bin:/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/condabin:/global/homes/t/tianyihu/.local/perlmutter/python-3.11/bin:/global/common/software/nersc9/jupyter/ex/26-08/nersc-utils:/opt/nersc/pe/bin:/global/common/software/nersc/bin:/global/common/software/nersc9/sqs/2.0/bin:/opt/cray/libfabric/1.22.0/bin:/usr/local/bin:/usr/bin:/bin:/usr/lib/mit/bin:/usr/lib/mit/sbin:/opt/cray/pe/bin
+---
+> XDG_CONFIG_DIRS=/etc/xdg
+> AGENT_DISPLAY_OUT=/tmp/agent-display-out-403634-1795600525069034316-toolu_bdrk_01JAMyFYFoFsnadBR83b9DMu.fifo
+> PATH=/global/u1/t/tianyihu/E3SM_Hu/externals/ninja/bin:/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/bin:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/bin:/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/bin:/opt/cray/pe/hdf5/1.14.3.7/bin:/global/common/software/nersc9/cmake/3.30.2/bin:/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/bin:/opt/cray/pe/mpich/9.0.1/bin:/opt/cray/pe/craype/2.7.35/bin:/opt/intel/oneapi/mkl/2025.3/bin:/opt/intel/oneapi/compiler/2025.3/bin:/global/homes/t/tianyihu/.local/bin:/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/bin:/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/condabin:/global/homes/t/tianyihu/.local/perlmutter/python-3.13/26.11.0/bin:/opt/nersc/pe/bin:/global/common/software/nersc/bin:/global/common/software/nersc9/sqs/2.0/bin:/opt/cray/libfabric/2.3.1/bin:/usr/local/bin:/usr/bin:/bin:/usr/lib/mit/bin:/usr/lib/mit/sbin:/opt/cray/pe/bin
+382c395
+< _ModuleTable014_=LApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheXBlLXg4Ni1taWxhbiIsCndWID0gIk0uKnpmaW5hbCIsCn0sCmdwdSA9IHsKZm4gPSAiL29wdC9uZXJzYy9wZS9tb2R1bGVmaWxlcy9ncHUvMS4wLmx1YSIsCmZ1bGxOYW1lID0gImdwdS8xLjAiLApsb2FkT3JkZXIgPSA1LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImdwdSIsCndWID0gIjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKaW50ZWwgPSB7CmFjdGlvbkEgPSB7CiJwcmVwZW5kX3BhdGgoXCJNT0RVTEVQQVRIXCIsXCIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9taXhfY29tcGlsZXJzXCIpIiwgInByZXBlbmRfcGF0aChcIk1PRFVMRVBB
+---
+> _ModuleTable014_=cHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXlwZS14ODYtbWlsYW4iLAp3ViA9ICJNLip6ZmluYWwiLAp9LApncHUgPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvZ3B1LzEuMC5sdWEiLApmdWxsTmFtZSA9ICJncHUvMS4wIiwKbG9hZE9yZGVyID0gNSwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJncHUiLAp3ViA9ICIwMDAwMDAwMDEuKnpmaW5hbCIsCn0sCmludGVsID0gewphY3Rpb25BID0gewoicHJlcGVuZF9wYXRoKFwiTU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbWl4X2NvbXBpbGVyc1wiKSIKLCAicHJlcGVuZF9wYXRoKFwi
+387c400
+< _LMFILES_=/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-x86-milan.lua:/opt/cray/modulefiles/libfabric/1.22.0:/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-network-ofi.lua:/opt/cray/modulefiles/xpmem/2.11.5-1.3_g73ade43320bc:/opt/nersc/pe/modulefiles/gpu/1.0.lua:/opt/nersc/pe/modulefiles/sqs/2.0.lua:/opt/nersc/pe/modulefiles/numba-cuda-580-patch.lua:/opt/nersc/pe/modulefiles/conda/Miniforge3-25.11.0-1.lua:/opt/nersc/pe/modulefiles/python/3.11-24.1.0.lua:/opt/cray/pe/lmod/modulefiles/core/cray-dsmml/0.3.1.lua:/opt/cray/pe/lmod/modulefiles/core/PrgEnv-intel/8.6.0.lua:/opt/cray/pe/lmod/modulefiles/core/intel/2025.3.lua:/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2/cray-libsci/25.09.0.lua:/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-accel-host.lua:/opt/cray/pe/lmod/modulefiles/core/craype/2.7.35.lua:/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0/cray-mpich/9.0.1.lua:/opt/nersc/pe/modulefiles/cmake/3.30.2.lua:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3.7.lua:/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2.1.lua:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-parallel-netcdf/1.12.3.19.lua
+---
+> _LMFILES_=/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-x86-milan.lua:/opt/cray/modulefiles/libfabric/2.3.1:/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-network-ofi.lua:/opt/cray/modulefiles/xpmem/2.11.5-1.3_g73ade43320bc:/opt/nersc/pe/modulefiles/gpu/1.0.lua:/opt/nersc/pe/modulefiles/sqs/2.0.lua:/opt/nersc/pe/modulefiles/conda/Miniforge3-26.9.4-1.lua:/opt/nersc/pe/modulefiles/python/3.13-26.11.0.lua:/opt/cray/pe/lmod/modulefiles/core/cray-dsmml/0.3.1.lua:/opt/cray/pe/lmod/modulefiles/core/PrgEnv-intel/8.6.0.lua:/opt/cray/pe/lmod/modulefiles/core/intel/2025.3.lua:/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2/cray-libsci/25.09.0.lua:/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-accel-host.lua:/opt/cray/pe/lmod/modulefiles/core/craype/2.7.35.lua:/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0/cray-mpich/9.0.1.lua:/opt/nersc/pe/modulefiles/cmake/3.30.2.lua:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3.7.lua:/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2.1.lua:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-parallel-netcdf/1.12.3.19.lua
+388a402
+> KIRO_CONTENT_COLLECTION_ENABLED=true
+392c406
+< PKG_CONFIG_PATH=/global/cfs/cdirs/e3sm/3rdparty/protobuf/21.6/intel-2023.2.0/lib/pkgconfig:/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib/pkgconfig:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib/pkgconfig:/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib/pkgconfig:/opt/cray/pe/craype/2.7.35/pkg-config:/opt/intel/oneapi/mkl/2025.3/lib/pkgconfig:/opt/intel/oneapi/compiler/2025.3/lib/pkgconfig:/opt/cray/pe/dsmml/0.3.1/dsmml/lib/pkgconfig:/opt/cray/libfabric/1.22.0/lib64/pkgconfig
+---
+> CONDA_DEFAULT_ENV=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python
+394c408
+< CONDA_DEFAULT_ENV=OLMT_pm_TianyiPY311
+---
+> PKG_CONFIG_PATH=/global/cfs/cdirs/e3sm/3rdparty/protobuf/21.6/intel-2023.2.0/lib/pkgconfig:/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib/pkgconfig:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib/pkgconfig:/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib/pkgconfig:/opt/cray/pe/craype/2.7.35/pkg-config:/opt/intel/oneapi/mkl/2025.3/lib/pkgconfig:/opt/intel/oneapi/compiler/2025.3/lib/pkgconfig:/opt/cray/pe/dsmml/0.3.1/dsmml/lib/pkgconfig:/opt/cray/libfabric/2.3.1/lib64/pkgconfig
+397c411
+< _ModuleTable011_=cGUgPSB7CmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvcmUvY3JheXBlLzIuNy4zNS5sdWEiLApmdWxsTmFtZSA9ICJjcmF5cGUvMi43LjM1IiwKbG9hZE9yZGVyID0gMTUsCnByb3BUID0gewp0eXBlXyA9IHsKY29tcGlsZXIgPSAxLAp9LAp9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXlwZS8yLjcuMzUiLAp3ViA9ICIwMDAwMDAwMDIuMDAwMDAwMDA3LjAwMDAwMDAzNS4qemZpbmFsIiwKfSwKWyJjcmF5cGUtYWNjZWwtaG9zdCJdID0gewpmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jcmF5cGUtdGFyZ2V0cy9kZWZhdWx0L2NyYXlwZS1hY2NlbC1ob3N0Lmx1YSIsCmZ1bGxOYW1lID0g
+---
+> _ModuleTable011_=fSwKY3JheXBlID0gewpmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb3JlL2NyYXlwZS8yLjcuMzUubHVhIiwKZnVsbE5hbWUgPSAiY3JheXBlLzIuNy4zNSIsCmxvYWRPcmRlciA9IDE0LApwcm9wVCA9IHsKdHlwZV8gPSB7CmNvbXBpbGVyID0gMSwKfSwKfSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5cGUvMi43LjM1IiwKd1YgPSAiMDAwMDAwMDAyLjAwMDAwMDAwNy4wMDAwMDAwMzUuKnpmaW5hbCIsCn0sClsiY3JheXBlLWFjY2VsLWhvc3QiXSA9IHsKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdC9jcmF5cGUtYWNjZWwtaG9zdC5sdWEiLApmdWxs
+409c423
+< XML_CATALOG_FILES=file:///global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/etc/xml/catalog file:///etc/xml/catalog
+---
+> XML_CATALOG_FILES=file:///global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/etc/xml/catalog file:///etc/xml/catalog file:///global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/etc/xml/catalog file:///etc/xml/catalog
+412d425
+< _ModuleTable005_=CndWID0gIl4wMDAwMDAwMC4wMDAwMDAwMDMuMDAwMDAwMDAxLip6ZmluYWwiLAp9LApbImNyYXktaGRmNS1wYXJhbGxlbCJdID0gewphY3Rpb25BID0gewoicHJlcGVuZF9wYXRoKFwiTU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvaGRmNS1wYXJhbGxlbC9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMC9jcmF5LWhkZjUtcGFyYWxsZWwvMS4xNC4zXCIpIiwKfSwKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbXBpL2ludGVsLzIwMjMuMi9vZmkvMS4wL2NyYXktbXBpY2gvOC4wL2NyYXktaGRmNS1wYXJhbGxlbC8xLjE0LjMuNy5sdWEiLApmdWxsTmFtZSA9ICJjcmF5LWhkZjUtcGFyYWxsZWwvMS4xNC4zLjci
+413a427
+> _ModuleTable005_=ZHNtbWwiLAp3ViA9ICJeMDAwMDAwMDAuMDAwMDAwMDAzLjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKWyJjcmF5LWhkZjUtcGFyYWxsZWwiXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2hkZjUtcGFyYWxsZWwvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjAvY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuM1wiKSIsCn0sCmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL21waS9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMC9jcmF5LWhkZjUtcGFyYWxsZWwvMS4xNC4zLjcubHVhIiwKZnVsbE5hbWUgPSAiY3JheS1oZGY1LXBhcmFsbGVsLzEu
+416d429
+< LESSOPEN=lessopen.sh %s
+418c431,432
+< _ModuleTable020_=MC9jcmF5LW1waWNoLzguMC9jcmF5LWhkZjUtcGFyYWxsZWwvMS4xNC4zIiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL21waS9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMCIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29tbmV0L2ludGVsLzIwMjMuMi9vZmkvMS4wIiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbXBpbGVyL2ludGVsLzIwMjMuMiIsICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9taXhfY29tcGlsZXJzIgosICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9uZXQvb2ZpLzEuMCIsICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jcHUveDg2LW1pbGFuLzEuMCIsICIvb3B0
+---
+> LESSOPEN=lessopen.sh %s
+> _ModuleTable020_=LCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbWl4X2NvbXBpbGVycyIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbmV0L29maS8xLjAiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NwdS94ODYtbWlsYW4vMS4wIgosICIvb3B0L2NyYXkvcGUvbW9kdWxlZmlsZXMvTGludXgiLCAiL29wdC9jcmF5L3BlL21vZHVsZWZpbGVzL0NvcmUiCiwgIi9vcHQvY3JheS9wZS9sbW9kL2xtb2QvbW9kdWxlZmlsZXMvQ29yZSIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29yZSIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdCIKLCAiL2dsb2JhbC9jb21tb24vc29mdHdhcmUvbmVy
+444,445c458,459
+<  if [ -f "/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/bin/mamba.bkup" ]; then
+<  rm -f "/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/bin/mamba.bkup";
+---
+>  if [ -f "/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/mamba.bkup" ]; then
+>  rm -f "/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/mamba.bkup";
+525c539
+< BASH_FUNC___mamba_exe%%=() {  ( "/global/common/software/nersc/pe/conda/26.1.0/Miniforge3-25.11.0-1/bin/mamba" "${@}" )
+---
+> BASH_FUNC___mamba_exe%%=() {  ( "/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/mamba" "${@}" )

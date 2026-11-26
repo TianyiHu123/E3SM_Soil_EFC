@@ -1,0 +1,543 @@
+{
+  "transient": "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC",
+  "references": {
+    "phase03_control": {
+      "streams": {
+        "h0": {
+          "vars": {
+            "T_SCALAR": {
+              "n_valid": 10,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.027476608753204346,
+              "rmse": 0.02022604938034678
+            },
+            "W_SCALAR": {
+              "n_valid": 10,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.08517378568649292,
+              "rmse": 0.05180666999596361
+            },
+            "O_SCALAR": {
+              "n_valid": 10,
+              "n_exact_equal": 7,
+              "frac_exact_equal": 0.7,
+              "max_abs_diff": 0.006981074810028076,
+              "rmse": 0.0024829013368419276
+            },
+            "LITR3C": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.6988525390625,
+              "rmse": 0.6988525390625
+            },
+            "LITR3_HR": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 4.726285851575085e-08,
+              "rmse": 4.726285851575085e-08
+            },
+            "HR": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 5.903229975956492e-07,
+              "rmse": 5.903229975956492e-07
+            },
+            "TOTSOMC": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.240234375,
+              "rmse": 0.240234375
+            },
+            "TOTSOMN": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.01513671875,
+              "rmse": 0.01513671875
+            },
+            "TSOI": {
+              "n_valid": 15,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.924468994140625,
+              "rmse": 0.6285196345090558
+            },
+            "H2OSOI": {
+              "n_valid": 15,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.030810922384262085,
+              "rmse": 0.016167678037898467
+            }
+          },
+          "ref_files": [
+            "ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.h0.2019-01-01-00000.nc",
+            "ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc"
+          ],
+          "cmp_files": [
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h0.2019-01-01-00000.nc",
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc"
+          ],
+          "shared_intervals": 1,
+          "ref_only": 1,
+          "cmp_only": 1
+        },
+        "h1": {
+          "vars": {
+            "K_LITR3": {
+              "n_valid": 87610,
+              "n_exact_equal": 271,
+              "frac_exact_equal": 0.0030932541947266295,
+              "max_abs_diff": 1.1795476240195057e-07,
+              "rmse": 1.178115192770452e-08
+            },
+            "K_LITR1": {
+              "n_valid": 87610,
+              "n_exact_equal": 271,
+              "frac_exact_equal": 0.0030932541947266295,
+              "max_abs_diff": 9.827112990024034e-06,
+              "rmse": 9.81517938960503e-07
+            },
+            "K_LITR2": {
+              "n_valid": 87610,
+              "n_exact_equal": 271,
+              "frac_exact_equal": 0.0030932541947266295,
+              "max_abs_diff": 6.064037734176964e-07,
+              "rmse": 6.056673501378577e-08
+            },
+            "T_SCALAR": {
+              "n_valid": 87610,
+              "n_exact_equal": 51,
+              "frac_exact_equal": 0.000582125328158886,
+              "max_abs_diff": 0.9712292551994324,
+              "rmse": 0.07808621935644305
+            },
+            "W_SCALAR": {
+              "n_valid": 87610,
+              "n_exact_equal": 546,
+              "frac_exact_equal": 0.006232165277936309,
+              "max_abs_diff": 1.0,
+              "rmse": 0.12995870666476414
+            },
+            "O_SCALAR": {
+              "n_valid": 87610,
+              "n_exact_equal": 87093,
+              "frac_exact_equal": 0.9940988471635658,
+              "max_abs_diff": 0.7999999970197678,
+              "rmse": 0.05829665909667227
+            },
+            "LITR3C": {
+              "n_valid": 8761,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 3.7613067626953125,
+              "rmse": 1.772067202962419
+            },
+            "HR": {
+              "n_valid": 8761,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 9.197725148624158e-06,
+              "rmse": 2.0184657322401567e-06
+            },
+            "TSOI": {
+              "n_valid": 131415,
+              "n_exact_equal": 210,
+              "frac_exact_equal": 0.0015979910969067459,
+              "max_abs_diff": 19.544189453125,
+              "rmse": 2.259974954838888
+            },
+            "H2OSOI": {
+              "n_valid": 131415,
+              "n_exact_equal": 270,
+              "frac_exact_equal": 0.0020545599817372445,
+              "max_abs_diff": 0.3568059802055359,
+              "rmse": 0.041005476628145895
+            }
+          },
+          "ref_files": [
+            "ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+            "ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.h1.2020-01-01-00000.nc"
+          ],
+          "cmp_files": [
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h1.2020-01-01-00000.nc"
+          ],
+          "shared_intervals": 8761,
+          "ref_only": 8759,
+          "cmp_only": 0
+        }
+      },
+      "global_max_abs_diff": 19.544189453125,
+      "all_exact_equal": false
+    },
+    "phase03ba_branch": {
+      "streams": {
+        "h0": {
+          "vars": {
+            "T_SCALAR": {
+              "n_valid": 10,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.027476608753204346,
+              "rmse": 0.02022604938034678
+            },
+            "W_SCALAR": {
+              "n_valid": 10,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.08517378568649292,
+              "rmse": 0.05180666999596361
+            },
+            "O_SCALAR": {
+              "n_valid": 10,
+              "n_exact_equal": 7,
+              "frac_exact_equal": 0.7,
+              "max_abs_diff": 0.006981074810028076,
+              "rmse": 0.0024829013368419276
+            },
+            "LITR3C": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.6988525390625,
+              "rmse": 0.6988525390625
+            },
+            "LITR3_HR": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 4.726285851575085e-08,
+              "rmse": 4.726285851575085e-08
+            },
+            "HR": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 5.903229975956492e-07,
+              "rmse": 5.903229975956492e-07
+            },
+            "TOTSOMC": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.240234375,
+              "rmse": 0.240234375
+            },
+            "TOTSOMN": {
+              "n_valid": 1,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.01513671875,
+              "rmse": 0.01513671875
+            },
+            "TSOI": {
+              "n_valid": 15,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.924468994140625,
+              "rmse": 0.6285196345090558
+            },
+            "H2OSOI": {
+              "n_valid": 15,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 0.030810922384262085,
+              "rmse": 0.016167678037898467
+            }
+          },
+          "ref_files": [
+            "ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc"
+          ],
+          "cmp_files": [
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h0.2019-01-01-00000.nc",
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc"
+          ],
+          "shared_intervals": 1,
+          "ref_only": 0,
+          "cmp_only": 1
+        },
+        "h1": {
+          "vars": {
+            "K_LITR3": {
+              "n_valid": 87600,
+              "n_exact_equal": 271,
+              "frac_exact_equal": 0.003093607305936073,
+              "max_abs_diff": 1.1795476240195057e-07,
+              "rmse": 1.178181348457615e-08
+            },
+            "K_LITR1": {
+              "n_valid": 87600,
+              "n_exact_equal": 271,
+              "frac_exact_equal": 0.003093607305936073,
+              "max_abs_diff": 9.827112990024034e-06,
+              "rmse": 9.81573054957936e-07
+            },
+            "K_LITR2": {
+              "n_valid": 87600,
+              "n_exact_equal": 271,
+              "frac_exact_equal": 0.003093607305936073,
+              "max_abs_diff": 6.064037734176964e-07,
+              "rmse": 6.057013606820157e-08
+            },
+            "T_SCALAR": {
+              "n_valid": 87600,
+              "n_exact_equal": 51,
+              "frac_exact_equal": 0.0005821917808219178,
+              "max_abs_diff": 0.9712292551994324,
+              "rmse": 0.07809058290138954
+            },
+            "W_SCALAR": {
+              "n_valid": 87600,
+              "n_exact_equal": 545,
+              "frac_exact_equal": 0.006221461187214612,
+              "max_abs_diff": 1.0,
+              "rmse": 0.1299661240350774
+            },
+            "O_SCALAR": {
+              "n_valid": 87600,
+              "n_exact_equal": 87083,
+              "frac_exact_equal": 0.9940981735159817,
+              "max_abs_diff": 0.7999999970197678,
+              "rmse": 0.05829998643659659
+            },
+            "LITR3C": {
+              "n_valid": 8760,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 3.7613067626953125,
+              "rmse": 1.7721683454571049
+            },
+            "HR": {
+              "n_valid": 8760,
+              "n_exact_equal": 0,
+              "frac_exact_equal": 0.0,
+              "max_abs_diff": 9.197725148624158e-06,
+              "rmse": 2.018580671682658e-06
+            },
+            "TSOI": {
+              "n_valid": 131400,
+              "n_exact_equal": 210,
+              "frac_exact_equal": 0.0015981735159817352,
+              "max_abs_diff": 19.544189453125,
+              "rmse": 2.260097632845165
+            },
+            "H2OSOI": {
+              "n_valid": 131400,
+              "n_exact_equal": 269,
+              "frac_exact_equal": 0.0020471841704718416,
+              "max_abs_diff": 0.3568059802055359,
+              "rmse": 0.041007816989478994
+            }
+          },
+          "ref_files": [
+            "ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc"
+          ],
+          "cmp_files": [
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+            "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h1.2020-01-01-00000.nc"
+          ],
+          "shared_intervals": 8760,
+          "ref_only": 0,
+          "cmp_only": 1
+        }
+      },
+      "global_max_abs_diff": 19.544189453125,
+      "all_exact_equal": false
+    }
+  },
+  "restart_2020": {
+    "vs_phase03_control": {
+      "physical_numeric_vars": 420,
+      "physical_global_max_abs_diff": 202.02604645445535,
+      "physical_n_nonzero": 164,
+      "physical_top": [
+        [
+          "cwdc_vr",
+          202.02604645445535
+        ],
+        [
+          "litr2c_vr",
+          121.3631821512945
+        ],
+        [
+          "annsum_npp",
+          46.68269437051816
+        ],
+        [
+          "cannsum_npp",
+          46.68269437051816
+        ],
+        [
+          "totvegc",
+          43.05088901687395
+        ],
+        [
+          "soil3c_vr",
+          33.42657076270825
+        ],
+        [
+          "litr3c_vr",
+          32.08616477196347
+        ],
+        [
+          "cpool",
+          30.06995771806328
+        ],
+        [
+          "totcolc",
+          27.9695203740921
+        ],
+        [
+          "H2OSOI_LIQ",
+          25.721018412742694
+        ],
+        [
+          "soil4c_vr",
+          20.022280789302386
+        ],
+        [
+          "soil2c_vr",
+          18.370258707947528
+        ]
+      ],
+      "metadata_vars_differing": [
+        [
+          "annsum_counter",
+          3600.0
+        ],
+        [
+          "annsum_counter_ch4",
+          3600.0
+        ],
+        [
+          "tempavg_agnpp",
+          7.56127059580582e-11
+        ],
+        [
+          "tempavg_bgnpp",
+          4.685904768525831e-11
+        ],
+        [
+          "tempavg_somhr",
+          5.766869477394368e-10
+        ],
+        [
+          "tempavg_t2m",
+          0.03138783516121485
+        ],
+        [
+          "timemgr_rst_nstep_rad_prev",
+          8760.0
+        ],
+        [
+          "timemgr_rst_ref_ymd",
+          10000.0
+        ],
+        [
+          "timemgr_rst_start_ymd",
+          10000.0
+        ]
+      ]
+    },
+    "vs_phase03ba_branch": {
+      "physical_numeric_vars": 420,
+      "physical_global_max_abs_diff": 202.02604645445535,
+      "physical_n_nonzero": 164,
+      "physical_top": [
+        [
+          "cwdc_vr",
+          202.02604645445535
+        ],
+        [
+          "litr2c_vr",
+          121.3631821512945
+        ],
+        [
+          "annsum_npp",
+          46.68269437051816
+        ],
+        [
+          "cannsum_npp",
+          46.68269437051816
+        ],
+        [
+          "totvegc",
+          43.05088901687395
+        ],
+        [
+          "soil3c_vr",
+          33.42657076270825
+        ],
+        [
+          "litr3c_vr",
+          32.08616477196347
+        ],
+        [
+          "cpool",
+          30.06995771806328
+        ],
+        [
+          "totcolc",
+          27.9695203740921
+        ],
+        [
+          "H2OSOI_LIQ",
+          25.721018412742694
+        ],
+        [
+          "soil4c_vr",
+          20.022280789302386
+        ],
+        [
+          "soil2c_vr",
+          18.370258707947528
+        ]
+      ],
+      "metadata_vars_differing": [
+        [
+          "annsum_counter",
+          3600.0
+        ],
+        [
+          "annsum_counter_ch4",
+          3600.0
+        ],
+        [
+          "tempavg_agnpp",
+          7.56127059580582e-11
+        ],
+        [
+          "tempavg_bgnpp",
+          4.685904768525831e-11
+        ],
+        [
+          "tempavg_somhr",
+          5.766869477394368e-10
+        ],
+        [
+          "tempavg_t2m",
+          0.03138783516121485
+        ],
+        [
+          "timemgr_rst_nstep_rad_prev",
+          8760.0
+        ],
+        [
+          "timemgr_rst_ref_ymd",
+          10000.0
+        ],
+        [
+          "timemgr_rst_start_ymd",
+          10000.0
+        ]
+      ]
+    }
+  }
+}

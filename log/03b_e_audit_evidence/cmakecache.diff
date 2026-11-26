@@ -1,0 +1,64 @@
+2c2
+< # For build in directory: /pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld
+---
+> # For build in directory: /pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld
+27c27
+< CASEROOT:UNINITIALIZED=/global/homes/t/tianyihu/E3SM_Hu/case_run/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup
+---
+> CASEROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/case/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup
+30c30
+< CASETOOLS:UNINITIALIZED=/global/homes/t/tianyihu/E3SM_Hu/case_run/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/Tools
+---
+> CASETOOLS:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/case/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/Tools
+54c54
+< CMAKE_CRAYPE_LOADEDMODULES:STRING=craype-x86-milan:libfabric/1.22.0:craype-network-ofi:xpmem/2.11.5-1.3_g73ade43320bc:gpu/1.0:sqs/2.0:numba-cuda-580-patch:conda/Miniforge3-25.11.0-1:python/3.11-24.1.0:cray-dsmml/0.3.1:PrgEnv-intel/8.6.0:intel/2025.3:cray-libsci/25.09.0:craype-accel-host:craype/2.7.35:cray-mpich/9.0.1:cmake/3.30.2:cray-hdf5-parallel/1.14.3.7:cray-netcdf-hdf5parallel/4.9.2.1:cray-parallel-netcdf/1.12.3.19
+---
+> CMAKE_CRAYPE_LOADEDMODULES:STRING=craype-x86-milan:libfabric/2.3.1:craype-network-ofi:xpmem/2.11.5-1.3_g73ade43320bc:gpu/1.0:sqs/2.0:conda/Miniforge3-26.9.4-1:python/3.13-26.11.0:cray-dsmml/0.3.1:PrgEnv-intel/8.6.0:intel/2025.3:cray-libsci/25.09.0:craype-accel-host:craype/2.7.35:cray-mpich/9.0.1:cmake/3.30.2:cray-hdf5-parallel/1.14.3.7:cray-netcdf-hdf5parallel/4.9.2.1:cray-parallel-netcdf/1.12.3.19
+126c126
+< CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld/CMakeFiles/pkgRedirects
+---
+> CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld/CMakeFiles/pkgRedirects
+298c298
+< CSM_SHARE_LIB:FILEPATH=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads/mct/noesmf/c1a1l1i1o1r1g1w1i1e1/csm_share/libcsm_share.a
+---
+> CSM_SHARE_LIB:FILEPATH=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads/mct/noesmf/c1a1l1i1o1r1g1w1i1e1/csm_share/libcsm_share.a
+304c304
+< E3SM_BINARY_DIR:STATIC=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld
+---
+> E3SM_BINARY_DIR:STATIC=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld
+316c316
+< EXEROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld
+---
+> EXEROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld
+334c334
+< INCROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/lib/include
+---
+> INCROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/lib/include
+337c337
+< INSTALL_SHAREDPATH:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads
+---
+> INSTALL_SHAREDPATH:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads
+340c340
+< LIBROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/lib
+---
+> LIBROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/lib
+346c346
+< MCT_LIB:FILEPATH=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads/lib/libmct.a
+---
+> MCT_LIB:FILEPATH=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads/lib/libmct.a
+349c349
+< MPEU_LIB:FILEPATH=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads/lib/libmpeu.a
+---
+> MPEU_LIB:FILEPATH=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/intel/mpich/nodebug/nothreads/lib/libmpeu.a
+423c423
+< RUNDIR:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/run
+---
+> RUNDIR:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/run
+426c426
+< SHAREDLIBROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld
+---
+> SHAREDLIBROOT:UNINITIALIZED=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld
+489c489
+< CMAKE_CACHEFILE_DIR:INTERNAL=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld
+---
+> CMAKE_CACHEFILE_DIR:INTERNAL=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/cmake-bld

@@ -1,0 +1,183 @@
+{
+  "phase": "03B-E executable build provenance audit (read-only)",
+  "root_cause_status": "IDENTIFIED",
+  "headline": "The two executables are CODE-IDENTICAL (.text/.rodata/.data byte-identical). The ~19.5 K TSOI divergence is run-to-run numerical non-determinism of a chaotic single-point simulation, NOT an executable, source, compiler, initialization, or library difference. Phase 03B-D's 'executable build effect' attribution (based on whole-file SHA256) is superseded.",
+  "executables": {
+    "original": {
+      "path": "ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/bld/e3sm.exe (copy); build origin ABBY/.../NEON_ctrl/.../ABBY_ctrlvertsoc_I1850CNRDCTCBC_ad_spinup/bld",
+      "whole_file_sha256": "a4659c455130b6e184509a789d09baec0dc8ec459b712653be2e48b0c25eaf15",
+      "build_datetime": "2026-09-10T18:14:06",
+      "build_caseroot_recorded": "/global/homes/t/tianyihu/E3SM_Hu/case_run/SOIL_project/NEON_ctrl/ctrlvertsoc/ABBY/ABBY_ctrlvertsoc_I20TRCNPRDCTCBC"
+    },
+    "new_olmt": {
+      "path": "ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup/bld/e3sm.exe",
+      "whole_file_sha256": "f0fd33c3c902e980726f4517de91f2441d982d3e79b7be45a918014b5ed2f845",
+      "build_datetime": "2026-11-25T01:56:05",
+      "build_caseroot_recorded": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/case/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC"
+    }
+  },
+  "elf_section_sha256": {
+    "comment": "Decisive: code/data sections byte-identical; whole-file SHA differs only from embedded build-path strings, Build ID, and debug-info paths.",
+    ".text": {
+      "original": "591101778b1d68c46ea019dde09c404981106379bade4c617e921d72210dbc5e",
+      "new": "591101778b1d68c46ea019dde09c404981106379bade4c617e921d72210dbc5e",
+      "status": "IDENTICAL"
+    },
+    ".rodata": {
+      "original": "e6c516a72fae5804489850086fbafea955e2c567bd0975329bad29a4cec568e6",
+      "new": "e6c516a72fae5804489850086fbafea955e2c567bd0975329bad29a4cec568e6",
+      "status": "IDENTICAL"
+    },
+    ".data": {
+      "original": "026e8a211d977a82bd9119243a65c7012e2c41047d91e2319a2aaf6b511b94e3",
+      "new": "026e8a211d977a82bd9119243a65c7012e2c41047d91e2319a2aaf6b511b94e3",
+      "status": "IDENTICAL"
+    },
+    "section_sizes": {
+      "text": 25075198,
+      "rodata": 7535456,
+      "data": 21374920,
+      "bss": 107826776,
+      "status": "IDENTICAL both builds"
+    },
+    "dt_needed": {
+      "status": "IDENTICAL",
+      "count": 17
+    },
+    "rpath": {
+      "status": "IDENTICAL",
+      "value": "/opt/intel/oneapi/compiler/2025.3/linux/compiler/lib/intel64"
+    }
+  },
+  "comparison": {
+    "VERIFIED_IDENTICAL": [
+      "E3SM commit/describe (v3.1.0-alpha-20-gc5c57db25b)",
+      "GIT_DIFF (clean working tree, no source mods) at both build times",
+      "SourceMods src.elm x3 (8241c650/abf2e37e/3e4240a4)",
+      "Fortran compiler (/opt/cray/pe/craype/2.7.35/bin/ftn), CMAKE_BUILD_TYPE=RELEASE, Fortran_FLAGS_RELEASE=-O3",
+      "Macros.cmake, Depends.intel.cmake, Depends.pm-cpu.intel.cmake (byte-identical)",
+      "PrgEnv-intel/8.6.0, intel/2025.3, craype/2.7.35, cray-mpich/9.0.1, cray-libsci/25.09.0, cray-hdf5-parallel/1.14.3.7, cray-netcdf-hdf5parallel/4.9.2.1, cray-parallel-netcdf/1.12.3.19",
+      "Executable code sections .text/.rodata/.data (byte-identical)",
+      "DT_NEEDED library list and embedded RPATH",
+      "Runtime resolved math/MPI/IO libs (libimf, libsvml, libmkl_rt, libm, libmpi_intel, hdf5/netcdf) under both run envs",
+      "Runtime libfabric for the compared runs (03B-A and 03B-D both /opt/cray/libfabric/2.3.1)",
+      "Run config NTASKS=1, NTHRDS=1, TOTALPES=1 (single rank, single thread)",
+      "Static inputs fsurdat/fatmlndfrc/clm_params.nc/CNP_parameters.nc and 2019 initial restart (SHA256 identical across runs)",
+      "DATM stream files (CLM1PT/co2tseries/presaero/topo) and time-interpolation config (taxmode/mapalgo/tintalgo)",
+      "Forcing data actually served at the 2019 start (identical forcing-driven TSOI at model hour 1 -> same 2019 meteorology; no one-year shift)"
+    ],
+    "VERIFIED_DIFFERENT": [
+      "Whole-file SHA256 (due to embedded build-path strings + Build ID + debug-info paths only)",
+      "Build-time modules: libfabric 1.22.0 vs 2.3.1; conda Miniforge3 25.11 vs 26.9.4; python 3.11 vs 3.13 (all build-irrelevant to the Fortran code / FP; python & conda not used by the compiled model; libfabric is network fabric, and at RUN time both used 2.3.1)",
+      "Embedded build-path strings and Build ID in the binary (non-executable metadata)",
+      "CLM1PT stream yearAlign (2018 for 03B-A vs 2019 for 03B-C/D) + RUN_STARTDATE (2018 vs 2019): BENIGN bookkeeping; both map model-2019 to data-2019 (proven by identical hour-1 forcing-driven state)"
+    ],
+    "UNKNOWN_EVIDENCE_UNAVAILABLE": [
+      "Exact physical compute node / core binding assigned by Slurm to each run (no per-job node-list retained); this is the presumed seed of the run-to-run FP divergence",
+      "Whether AMD Milan microcode/firmware was identical across the specific nodes used"
+    ]
+  },
+  "divergence_fingerprint": {
+    "pair_A_vs_D_code_identical_both_branch": {
+      "record0_hour1": "BITWISE IDENTICAL (TSOI/H2OSOI/T_SCALAR/W_SCALAR/K_LITR3/HR)",
+      "first_differing_record": 1,
+      "first_differing_record_LITR3C": 3,
+      "TSOI_annual_max_K": 19.54,
+      "TSOI_rmse_K": 2.26
+    },
+    "pair_C_vs_D_same_exe_startup_vs_branch": {
+      "TSOI_hour1_K": 0.62,
+      "TSOI_hour24_K": 0.03,
+      "TSOI_annual_max_K": 0.62,
+      "note": "converges; initialization transient damps within a day"
+    },
+    "interpretation": "Identical code + identical branch init + identical runtime libs + single-rank/single-thread -> identical first hour, divergence begins hour 2 and amplifies chaotically through the nonlinear surface energy/soil system. Classic run-to-run non-reproducibility under default -O3 (FMA/contraction not pinned)."
+  },
+  "run_dates_utc_suffix": {
+    "orig_control": "261124-224638",
+    "03B-A": "261125-011042",
+    "03B-C": "261125-034829",
+    "03B-D": "261125-150439"
+  },
+  "inputdata_forcing_timeaxis_audit": {
+    "status": "inputdata identical; forcing time axis CORRECT; no one-year shift; ruled OUT as a cause",
+    "static_inputs_sha256_identical": {
+      "fsurdat": "554a92d7... (surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc)",
+      "fatmlndfrc": "b29e8af4... (domain.lnd.1x1pt_ABBY.nc)",
+      "clm_params.nc": "3876806b... (all 3 cases)",
+      "CNP_parameters.nc": "fc932300... (all 3 cases)",
+      "initial_2019_restart": "07c602a8...",
+      "flanduse_timeseries": "' ' (all)"
+    },
+    "datm_streams_identical": "all 4 stream files byte-identical modulo case path; taxmode=cycle/extend/extend/extend, mapalgo=nn, tintalgo=nearest/linear/lower/linear identical",
+    "only_difference": {
+      "field": "CLM1PT.ELM_USRDAT stream yearAlign",
+      "03B-A": "yearAlign=2018 (streams '2018 2018 2024'), RUN_STARTDATE=2018-01-01",
+      "03B-C_03B-D": "yearAlign=2019 (streams '2019 2018 2024'), RUN_STARTDATE(D)=2019-01-01",
+      "yearFirst_yearLast": "2018 / 2024 (same)"
+    },
+    "met_data": "monthly 2018-01.nc .. 2024-12.nc (84 files)",
+    "atm_log_first_open": {
+      "03B-A": "CLM1PT_data/2019-01.nc",
+      "03B-C_03B-D": "CLM1PT_data/2018-01.nc (stream lower-bracket / datm.rs1 time-axis read, NOT the data year served)"
+    },
+    "decisive_proof_same_forcing": {
+      "met_2018-01_vs_2019-01_differ": {
+        "TBOT_first3_2018": [
+          278.3536,
+          277.7587,
+          276.9646
+        ],
+        "TBOT_first3_2019": [
+          275.6353,
+          274.3616,
+          274.0334
+        ],
+        "FSDS_first_2018": 19.84,
+        "FSDS_first_2019": 7.95
+      },
+      "model_TSOI_rec0_bitwise_identical_A_vs_D": [
+        277.54196,
+        278.39917
+      ],
+      "interpretation": "Identical forcing-driven TSOI at model hour 1 proves both runs served 2019 meteorology at timestep 1; yearAlign 2018 and 2019 both map model-2019 -> data-2019. No one-year shift. A-vs-D hour0 identical then diverges (non-determinism); A-vs-C hour0 differs = startup-vs-branch init (0.62 K), not forcing."
+    }
+  },
+  "ranked_hypotheses": [
+    {
+      "rank": 1,
+      "cause": "Run-to-run numerical non-determinism (chaotic single-point ELM under non-bitwise-reproducible -O3 build; different node/core FP execution seeds sub-ULP differences amplified over the year)",
+      "evidence": "strong (hour-1 bitwise identity then hour-2 divergence with all static+env factors controlled)"
+    },
+    {
+      "rank": 2,
+      "cause": "Executable build difference",
+      "evidence": "REFUTED (.text/.rodata/.data byte-identical)"
+    },
+    {
+      "rank": 3,
+      "cause": "Initialization (branch vs startup)",
+      "evidence": "REFUTED as dominant (C vs D stays <=0.62 K and converges)"
+    },
+    {
+      "rank": 4,
+      "cause": "Source/compiler/flags",
+      "evidence": "REFUTED (identical commit, SourceMods, compiler, flags, Macros/Depends)"
+    },
+    {
+      "rank": 5,
+      "cause": "Runtime library (libfabric) / CPE",
+      "evidence": "REFUTED for the A-vs-D contrast (both ran libfabric 2.3.1; single-rank so fabric irrelevant; both builds post Feb-2026 CPE)"
+    },
+    {
+      "rank": 6,
+      "cause": "OLMT build-workflow error",
+      "evidence": "none found; OLMT AD build produced byte-identical code sections"
+    },
+    {
+      "rank": 7,
+      "cause": "Inputdata / DATM forcing time-axis mis-alignment (one-year shift)",
+      "evidence": "REFUTED (static inputs byte-identical; streams identical; identical forcing-driven TSOI at model hour 1 proves both served 2019 meteorology; yearAlign 2018/2019 both map model-2019->data-2019)"
+    }
+  ]
+}

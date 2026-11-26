@@ -1,0 +1,474 @@
+{
+  "cases": {
+    "03B-A": {
+      "init": "branch",
+      "exe": "a4659c45 (orig)"
+    },
+    "03B-C": {
+      "init": "startup_finidat",
+      "exe": "f0fd33c3 (new OLMT)"
+    },
+    "03B-D": {
+      "init": "branch",
+      "exe": "f0fd33c3 (new OLMT)"
+    }
+  },
+  "in2019_intervals": {
+    "03B-A": 8760,
+    "03B-C": 8759,
+    "03B-D": 8760
+  },
+  "D_vs_C_initialization_effect": {
+    "ref": "03B-C",
+    "cmp": "03B-D",
+    "ref_file": "ABBY_ctrlvertsoc_prep_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+    "cmp_file": "ABBY_ctrlvertsoc_restart_newexe_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+    "n_shared_intervals": 8759,
+    "ref_only": 0,
+    "cmp_only": 1,
+    "vars": {
+      "TSOI": {
+        "n_valid": 131385,
+        "n_exact_equal": 3800,
+        "frac_exact_equal": 0.028922631959508314,
+        "max_abs_diff": 0.62457275390625,
+        "rmse": 0.0035747161287234814,
+        "max_at_interval": [
+          2019,
+          1,
+          1,
+          1,
+          0
+        ],
+        "max_at_level": 1
+      },
+      "H2OSOI": {
+        "n_valid": 131385,
+        "n_exact_equal": 6946,
+        "frac_exact_equal": 0.05286752673440651,
+        "max_abs_diff": 0.0012088418006896973,
+        "rmse": 2.0346194453739682e-05,
+        "max_at_interval": [
+          2019,
+          1,
+          2,
+          19,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "T_SCALAR": {
+        "n_valid": 87590,
+        "n_exact_equal": 642,
+        "frac_exact_equal": 0.007329603836054344,
+        "max_abs_diff": 0.011227190494537354,
+        "rmse": 7.656516083879923e-05,
+        "max_at_interval": [
+          2019,
+          1,
+          1,
+          1,
+          0
+        ],
+        "max_at_level": 1
+      },
+      "W_SCALAR": {
+        "n_valid": 87590,
+        "n_exact_equal": 6850,
+        "frac_exact_equal": 0.07820527457472314,
+        "max_abs_diff": 0.0013652443885803223,
+        "rmse": 4.8215127292474486e-05,
+        "max_at_interval": [
+          2019,
+          1,
+          1,
+          1,
+          0
+        ],
+        "max_at_level": 6
+      },
+      "K_LITR1": {
+        "n_valid": 87590,
+        "n_exact_equal": 1477,
+        "frac_exact_equal": 0.01686265555428702,
+        "max_abs_diff": 1.2062099585818942e-07,
+        "rmse": 9.087611134776202e-10,
+        "max_at_interval": [
+          2019,
+          1,
+          29,
+          13,
+          0
+        ],
+        "max_at_level": 6
+      },
+      "K_LITR2": {
+        "n_valid": 87590,
+        "n_exact_equal": 1473,
+        "frac_exact_equal": 0.01681698824066674,
+        "max_abs_diff": 7.443180294330887e-09,
+        "rmse": 5.607709667405885e-11,
+        "max_at_interval": [
+          2019,
+          1,
+          29,
+          13,
+          0
+        ],
+        "max_at_level": 6
+      },
+      "K_LITR3": {
+        "n_valid": 87590,
+        "n_exact_equal": 1474,
+        "frac_exact_equal": 0.016828405069071812,
+        "max_abs_diff": 1.4478116483473968e-09,
+        "rmse": 1.0907846448575632e-11,
+        "max_at_interval": [
+          2019,
+          1,
+          29,
+          13,
+          0
+        ],
+        "max_at_level": 6
+      },
+      "LITR3C": {
+        "n_valid": 8759,
+        "n_exact_equal": 59,
+        "frac_exact_equal": 0.006735928758990753,
+        "max_abs_diff": 0.0016326904296875,
+        "rmse": 0.0008828744456868103,
+        "max_at_interval": [
+          2019,
+          12,
+          29,
+          3,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "HR": {
+        "n_valid": 8759,
+        "n_exact_equal": 11,
+        "frac_exact_equal": 0.0012558511245575978,
+        "max_abs_diff": 1.319131115451455e-07,
+        "rmse": 2.311453176870233e-09,
+        "max_at_interval": [
+          2019,
+          1,
+          1,
+          1,
+          0
+        ],
+        "max_at_level": 0
+      }
+    },
+    "compared_vars": [
+      "TSOI",
+      "H2OSOI",
+      "T_SCALAR",
+      "W_SCALAR",
+      "K_LITR1",
+      "K_LITR2",
+      "K_LITR3",
+      "LITR3C",
+      "HR"
+    ],
+    "skipped_vars": [
+      "LITR3_HR",
+      "TOTSOMC",
+      "TOTSOMN"
+    ]
+  },
+  "D_vs_A_executable_effect": {
+    "ref": "03B-A",
+    "cmp": "03B-D",
+    "ref_file": "ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+    "cmp_file": "ABBY_ctrlvertsoc_restart_newexe_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+    "n_shared_intervals": 8760,
+    "ref_only": 0,
+    "cmp_only": 0,
+    "vars": {
+      "TSOI": {
+        "n_valid": 131400,
+        "n_exact_equal": 5073,
+        "frac_exact_equal": 0.03860730593607306,
+        "max_abs_diff": 19.544097900390625,
+        "rmse": 2.260196137113336,
+        "max_at_interval": [
+          2019,
+          7,
+          15,
+          21,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "H2OSOI": {
+        "n_valid": 131400,
+        "n_exact_equal": 44079,
+        "frac_exact_equal": 0.3354566210045662,
+        "max_abs_diff": 0.35680608451366425,
+        "rmse": 0.041008568003002066,
+        "max_at_interval": [
+          2019,
+          8,
+          22,
+          2,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "T_SCALAR": {
+        "n_valid": 87600,
+        "n_exact_equal": 127,
+        "frac_exact_equal": 0.0014497716894977168,
+        "max_abs_diff": 0.9712212681770325,
+        "rmse": 0.07809220698143933,
+        "max_at_interval": [
+          2019,
+          7,
+          15,
+          22,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "W_SCALAR": {
+        "n_valid": 87600,
+        "n_exact_equal": 556,
+        "frac_exact_equal": 0.0063470319634703195,
+        "max_abs_diff": 1.0,
+        "rmse": 0.1299687644398274,
+        "max_at_interval": [
+          2019,
+          8,
+          22,
+          2,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "K_LITR1": {
+        "n_valid": 87600,
+        "n_exact_equal": 322,
+        "frac_exact_equal": 0.003675799086757991,
+        "max_abs_diff": 9.827112990024034e-06,
+        "rmse": 9.815925446034194e-07,
+        "max_at_interval": [
+          2019,
+          8,
+          22,
+          2,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "K_LITR2": {
+        "n_valid": 87600,
+        "n_exact_equal": 321,
+        "frac_exact_equal": 0.003664383561643836,
+        "max_abs_diff": 6.064037734176964e-07,
+        "rmse": 6.05713387383489e-08,
+        "max_at_interval": [
+          2019,
+          8,
+          22,
+          2,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "K_LITR3": {
+        "n_valid": 87600,
+        "n_exact_equal": 322,
+        "frac_exact_equal": 0.003675799086757991,
+        "max_abs_diff": 1.1795476240195057e-07,
+        "rmse": 1.1782047415817375e-08,
+        "max_at_interval": [
+          2019,
+          8,
+          22,
+          2,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "LITR3C": {
+        "n_valid": 8760,
+        "n_exact_equal": 3,
+        "frac_exact_equal": 0.00034246575342465754,
+        "max_abs_diff": 3.7627105712890625,
+        "rmse": 1.7729484671515798,
+        "max_at_interval": [
+          2019,
+          10,
+          27,
+          4,
+          0
+        ],
+        "max_at_level": 0
+      },
+      "HR": {
+        "n_valid": 8760,
+        "n_exact_equal": 1,
+        "frac_exact_equal": 0.00011415525114155251,
+        "max_abs_diff": 9.197802000926458e-06,
+        "rmse": 2.018614993242107e-06,
+        "max_at_interval": [
+          2019,
+          9,
+          10,
+          2,
+          0
+        ],
+        "max_at_level": 0
+      }
+    },
+    "compared_vars": [
+      "TSOI",
+      "H2OSOI",
+      "T_SCALAR",
+      "W_SCALAR",
+      "K_LITR1",
+      "K_LITR2",
+      "K_LITR3",
+      "LITR3C",
+      "HR"
+    ],
+    "skipped_vars": [
+      "LITR3_HR",
+      "TOTSOMC",
+      "TOTSOMN"
+    ]
+  },
+  "restart_2020": {
+    "D_vs_C": {
+      "physical_vars": 420,
+      "physical_max_abs_diff": 0.05778875104851977,
+      "physical_n_nonzero": 153,
+      "physical_top": [
+        [
+          "litr2c_vr",
+          0.05778875104851977
+        ],
+        [
+          "totcolc",
+          0.03259515508398181
+        ],
+        [
+          "totvegc",
+          0.03211046159412945
+        ],
+        [
+          "annsum_npp",
+          0.026865724446622608
+        ],
+        [
+          "cannsum_npp",
+          0.026865724446622608
+        ],
+        [
+          "litr3c_vr",
+          0.024674222971952986
+        ],
+        [
+          "cpool",
+          0.014706483965255757
+        ],
+        [
+          "soil3c_vr",
+          0.013178147899452597
+        ],
+        [
+          "cwdc_vr",
+          0.011223837339457532
+        ],
+        [
+          "H2OSOI_LIQ",
+          0.010000000000000002
+        ],
+        [
+          "deadstemc",
+          0.005646442402849061
+        ],
+        [
+          "frootc",
+          0.004806060440415649
+        ]
+      ],
+      "metadata_differing": [
+        "annsum_counter",
+        "annsum_counter_ch4",
+        "tempavg_agnpp",
+        "tempavg_bgnpp",
+        "tempavg_somhr",
+        "tempavg_t2m",
+        "timemgr_rst_nstep_rad_prev",
+        "timemgr_rst_ref_ymd",
+        "timemgr_rst_start_ymd"
+      ]
+    },
+    "D_vs_A": {
+      "physical_vars": 420,
+      "physical_max_abs_diff": 202.0256085343608,
+      "physical_n_nonzero": 163,
+      "physical_top": [
+        [
+          "cwdc_vr",
+          202.0256085343608
+        ],
+        [
+          "litr2c_vr",
+          121.42097090234302
+        ],
+        [
+          "annsum_npp",
+          46.65582864607154
+        ],
+        [
+          "cannsum_npp",
+          46.65582864607154
+        ],
+        [
+          "totvegc",
+          43.01877855527982
+        ],
+        [
+          "soil3c_vr",
+          33.439748910607705
+        ],
+        [
+          "litr3c_vr",
+          32.11083899493542
+        ],
+        [
+          "cpool",
+          30.055251234098023
+        ],
+        [
+          "totcolc",
+          27.936925219008117
+        ],
+        [
+          "H2OSOI_LIQ",
+          25.72104037468074
+        ],
+        [
+          "soil4c_vr",
+          20.022226060389585
+        ],
+        [
+          "soil2c_vr",
+          18.373249185187888
+        ]
+      ],
+      "metadata_differing": [
+        "tempavg_agnpp",
+        "tempavg_bgnpp",
+        "tempavg_somhr",
+        "tempavg_t2m"
+      ]
+    }
+  }
+}

@@ -1,0 +1,546 @@
+Currently Loaded Modules:
+  1) craype-x86-milan
+  2) libfabric/2.3.1
+  3) craype-network-ofi
+  4) xpmem/2.11.5-1.3_g73ade43320bc
+  5) gpu/1.0
+  6) sqs/2.0
+  7) conda/Miniforge3-26.9.4-1
+  8) python/3.13-26.11.0
+  9) cray-dsmml/0.3.1
+ 10) PrgEnv-intel/8.6.0               (prgenv)
+ 11) intel/2025.3                     (c)
+ 12) cray-libsci/25.09.0
+ 13) craype-accel-host
+ 14) craype/2.7.35                    (c)
+ 15) cray-mpich/9.0.1                 (mpi)
+ 16) cmake/3.30.2
+ 17) cray-hdf5-parallel/1.14.3.7
+ 18) cray-netcdf-hdf5parallel/4.9.2.1
+ 19) cray-parallel-netcdf/1.12.3.19
+
+  Where:
+   c:       Compiler
+   mpi:     MPI Providers
+   prgenv:  Programming Environment Modules
+
+NERSC_FAMILY_CONDA=conda
+LSAN_SYMBOLIZER_PATH=/opt/intel/oneapi/compiler/2025.3/bin/compiler/llvm-symbolizer
+__LMOD_REF_COUNT_PE_LIBSCI_REQUIRED_PRODUCTS=PE_MPICH:1
+KIRO_TELEMETRY_CLIENT_ID=57bae66d-a85d-46e1-98a0-aeecc96ecf2f
+KIRO_CHAT_CLI_BIN_IDENTITY=unix:122:1363338350:213029352:1790384932747105361
+CRAY_LMOD_MPI=cray-mpich/8.0
+LMOD_FAMILY_CRAYPE_NETWORK_VERSION=false
+CONDA_SHLVL=1
+PYTHONUNBUFFERED=1
+STK_UNKNOWN_PATTERN_EXCHANGER=Prepost
+MPICH_GPU_SUPPORT_ENABLED=1
+CRAYPE_LINK_TYPE=dynamic
+LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:/opt/intel/oneapi/compiler/2025.3/opt/compiler/lib:/opt/intel/oneapi/compiler/2025.3/lib:/opt/cray/libfabric/2.3.1/lib64
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+CSHRCREAD=true
+CONDA_EXE=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/conda
+HOSTTYPE=x86_64
+CRAY_DSMML_ROOTDIR=/opt/cray/pe/dsmml/0.3.1
+_ModuleTable017_=c3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJweXRob24vMy4xMy0yNi4xMS4wIiwKd1YgPSAiXjAwMDAwMDAzLjAwMDAwMDAxMy4qemZpbmFsLS4wMDAwMDAwMjYuMDAwMDAwMDExLip6ZmluYWwiLAp9LApzcXMgPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvc3FzLzIuMC5sdWEiLApmdWxsTmFtZSA9ICJzcXMvMi4wIiwKbG9hZE9yZGVyID0gNiwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJzcXMiLAp3ViA9ICIwMDAwMDAwMDIuKnpmaW5hbCIsCn0sCnhwbWVtID0gewpmbiA9ICIvb3B0L2NyYXkvbW9kdWxlZmlsZXMveHBtZW0vMi4xMS41LTEuM19nNzNhZGU0
+LMOD_FAMILY_CRAYPE_ACCEL=craype-accel-host
+CRAY_DSMML_DIR=/opt/cray/pe/dsmml/0.3.1/dsmml
+__LMOD_REF_COUNT_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/bin:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/bin:1;/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/bin:1;/opt/cray/pe/hdf5/1.14.3.7/bin:1;/global/common/software/nersc9/cmake/3.30.2/bin:1;/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/bin:1;/opt/cray/pe/mpich/9.0.1/bin:1;/opt/cray/pe/craype/2.7.35/bin:1;/opt/intel/oneapi/mkl/2025.3/bin:1;/opt/intel/oneapi/compiler/2025.3/bin:1;/global/homes/t/tianyihu/.local/bin:3;/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/bin:1;/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/condabin:1;/global/homes/t/tianyihu/.local/perlmutter/python-3.13/26.11.0/bin:1;/opt/nersc/pe/bin:1;/global/common/software/nersc/bin:1;/global/common/software/nersc9/sqs/2.0/bin:1;/opt/cray/libfabric/2.3.1/bin:1;/usr/local/bin:1;/usr/bin:1;/bin:1;/usr/lib/mit/bin:1;/usr/lib/mit/sbin:1;/opt/cray/pe/bin:1
+_ModuleTable002_=cGkgPSAiY3JheS1tcGljaCIsCm5ldGNkZiA9ICJjcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwiLApwYXJhbGxlbF9uZXRjZGYgPSAiY3JheS1wYXJhbGxlbC1uZXRjZGYiLApwbmV0Y2RmID0gImNyYXktcGFyYWxsZWwtbmV0Y2RmIiwKfSwKbVQgPSB7ClsiUHJnRW52LWludGVsIl0gPSB7CmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvcmUvUHJnRW52LWludGVsLzguNi4wLmx1YSIsCmZ1bGxOYW1lID0gIlByZ0Vudi1pbnRlbC84LjYuMCIsCmxvYWRPcmRlciA9IDEwLApwcm9wVCA9IHsKdHlwZV8gPSB7CnByZ2VudiA9IDEsCn0sCn0sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiUHJnRW52LWludGVsLzguNi4wIiwK
+KIRO_LOCAL_SANDBOX_ROLLOUT_ENABLED=0
+PE_MPICH_GTL_DIR_amd_gfx90a=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+PE_LIBSCI_OMP_REQUIRES= 
+SSH_CONNECTION=128.55.64.10 56584 128.55.64.35 22
+NERSC_FAMILY_CRAYPE_ACCEL_VERSION=false
+CRAY_NETCDF_HDF5PARALLEL_VERSION=4.9.2.1
+LMOD_FAMILY_CONDA_ENV_VERSION=3.13-26.11.0
+LESSCLOSE=lessclose.sh %s %s
+CRAY_LD_LIBRARY_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib:/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib:/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/lib:/opt/cray/pe/mpich/9.0.1/gtl/lib:/opt/cray/pe/libsci/25.09.0/INTEL/2025.0/x86_64/lib:/opt/cray/pe/dsmml/0.3.1/dsmml/lib:/opt/cray/pe/lib64:/opt/cray/lib64
+PE_NETCDF_HDF5PARALLEL_DIR=/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1
+NERSC_FAMILY_CRAYPE_ACCEL=craype-accel-host
+NERSC_FAMILY_NETCDF_VERSION=4.9.2.1
+XKEYSYMDB=/usr/X11R6/lib/X11/XKeysymDB
+PE_ENV=INTEL
+COMP_ROF=mosart
+__LMOD_REF_COUNT_PE_DSMML_PKGCONFIG_LIBS=dsmml:1
+__LMOD_REF_COUNT_PE_FORTRAN_PKGCONFIG_LIBS=hdf5hl_fortran_parallel:1;hdf5_fortran_parallel:1;mpichf90:1
+__LMOD_REF_COUNT_C_INCLUDE_PATH=/opt/intel/oneapi/mkl/2025.3/include:1
+LMOD_FAMILY_CRAYPE_CPU=craype-x86-milan
+OCL_ICD_FILENAMES=/opt/intel/oneapi/compiler/2025.3/lib/libintelocl.so
+CRAY_LMOD_COMPILER=intel/2023.2
+LMOD_MODULERCFILE=/opt/nersc/pe/etc/lmod/modulerc.lua
+CRAY_DSMML_PREFIX=/opt/cray/pe/dsmml/0.3.1/dsmml
+PE_PRODUCT_LIST=CRAYPE:CRAYPE_X86_MILAN:CRAY_ACCEL
+LMOD_IGNORE_CACHE=1
+LMOD_FAMILY_MPI_VERSION=9.0.1
+LIBGL_ALWAYS_INDIRECT=1
+PE_PERFTOOLS_MPICH_LIBDIR=/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/lib
+PE_MPICH_GTL_DIR_amd_gfx906=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+PE_LIBSCI_MODULE_NAME=cray-libsci/25.09.0
+LANG=en_US.UTF-8
+LMOD_SYSTEM_NAME=perlmutter
+TZ=America/Los_Angeles
+_ModuleTable019_=bGVzL25ldGNkZi1oZGY1cGFyYWxsZWwvY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuMy9jcmF5LW5ldGNkZi1oZGY1cGFyYWxsZWwvNC45LjIiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2hkZjUtcGFyYWxsZWwvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjAvY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuMyIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbXBpL2ludGVsLzIwMjMuMi9vZmkvMS4wL2NyYXktbXBpY2gvOC4wIgosICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb21uZXQvaW50ZWwvMjAyMy4yL29maS8xLjAiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbXBpbGVyL2ludGVsLzIwMjMuMiIK
+NERSC_FAMILY_PRGENV=PrgEnv-intel
+PE_MPICH_GTL_DIR_amd_gfx908=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+NETCDF_DIR=/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2
+PE_DSMML_MODULE_NAME=cray-dsmml
+COMP_GLC=sglc
+NERSC_FAMILY_CONDA_ENV_VERSION=3.13-26.11.0
+WINDOWMANAGER=xterm
+MPICH_ENV_DISPLAY=1
+_ModuleTable008_=IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5LW1waWNoLzkuMC4xIiwKd1YgPSAiMDAwMDAwMDA5LjAwMDAwMDAwMC4wMDAwMDAwMDEuKnpmaW5hbCIsCn0sClsiY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsIl0gPSB7CmFjdGlvbkEgPSB7CiJwcmVwZW5kX3BhdGgoXCJNT0RVTEVQQVRIXCIsXCIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9uZXRjZGYtaGRmNXBhcmFsbGVsL2NyYXktaGRmNS1wYXJhbGxlbC8xLjE0LjMvY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsLzQuOS4yXCIpIiwKfSwKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvaGRmNS1wYXJhbGxlbC9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMC9jcmF5
+LESS=-M -I -R
+PE_MPICH_GTL_LIBS_nvidia70=-lmpi_gtl_cuda
+LMOD_FAMILY_COMPILER_VERSION=2025.3
+MSAN_SYMBOLIZER_PATH=/opt/intel/oneapi/compiler/2025.3/bin/compiler/llvm-symbolizer
+HOSTNAME=login26
+NERSC_FAMILY_CONDA_VERSION=Miniforge3-26.9.4-1
+LMOD_SYSTEM_DEFAULT_MODULES=craype-x86-milan:craype-network-ofi:perftools-base:xpmem:PrgEnv-gnu:cpe:gpu:sqs:darshan
+OLDPWD=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc
+CRAY_HDF5_PARALLEL_VERSION=1.14.3.7
+KMP_INIT_AT_FORK=FALSE
+CSHEDIT=emacs
+C_INCLUDE_PATH=/opt/intel/oneapi/mkl/2025.3/include
+HDF5_ROOT=/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0
+PNETCDF_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0
+AGENT_CONTEXT_OUT=/tmp/agent-context-out-403634-1795600525069071155-toolu_bdrk_01JAMyFYFoFsnadBR83b9DMu.fifo
+BLA_VENDOR=Intel10_64_dyn
+GPG_TTY=/dev/pts/51
+LMOD_CASE_INDEPENDENT_SORTING=yes
+LESS_ADVANCED_PREPROCESSOR=no
+COLORTERM=1
+FPATH=/opt/cray/pe/lmod/lmod/init/ksh_funcs
+GSETTINGS_SCHEMA_DIR_CONDA_BACKUP=
+_ModuleTable007_=ICJjcmF5LWxpYnNjaS8yNS4wOS4wIiwKd1YgPSAiMDAwMDAwMDI1LjAwMDAwMDAwOS4qemZpbmFsIiwKfSwKWyJjcmF5LW1waWNoIl0gPSB7CmFjdGlvbkEgPSB7CiJwcmVwZW5kX3BhdGgoXCJNT0RVTEVQQVRIXCIsXCIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9tcGkvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjBcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb21uZXQvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC85LjAuMS5sdWEiLApmdWxsTmFtZSA9ICJjcmF5LW1waWNoLzkuMC4xIiwKbG9hZE9yZGVyID0gMTUsCnByb3BUID0gewp0eXBlXyA9IHsKbXBpID0gMSwKfSwKfSwKc3RhY2tEZXB0aCA9
+NERSC_FAMILY_PARALLEL_NETCDF_VERSION=1.12.3.19
+PE_HDF5_PARALLEL_FORTRAN_PKGCONFIG_LIBS=hdf5hl_fortran_parallel:hdf5_fortran_parallel
+KIRO_FEED_FILE=/global/homes/t/tianyihu/.local/share/kiro-cli/feed.json
+__LMOD_REF_COUNT_NLSPATH=:1
+__LMOD_REF_COUNT_CPLUS_INCLUDE_PATH=/opt/intel/oneapi/mkl/2025.3/include:1
+LMOD_FAMILY_CONDA=conda
+CONDA_PREFIX=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python
+LMOD_FAMILY_CRAYPE_NETWORK=craype-network-ofi
+JAVA_HOME=/usr/lib64/jvm/java-11-openjdk-11
+NERSC_FAMILY_NETCDF=cray-netcdf-hdf5parallel
+COMP_ICE=sice
+LMOD_FAMILY_CRAYPE_VERSION=2.7.35
+PE_XPMEM_PKGCONFIG_LIBS=cray-xpmem
+CRAY_HDF5_PARALLEL_DIR=/opt/cray/pe/hdf5-parallel/1.14.3.7
+LMOD_FAMILY_HDF5=cray-hdf5-parallel
+MACHTYPE=x86_64-suse-linux
+LMOD_RC=/opt/nersc/pe/etc/lmod/lmodrc.lua
+__LMOD_REF_COUNT_LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:1;/opt/intel/oneapi/compiler/2025.3/opt/compiler/lib:1;/opt/intel/oneapi/compiler/2025.3/lib:1;/opt/cray/libfabric/2.3.1/lib64:1
+__LMOD_REF_COUNT_PKG_CONFIG_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib/pkgconfig:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib/pkgconfig:1;/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib/pkgconfig:1;/opt/cray/pe/craype/2.7.35/pkg-config:1;/opt/intel/oneapi/mkl/2025.3/lib/pkgconfig:1;/opt/intel/oneapi/compiler/2025.3/lib/pkgconfig:1;/opt/cray/pe/dsmml/0.3.1/dsmml/lib/pkgconfig:1;/opt/cray/libfabric/2.3.1/lib64/pkgconfig:1
+NERSC_FAMILY_CRAYPE=craype
+R_LIBS_USER=/pscratch/sd/t/tianyihu/neonsoil/rneonsoil_packages
+INTEL_COMPILER_TYPE=ONEAPI
+PE_PKGCONFIG_PRODUCTS=PE_PARALLEL_NETCDF:PE_NETCDF_HDF5PARALLEL:PE_MPICH:PE_LIBSCI:PE_DSMML:PE_XPMEM
+_ModuleTable015_=TU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29tcGlsZXIvaW50ZWwvMjAyMy4yXCIpIiwgInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbW5ldC9pbnRlbC8yMDIzLjIvb2ZpLzEuMFwiKSIsCn0sCmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvcmUvaW50ZWwvMjAyNS4zLmx1YSIsCmZ1bGxOYW1lID0gImludGVsLzIwMjUuMyIsCmxvYWRPcmRlciA9IDExLApwcm9wVCA9IHsKdHlwZV8gPSB7CmNvbXBpbGVyID0gMSwKfSwKfSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJpbnRlbC8yMDI1LjMiLAp3ViA9ICIwMDAw
+CRAY_MPICH_BASEDIR=/opt/cray/pe/mpich/9.0.1/ofi
+GIT_EDITOR=true
+_CONDA_EXE=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/conda
+HUGETLB_VERBOSE=0
+PE_MPICH_GTL_DIR_nvidia80=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+_ModuleTable004_=T3JkZXIgPSA3LApwcm9wVCA9IHt9LApyZWZfY291bnQgPSAxLApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNvbmRhIiwKd1YgPSAiKm1pbmlmb3JnZS4wMDAwMDAwMDMuKnpmaW5hbC0uMDAwMDAwMDI2LjAwMDAwMDAwOS4wMDAwMDAwMDQuKnpmaW5hbC0uMDAwMDAwMDAxLip6ZmluYWwiLAp9LApbImNyYXktZHNtbWwiXSA9IHsKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29yZS9jcmF5LWRzbW1sLzAuMy4xLmx1YSIsCmZ1bGxOYW1lID0gImNyYXktZHNtbWwvMC4zLjEiLApsb2FkT3JkZXIgPSA5LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXkt
+CRAY_HDF5_PARALLEL_PREFIX=/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0
+MINICOM=-c on
+COMP_WAV=swav
+MOAB_ROOT=/global/cfs/cdirs/e3sm/software/moab/intel
+PE_MPICH_PKGCONFIG_VARIABLES=PE_MPICH_GTL_DIR_@accelerator@:PE_MPICH_GTL_LIBS_@accelerator@
+PE_MPICH_PKGCONFIG_LIBS=mpich
+_CE_M=
+__LMOD_REF_COUNT_DIAGUTIL_PATH=:1
+COMP_OCN=socn
+OSTYPE=linux
+NERSC_FAMILY_LIBSCI=cray-libsci
+CC=gcc
+XDG_SESSION_ID=37516
+PROJ_DATA=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/share/proj
+CRAY_DSMML_VER=0.3.1
+KIRO_VOICE_SUPPORTED=0
+NERSC_FAMILY_HDF5_VERSION=1.14.3.7
+USER=tianyihu
+NERSC_FAMILY_HDF5=cray-hdf5-parallel
+CMPLR_ROOT=/opt/intel/oneapi/compiler/2025.3
+PAGER=less
+PE_MPICH_GENCOMPILERS_INTEL=2022.1
+ASAN_SYMBOLIZER_PATH=/opt/intel/oneapi/compiler/2025.3/bin/compiler/llvm-symbolizer
+NERSC_FAMILY_COMPILER_VERSION=2025.3
+LMOD_FAMILY_PRGENV_VERSION=8.6.0
+LMOD_FAMILY_LIBSCI=cray-libsci
+MAN_POSIXLY_CORRECT=1
+KIRO_TUI_READY_FILE=/tmp/kiro-tui-ready-28931f78-c185-4c8b-b90b-a7ff0848920f/ready
+_ModuleTable012_=TmFtZSA9ICJjcmF5cGUtYWNjZWwtaG9zdCIsCmxvYWRPcmRlciA9IDEzLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXlwZS1hY2NlbC1ob3N0IiwKd1YgPSAiTS4qemZpbmFsIiwKfSwKWyJjcmF5cGUtbmV0d29yay1vZmkiXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL25ldC9vZmkvMS4wXCIpIiwKfSwKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdC9jcmF5cGUtbmV0d29yay1vZmkubHVhIiwKZnVsbE5hbWUgPSAiY3JheXBlLW5ldHdvcmstb2ZpIiwKbG9h
+COMP_CPL=cpl
+PE_MPICH_GTL_LIBS_ponteVecchio=-lmpi_gtl_ze
+PE_LIBSCI_GENCOMPILERS_INTEL_x86_64=2025.0
+CRAY_CPU_TARGET=x86-milan
+PE_LIBSCI_VOLATILE_PRGENV=INTEL
+PKGCONFIG_ENABLED=1
+__LMOD_REF_COUNT_MODULEPATH=/opt/cray/pe/lmod/modulefiles/parallel-netcdf/cray-mpich/8.0/cray-parallel-netcdf/1.12.3:1;/opt/cray/pe/lmod/modulefiles/netcdf-hdf5parallel/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2:1;/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3:1;/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0:2;/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0:1;/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2:1;/opt/cray/pe/lmod/modulefiles/mix_compilers:1;/opt/cray/pe/lmod/modulefiles/net/ofi/1.0:1;/opt/cray/pe/lmod/modulefiles/cpu/x86-milan/1.0:1;/opt/cray/pe/modulefiles/Linux:1;/opt/cray/pe/modulefiles/Core:1;/opt/cray/pe/lmod/lmod/modulefiles/Core:1;/opt/cray/pe/lmod/modulefiles/core:1;/opt/cray/pe/lmod/modulefiles/craype-targets/default:1;/global/common/software/nersc/pe/modulefiles_hotfixes:1;/opt/nersc/pe/modulefiles:1;/opt/cray/modulefiles:1
+KIRO_CHAT_CLI_BIN=/global/u1/t/tianyihu/.local/bin/kiro-cli-chat
+CXX20=g++ -std=gnu++20
+MORE=-sl
+PE_FORTRAN_PKGCONFIG_LIBS=hdf5hl_fortran_parallel:hdf5_fortran_parallel:mpichf90
+__LMOD_REF_COUNT_CRAY_LD_LIBRARY_PATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib:1;/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib:1;/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/lib:1;/opt/cray/pe/mpich/9.0.1/gtl/lib:1;/opt/cray/pe/libsci/25.09.0/INTEL/2025.0/x86_64/lib:1;/opt/cray/pe/dsmml/0.3.1/dsmml/lib:1;/opt/cray/pe/lib64:1;/opt/cray/lib64:1
+KIRO_INFRA_SAFETY_ROLLOUT_ENABLED=0
+CRAY_LIBSCI_BASE_DIR=/opt/cray/pe/libsci/25.09.0
+CONDA_ENVS_DIRS=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13
+KIRO_TELEMETRY_OTLP_ENDPOINT=https://prod.us-east-1.telemetry-v2.kiro.dev
+PWD=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/case/ABBY/olmt_prepare/ABBY_ctrlvertsoc_prep_I1850CNRDCTCBC_ad_spinup
+PE_MPICH_GTL_DIR_ponteVecchio=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+PE_MPICH_GTL_DIR_nvidia70=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+CRAY_TCMALLOC_MEMFS_FORCE=1
+HOME=/global/homes/t/tianyihu
+CONDA_PYTHON_EXE=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/python
+KIRO_TUI_TELEMETRY_KEY_FILE=/tmp/kiro-tui-telemetry-16fbea35-a5c0-4548-aa1a-a22d9eacc2d5.key
+PELOCAL_PRGENV=true
+CMAKE_PREFIX_PATH=/global/common/software/nersc9/cmake/3.30.2:/opt/intel/oneapi/mkl/2025.3/lib/cmake:/opt/intel/oneapi/compiler/2025.3
+NERSC_HOST=perlmutter
+PE_LIBSCI_REQUIRED_PRODUCTS=PE_MPICH
+PE_MPICH_GTL_LIBS_amd_gfx942=-lmpi_gtl_hsa
+LMOD_SYSHOST=perlmutter
+UBSAN_SYMBOLIZER_PATH=/opt/intel/oneapi/compiler/2025.3/bin/compiler/llvm-symbolizer
+PE_MPICH_GTL_LIBS_amd_gfx940=-lmpi_gtl_hsa
+TERM_PROGRAM=tmux
+HOST=login26
+SSH_CLIENT=128.55.64.10 56584 22
+TERM_PROGRAM_VERSION=3.3a
+LMOD_VERSION=8.7.60
+__LMOD_REF_COUNT_LMOD_MODULERCFILE=/opt/nersc/pe/etc/lmod/modulerc.lua:1
+KIRO_CHAT_CLI_FALLBACK_BIN=/global/homes/t/tianyihu/.local/share/kiro-cli/run/chat-cli-2.24.1
+XNLSPATH=/usr/X11R6/lib/X11/nls
+NERSC_FAMILY_MPI=cray-mpich
+PE_MPICH_FORTRAN_PKGCONFIG_LIBS=mpichf90
+CPATH=/opt/intel/oneapi/mkl/2025.3/include
+LMOD_FAMILY_HARDWARE_VERSION=1.0
+AWS_EXECUTION_ENV=AmazonQ-For-CLI Version/2.24.1 acp-client/kiro-tui
+TMUX=/run/tmux/108219/default,1443289,0
+PE_LIBSCI_PKGCONFIG_LIBS=libsci_mpi:libsci
+XDG_SESSION_TYPE=tty
+NERSC_LMOD_CONFIGDIR=/opt/nersc/pe/etc/lmod
+SDK_HOME=/usr/lib64/jvm/java-11-openjdk-11
+CRAY_LMOD_CPU=x86-milan/1.0
+PE_MPICH_GTL_LIBS_nvidia80=-lmpi_gtl_cuda
+PE_LIBSCI_OMP_REQUIRES_openmp=_mp
+LMOD_FAMILY_CRAYPE_CPU_VERSION=false
+NERSC_FAMILY_LIBSCI_VERSION=25.09.0
+COMP_ATM=datm
+BASH_ENV=/opt/cray/pe/lmod/lmod/init/bash
+XDG_DATA_DIRS=/usr/share
+__LMOD_REF_COUNT_PE_MPICH_FORTRAN_PKGCONFIG_LIBS=mpichf90:1
+JSC_numberOfGCMarkers=1
+KMP_DUPLICATE_LIB_OK=True
+MPICH_COLL_SYNC=MPI_Bcast
+LMOD_FAMILY_HDF5_VERSION=1.14.3.7
+CRAY_LMOD_NET=ofi/1.0
+__LMOD_REF_COUNT_PE_PKGCONFIG_PRODUCTS=PE_PARALLEL_NETCDF:1;PE_NETCDF_HDF5PARALLEL:1;PE_MPICH:1;PE_LIBSCI:1;PE_DSMML:1;PE_XPMEM:1
+KIRO_TUI_READY_TOKEN=b92d3d85-52e2-472d-8d21-95c46e035f9a
+PE_MPICH_MODULE_NAME=cray-mpich
+_CE_CONDA=
+NLSPATH=::
+LIBGL_DEBUG=quiet
+PNETCDF_DIR=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0
+GSETTINGS_SCHEMA_DIR=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/share/glib-2.0/schemas
+KIRO_TUI_FORCE_COLOR=2
+HDF5=/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0
+MPICH_VERSION_DISPLAY=1
+GATOR_INITIAL_MB=4000MB
+LMOD_FAMILY_CRAYPE_ACCEL_VERSION=false
+ADIOS2_DIR=/global/cfs/cdirs/e3sm/3rdparty/adios2/2.9.1/cray-mpich-8.1.25/intel-2023.1.0
+PE_LIBSCI_VOLATILE_PKGCONFIG_PATH=/opt/cray/pe/libsci/25.09.0/@PRGENV@/@PE_LIBSCI_GENCOMPS@/@PE_LIBSCI_TARGET@/lib/pkgconfig
+JDK_HOME=/usr/lib64/jvm/java-11-openjdk-11
+__LMOD_REF_COUNT_PE_MPICH_FIXED_PRGENV=INTEL:1
+KIRO_VERSION_OVERRIDE=2.24.1
+CRAY_PARALLEL_NETCDF_PREFIX=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0
+__LMOD_REF_COUNT_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:1;/opt/intel/oneapi/compiler/2025.3/lib:1
+SETVARS_CALL=1
+PE_MPICH_GTL_DIR_amd_gfx940=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+PE_MPICH_GTL_DIR_amd_gfx942=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+PROFILEREAD=true
+TMPDIR=/tmp
+LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:/opt/intel/oneapi/compiler/2025.3/lib
+_ModuleTable021_=c2MvcGUvbW9kdWxlZmlsZXNfaG90Zml4ZXMiCiwgIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMiLCAiL29wdC9jcmF5L21vZHVsZWZpbGVzIiwKfSwKc3lzdGVtQmFzZU1QQVRIID0gIi9vcHQvY3JheS9wZS9tb2R1bGVmaWxlcy9MaW51eDovb3B0L2NyYXkvcGUvbW9kdWxlZmlsZXMvQ29yZTovb3B0L2NyYXkvcGUvbG1vZC9sbW9kL21vZHVsZWZpbGVzL0NvcmU6L29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29yZTovb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jcmF5cGUtdGFyZ2V0cy9kZWZhdWx0Oi9nbG9iYWwvY29tbW9uL3NvZnR3YXJlL25lcnNjL3BlL21vZHVsZWZpbGVzX2hvdGZpeGVzOi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXM6L29wdC9jcmF5
+KIRO_TURN_MARKER_DIR=/global/homes/t/tianyihu/.local/share/kiro-cli/run/turn-markers
+__LMOD_REF_COUNT_CMAKE_PREFIX_PATH=/global/common/software/nersc9/cmake/3.30.2:1;/opt/intel/oneapi/mkl/2025.3/lib/cmake:1;/opt/intel/oneapi/compiler/2025.3:1
+LMOD_sys=Linux
+PE_PKGCONFIG_LIBS=hdf5_hl_parallel:hdf5_parallel:mpich:libsci_mpi:libsci:dsmml
+LID=261125-015605
+_ModuleTable010_=bGVsLW5ldGNkZi9jcmF5LW1waWNoLzguMC9jcmF5LXBhcmFsbGVsLW5ldGNkZi8xLjEyLjNcIikiLAp9LApmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9tcGkvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjAvY3JheS1wYXJhbGxlbC1uZXRjZGYvMS4xMi4zLjE5Lmx1YSIsCmZ1bGxOYW1lID0gImNyYXktcGFyYWxsZWwtbmV0Y2RmLzEuMTIuMy4xOSIsCmxvYWRPcmRlciA9IDE5LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXktcGFyYWxsZWwtbmV0Y2RmLzEuMTIuMy4xOSIsCndWID0gIjAwMDAwMDAwMS4wMDAwMDAwMTIuMDAwMDAwMDAzLjAwMDAwMDAxOS4qemZpbmFsIiwK
+CRAY_ACCEL_TARGET=host
+CMAKE_DIR=/global/common/software/nersc9/cmake/3.30.2
+PE_NETCDF_HDF5PARALLEL_CXX_PKGCONFIG_LIBS=netcdf-cxx4_parallel
+KIRO_LITE_ROLLOUT_ENABLED=0
+PE_NETCDF_HDF5PARALLEL_PKGCONFIG_LIBS=netcdf_parallel
+LMOD_FAMILY_PARALLEL_NETCDF_VERSION=1.12.3.19
+_ModuleTable001_=X01vZHVsZVRhYmxlXyA9IHsKTVR2ZXJzaW9uID0gMywKY19yZWJ1aWxkVGltZSA9IGZhbHNlLApjX3Nob3J0VGltZSA9IGZhbHNlLApkZXB0aFQgPSB7fSwKZmFtaWx5ID0gewpQcmdFbnYgPSAiUHJnRW52LWludGVsIiwKY29tcGlsZXIgPSAiaW50ZWwiLApjb25kYSA9ICJjb25kYSIsCmNvbmRhX2VudiA9ICJweXRob24iLApjcmF5cGUgPSAiY3JheXBlIiwKY3JheXBlX2FjY2VsID0gImNyYXlwZS1hY2NlbC1ob3N0IiwKY3JheXBlX2NwdSA9ICJjcmF5cGUteDg2LW1pbGFuIiwKY3JheXBlX25ldHdvcmsgPSAiY3JheXBlLW5ldHdvcmstb2ZpIiwKaGFyZHdhcmUgPSAiZ3B1IiwKaGRmNSA9ICJjcmF5LWhkZjUtcGFyYWxsZWwiLApsaWJzY2kgPSAiY3JheS1saWJzY2kiLApt
+PROJ_NETWORK=ON
+LMOD_FAMILY_HARDWARE=gpu
+KIRO_ENABLED_FEATURES=["voice","remote_sandbox","v2_non_interactive","tangent","remote_changelog","cloud_config","session_dashboard"]
+LOADEDMODULES=craype-x86-milan:libfabric/2.3.1:craype-network-ofi:xpmem/2.11.5-1.3_g73ade43320bc:gpu/1.0:sqs/2.0:conda/Miniforge3-26.9.4-1:python/3.13-26.11.0:cray-dsmml/0.3.1:PrgEnv-intel/8.6.0:intel/2025.3:cray-libsci/25.09.0:craype-accel-host:craype/2.7.35:cray-mpich/9.0.1:cmake/3.30.2:cray-hdf5-parallel/1.14.3.7:cray-netcdf-hdf5parallel/4.9.2.1:cray-parallel-netcdf/1.12.3.19
+LMOD_AVAIL_STYLE=grouped:system
+DIAGUTIL_PATH=::
+CRAYPE_NETWORK_TARGET=ofi
+__LMOD_REF_COUNT_ACLOCAL_PATH=/global/common/software/nersc9/cmake/3.30.2/share/aclocal:1
+_ModuleTable006_=MTQuMy43IiwKbG9hZE9yZGVyID0gMTcsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuMy43IiwKd1YgPSAiMDAwMDAwMDAxLjAwMDAwMDAxNC4wMDAwMDAwMDMuMDAwMDAwMDA3Lip6ZmluYWwiLAp9LApbImNyYXktbGlic2NpIl0gPSB7CmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NvbXBpbGVyL2ludGVsLzIwMjMuMi9jcmF5LWxpYnNjaS8yNS4wOS4wLmx1YSIsCmZ1bGxOYW1lID0gImNyYXktbGlic2NpLzI1LjA5LjAiLApsb2FkT3JkZXIgPSAxMiwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9
+__LMOD_REF_COUNT_MANPATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/share/man:1;/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/share/man:1;/opt/cray/pe/mpich/9.0.1/ofi/man:1;/opt/cray/pe/mpich/9.0.1/man/mpich:1;/opt/cray/pe/craype/2.7.35/man:1;/opt/cray/pe/libsci/25.09.0/share/man:1;/opt/intel/oneapi/compiler/2025.3/share/man:1;/opt/cray/pe/dsmml/0.3.1/dsmml/man:1;/opt/cray/libfabric/2.3.1/share/man:1;/opt/cray/pe/lmod/lmod/share/man:1;/usr/local/man:1;/usr/share/man:1
+PE_PARALLEL_NETCDF_DIR=/opt/cray/pe/parallel-netcdf/1.12.3.19
+CFS=/global/cfs/cdirs
+SCRATCH=/pscratch/sd/t/tianyihu
+HDF5_DIR=/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0
+_ModuleTable003_=d1YgPSAiMDAwMDAwMDA4LjAwMDAwMDAwNi4qemZpbmFsIiwKfSwKY21ha2UgPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvY21ha2UvMy4zMC4yLmx1YSIsCmZ1bGxOYW1lID0gImNtYWtlLzMuMzAuMiIsCmxvYWRPcmRlciA9IDE2LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNtYWtlLzMuMzAuMiIsCndWID0gIjAwMDAwMDAwMy4wMDAwMDAwMzAuMDAwMDAwMDAyLip6ZmluYWwiLAp9LApjb25kYSA9IHsKZm4gPSAiL29wdC9uZXJzYy9wZS9tb2R1bGVmaWxlcy9jb25kYS9NaW5pZm9yZ2UzLTI2LjkuNC0xLmx1YSIsCmZ1bGxOYW1lID0gImNvbmRhL01pbmlmb3JnZTMtMjYuOS40LTEiLApsb2Fk
+LMOD_ROOT=/opt/cray/pe/lmod
+KIRO_VERSION=2.24.1
+CONDA_PROMPT_MODIFIER=(nersc-python) 
+SSH_TTY=/dev/pts/2
+HWASAN_SYMBOLIZER_PATH=/opt/intel/oneapi/compiler/2025.3/bin/compiler/llvm-symbolizer
+_ModuleTable022_=L21vZHVsZWZpbGVzIiwKfQo=
+KIRO_TELEMETRY_ENABLED=true
+PE_LIBSCI_GENCOMPS_INTEL_x86_64=20250
+FROM_HEADER=
+CRAY_MPICH_ROOTDIR=/opt/cray/pe/mpich/9.0.1
+NERSC_PYMON_UUID=7e5f08f1-36a0-43f8-9171-36382a315318
+_ModuleTable013_=ZE9yZGVyID0gMywKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5cGUtbmV0d29yay1vZmkiLAp3ViA9ICJNLip6ZmluYWwiLAp9LApbImNyYXlwZS14ODYtbWlsYW4iXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NwdS94ODYtbWlsYW4vMS4wXCIpIiwKfSwKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdC9jcmF5cGUteDg2LW1pbGFuLmx1YSIsCmZ1bGxOYW1lID0gImNyYXlwZS14ODYtbWlsYW4iLApsb2FkT3JkZXIgPSAxLApwcm9wVCA9IHt9LApzdGFja0Rl
+MOTD_SHOWN=pam
+MAIL=/var/spool/mail/tianyihu
+PE_INTEL_FIXED_PKGCONFIG_PATH=/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/lib/pkgconfig
+CXX=g++
+_CONDA_ROOT=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1
+NERSC_FAMILY_MPI_VERSION=9.0.1
+_ModuleTable016_=MDIwMjUuMDAwMDAwMDAzLip6ZmluYWwiLAp9LApsaWJmYWJyaWMgPSB7CmZuID0gIi9vcHQvY3JheS9tb2R1bGVmaWxlcy9saWJmYWJyaWMvMi4zLjEiLApmdWxsTmFtZSA9ICJsaWJmYWJyaWMvMi4zLjEiLApsb2FkT3JkZXIgPSAyLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImxpYmZhYnJpYyIsCndWID0gIl4wMDAwMDAwMi4wMDAwMDAwMDMuMDAwMDAwMDAxLip6ZmluYWwiLAp9LApweXRob24gPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvcHl0aG9uLzMuMTMtMjYuMTEuMC5sdWEiLApmdWxsTmFtZSA9ICJweXRob24vMy4xMy0yNi4xMS4wIiwKbG9hZE9yZGVyID0gOCwKcHJvcFQgPSB7fSwK
+TSAN_SYMBOLIZER_PATH=/opt/intel/oneapi/compiler/2025.3/bin/compiler/llvm-symbolizer
+__LMOD_REF_COUNT_PE_MPICH_GENCOMPILERS_INTEL=2022.1:1
+LESSKEY=/etc/lesskey.bin
+_ModuleTable009_=LWhkZjUtcGFyYWxsZWwvMS4xNC4zL2NyYXktbmV0Y2RmLWhkZjVwYXJhbGxlbC80LjkuMi4xLmx1YSIsCmZ1bGxOYW1lID0gImNyYXktbmV0Y2RmLWhkZjVwYXJhbGxlbC80LjkuMi4xIiwKbG9hZE9yZGVyID0gMTgsCnByb3BUID0ge30sCnN0YWNrRGVwdGggPSAwLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiY3JheS1uZXRjZGYtaGRmNXBhcmFsbGVsLzQuOS4yLjEiLAp3ViA9ICIwMDAwMDAwMDQuMDAwMDAwMDA5LjAwMDAwMDAwMi4wMDAwMDAwMDEuKnpmaW5hbCIsCn0sClsiY3JheS1wYXJhbGxlbC1uZXRjZGYiXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL3BhcmFs
+SHELL=/bin/bash
+TERM=screen-256color
+KIRO_SESSION_ID=c8272649-6ca1-4caf-a3ed-3c2817997864
+CRAY_PARALLEL_NETCDF_VERSION=1.12.3.19
+CRAY_MPICH_VER=9.0.1
+LMOD_ADMIN_FILE=/opt/nersc/pe/etc/lmod/admin.list
+XDG_SESSION_CLASS=user
+PE_MPICH_FIXED_PRGENV=INTEL
+CRAY_NETCDF_HDF5PARALLEL_DIR=/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1
+CRAY_LIBSCI_PREFIX=/opt/cray/pe/libsci/25.09.0/INTEL/2025.0/x86_64
+LMOD_SITE_NAME=NERSC
+LMOD_FAMILY_CONDA_VERSION=Miniforge3-26.9.4-1
+NERSC_FAMILY_COMPILER=intel
+LMOD_FAMILY_PRGENV=PrgEnv-intel
+MAMBA_ROOT_PREFIX=/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1
+_ModuleTable_Sz_=22
+COMP_ESP=sesp
+CRAY_LIBSCI_VERSION=25.09.0
+FI_MR_CACHE_MONITOR=kdreg2
+__LMOD_REF_COUNT_CPATH=/opt/intel/oneapi/mkl/2025.3/include:1
+LS_OPTIONS=--color=auto
+MPICH_SMP_SINGLE_COPY_MODE=CMA
+LMOD_FAMILY_COMPILER=intel
+_ModuleTable018_=MzMyMGJjIiwKZnVsbE5hbWUgPSAieHBtZW0vMi4xMS41LTEuM19nNzNhZGU0MzMyMGJjIiwKbG9hZE9yZGVyID0gNCwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJ4cG1lbSIsCndWID0gIjAwMDAwMDAwMi4wMDAwMDAwMTEuMDAwMDAwMDA1Lip6ZmluYWwtLjAwMDAwMDAwMS4wMDAwMDAwMDMuKl8uKmcuMDAwMDAwMDczLiphZGUuMDAwMDQzMzIwLipiYy4qemZpbmFsIiwKfSwKfSwKbXBhdGhBID0gewoKIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL3BhcmFsbGVsLW5ldGNkZi9jcmF5LW1waWNoLzguMC9jcmF5LXBhcmFsbGVsLW5ldGNkZi8xLjEyLjMiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZp
+CRAY_DSMML_BASEDIR=/opt/cray/pe/dsmml/0.3.1
+NERSC_FAMILY_PNETCDF=cray-parallel-netcdf
+CRAY_XPMEM_POST_LINK_OPTS=-L/usr/lib64
+COMP_LND=elm
+KIRO_CLI_ACP_CLIENT_NAME=kiro-tui
+LMOD_FAMILY_PNETCDF_VERSION=1.12.3.19
+TMUX_PANE=%0
+ADIOS2_ROOT=/global/cfs/cdirs/e3sm/3rdparty/adios2/2.9.1/cray-mpich-8.1.25/intel-2023.1.0
+SHLVL=4
+CRAY_LIBSCI_PREFIX_DIR=/opt/cray/pe/libsci/25.09.0/INTEL/2025.0/x86_64
+G_FILENAME_ENCODING=@locale,UTF-8,ISO-8859-15,CP1252
+PYTHONPATH=/global/u1/t/tianyihu/E3SM_Hu/cime:/global/u1/t/tianyihu/E3SM_Hu/cime/CIME/Tools:/opt/nersc/pymon
+ACLOCAL_PATH=/global/common/software/nersc9/cmake/3.30.2/share/aclocal
+PE_HDF5_PARALLEL_DIR=/opt/cray/pe/hdf5-parallel/1.14.3.7
+NCCL_NET_GDR_LEVEL=PHB
+MANPATH=/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/share/man:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/share/man:/opt/cray/pe/mpich/9.0.1/ofi/man:/opt/cray/pe/mpich/9.0.1/man/mpich:/opt/cray/pe/craype/2.7.35/man:/opt/cray/pe/libsci/25.09.0/share/man:/opt/intel/oneapi/compiler/2025.3/share/man:/opt/cray/pe/dsmml/0.3.1/dsmml/man:/opt/cray/libfabric/2.3.1/share/man:/opt/cray/pe/lmod/lmod/share/man:/usr/local/man:/usr/share/man
+NERSC_FAMILY_CRAYPE_VERSION=2.7.35
+CRAY_DSMML_VERSION=0.3.1
+INTEL_PATH=/opt/intel/oneapi/compiler/2025.3
+MPICH_DIR=/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1
+INTEL_VERSION=2025.3
+PE_MPICH_GTL_LIBS_nvidia90=-lmpi_gtl_cuda
+PE_HDF5_PARALLEL_PKGCONFIG_LIBS=hdf5_hl_parallel:hdf5_parallel
+__LMOD_REF_COUNT_CONDA_ENVS_DIRS=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13:1
+PE_PARALLEL_NETCDF_PKGCONFIG_LIBS=pnetcdf
+LMOD_FAMILY_NETCDF=cray-netcdf-hdf5parallel
+MODULEPATH=/opt/cray/pe/lmod/modulefiles/parallel-netcdf/cray-mpich/8.0/cray-parallel-netcdf/1.12.3:/opt/cray/pe/lmod/modulefiles/netcdf-hdf5parallel/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2:/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0:/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0:/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2:/opt/cray/pe/lmod/modulefiles/mix_compilers:/opt/cray/pe/lmod/modulefiles/net/ofi/1.0:/opt/cray/pe/lmod/modulefiles/cpu/x86-milan/1.0:/opt/cray/pe/modulefiles/Linux:/opt/cray/pe/modulefiles/Core:/opt/cray/pe/lmod/lmod/modulefiles/Core:/opt/cray/pe/lmod/modulefiles/core:/opt/cray/pe/lmod/modulefiles/craype-targets/default:/global/common/software/nersc/pe/modulefiles_hotfixes:/opt/nersc/pe/modulefiles:/opt/cray/modulefiles
+CIMEROOT=/global/u1/t/tianyihu/E3SM_Hu/cime
+CRAY_MPICH_DIR=/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1
+LMOD_FAMILY_CRAYPE=craype
+LOGNAME=tianyihu
+NERSC_FAMILY_CONDA_ENV=python
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/108219/bus
+CRAY_MPICH_VERSION=9.0.1
+XDG_RUNTIME_DIR=/run/user/108219
+MKLROOT=/opt/intel/oneapi/mkl/2025.3
+CPLUS_INCLUDE_PATH=/opt/intel/oneapi/mkl/2025.3/include
+CRAY_NETCDF_HDF5PARALLEL_PREFIX=/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2
+COMP_IAC=siac
+NERSC_FAMILY_PNETCDF_VERSION=1.12.3.19
+MODULEPATH_ROOT=/opt/cray/pe/modulefiles
+LMOD_PACKAGE_PATH=/opt/nersc/pe/etc/lmod/sitepackages
+__LMOD_REF_COUNT_PE_INTEL_FIXED_PKGCONFIG_PATH=/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/lib/pkgconfig:1
+PSCRATCH=/pscratch/sd/t/tianyihu
+PE_MPICH_GTL_LIBS_amd_gfx906=-lmpi_gtl_hsa
+PYTHONUSERBASE=/global/homes/t/tianyihu/.local/perlmutter/python-3.13/26.11.0
+PE_DSMML_PKGCONFIG_LIBS=dsmml
+JRE_HOME=/usr/lib64/jvm/java-11-openjdk-11
+PE_LIBSCI_PKGCONFIG_VARIABLES=PE_LIBSCI_OMP_REQUIRES_@openmp@:PE_SCI_EXT_LIBPATH:PE_SCI_EXT_LIBNAME
+MPICH_MPIIO_DVS_MAXNODES=1
+LMOD_FAMILY_PNETCDF=cray-parallel-netcdf
+XDG_CONFIG_DIRS=/etc/xdg
+AGENT_DISPLAY_OUT=/tmp/agent-display-out-403634-1795600525069034316-toolu_bdrk_01JAMyFYFoFsnadBR83b9DMu.fifo
+PATH=/global/u1/t/tianyihu/E3SM_Hu/externals/ninja/bin:/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/bin:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/bin:/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/bin:/opt/cray/pe/hdf5/1.14.3.7/bin:/global/common/software/nersc9/cmake/3.30.2/bin:/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1/bin:/opt/cray/pe/mpich/9.0.1/bin:/opt/cray/pe/craype/2.7.35/bin:/opt/intel/oneapi/mkl/2025.3/bin:/opt/intel/oneapi/compiler/2025.3/bin:/global/homes/t/tianyihu/.local/bin:/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/bin:/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/condabin:/global/homes/t/tianyihu/.local/perlmutter/python-3.13/26.11.0/bin:/opt/nersc/pe/bin:/global/common/software/nersc/bin:/global/common/software/nersc9/sqs/2.0/bin:/opt/cray/libfabric/2.3.1/bin:/usr/local/bin:/usr/bin:/bin:/usr/lib/mit/bin:/usr/lib/mit/sbin:/opt/cray/pe/bin
+PE_MPICH_GTL_LIBS_amd_gfx908=-lmpi_gtl_hsa
+_ModuleTable014_=cHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXlwZS14ODYtbWlsYW4iLAp3ViA9ICJNLip6ZmluYWwiLAp9LApncHUgPSB7CmZuID0gIi9vcHQvbmVyc2MvcGUvbW9kdWxlZmlsZXMvZ3B1LzEuMC5sdWEiLApmdWxsTmFtZSA9ICJncHUvMS4wIiwKbG9hZE9yZGVyID0gNSwKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJncHUiLAp3ViA9ICIwMDAwMDAwMDEuKnpmaW5hbCIsCn0sCmludGVsID0gewphY3Rpb25BID0gewoicHJlcGVuZF9wYXRoKFwiTU9EVUxFUEFUSFwiLFwiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbWl4X2NvbXBpbGVyc1wiKSIKLCAicHJlcGVuZF9wYXRoKFwi
+JAVA_BINDIR=/usr/lib64/jvm/java-11-openjdk-11/bin
+PE_MPICH_GTL_DIR_nvidia90=-L/opt/cray/pe/mpich/9.0.1/gtl/lib
+BUILD_THREADED=FALSE
+__LMOD_REF_COUNT_PE_PRODUCT_LIST=CRAYPE:1;CRAYPE_X86_MILAN:1;CRAY_ACCEL:1
+_LMFILES_=/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-x86-milan.lua:/opt/cray/modulefiles/libfabric/2.3.1:/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-network-ofi.lua:/opt/cray/modulefiles/xpmem/2.11.5-1.3_g73ade43320bc:/opt/nersc/pe/modulefiles/gpu/1.0.lua:/opt/nersc/pe/modulefiles/sqs/2.0.lua:/opt/nersc/pe/modulefiles/conda/Miniforge3-26.9.4-1.lua:/opt/nersc/pe/modulefiles/python/3.13-26.11.0.lua:/opt/cray/pe/lmod/modulefiles/core/cray-dsmml/0.3.1.lua:/opt/cray/pe/lmod/modulefiles/core/PrgEnv-intel/8.6.0.lua:/opt/cray/pe/lmod/modulefiles/core/intel/2025.3.lua:/opt/cray/pe/lmod/modulefiles/compiler/intel/2023.2/cray-libsci/25.09.0.lua:/opt/cray/pe/lmod/modulefiles/craype-targets/default/craype-accel-host.lua:/opt/cray/pe/lmod/modulefiles/core/craype/2.7.35.lua:/opt/cray/pe/lmod/modulefiles/comnet/intel/2023.2/ofi/1.0/cray-mpich/9.0.1.lua:/opt/nersc/pe/modulefiles/cmake/3.30.2.lua:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3.7.lua:/opt/cray/pe/lmod/modulefiles/hdf5-parallel/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-hdf5-parallel/1.14.3/cray-netcdf-hdf5parallel/4.9.2.1.lua:/opt/cray/pe/lmod/modulefiles/mpi/intel/2023.2/ofi/1.0/cray-mpich/8.0/cray-parallel-netcdf/1.12.3.19.lua
+LMOD_FAMILY_LIBSCI_VERSION=25.09.0
+KIRO_CONTENT_COLLECTION_ENABLED=true
+NERSC_FAMILY_PRGENV_VERSION=8.6.0
+NETCDF_PATH=/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2
+MODULESHOME=/opt/cray/pe/lmod/lmod
+CONDA_DEFAULT_ENV=/global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python
+LMOD_SETTARG_FULL_SUPPORT=no
+PKG_CONFIG_PATH=/global/cfs/cdirs/e3sm/3rdparty/protobuf/21.6/intel-2023.2.0/lib/pkgconfig:/opt/cray/pe/parallel-netcdf/1.12.3.19/intel/2025.0/lib/pkgconfig:/opt/cray/pe/netcdf-hdf5parallel/4.9.2.1/intel/2023.2/lib/pkgconfig:/opt/cray/pe/hdf5-parallel/1.14.3.7/intel/2025.0/lib/pkgconfig:/opt/cray/pe/craype/2.7.35/pkg-config:/opt/intel/oneapi/mkl/2025.3/lib/pkgconfig:/opt/intel/oneapi/compiler/2025.3/lib/pkgconfig:/opt/cray/pe/dsmml/0.3.1/dsmml/lib/pkgconfig:/opt/cray/libfabric/2.3.1/lib64/pkgconfig
+LMOD_CACHED_LOADS=no
+G_BROKEN_FILENAMES=1
+_ModuleTable011_=fSwKY3JheXBlID0gewpmbiA9ICIvb3B0L2NyYXkvcGUvbG1vZC9tb2R1bGVmaWxlcy9jb3JlL2NyYXlwZS8yLjcuMzUubHVhIiwKZnVsbE5hbWUgPSAiY3JheXBlLzIuNy4zNSIsCmxvYWRPcmRlciA9IDE0LApwcm9wVCA9IHsKdHlwZV8gPSB7CmNvbXBpbGVyID0gMSwKfSwKfSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5cGUvMi43LjM1IiwKd1YgPSAiMDAwMDAwMDAyLjAwMDAwMDAwNy4wMDAwMDAwMzUuKnpmaW5hbCIsCn0sClsiY3JheXBlLWFjY2VsLWhvc3QiXSA9IHsKZm4gPSAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdC9jcmF5cGUtYWNjZWwtaG9zdC5sdWEiLApmdWxs
+PE_MPICH_GTL_LIBS_amd_gfx90a=-lmpi_gtl_hsa
+HISTSIZE=1000
+CRAYPE_DIR=/opt/cray/pe/craype/2.7.35
+LMOD_PKG=/opt/cray/pe/lmod/lmod
+__LMOD_REF_COUNT_PE_MPICH_PKGCONFIG_LIBS=mpich:1
+NERSC_FAMILY_PARALLEL_NETCDF=cray-parallel-netcdf
+PE_NETCDF_HDF5PARALLEL_FORTRAN_PKGCONFIG_LIBS=netcdf-fortran_parallel
+LMOD_FAMILY_PARALLEL_NETCDF=cray-parallel-netcdf
+HDF5_USE_FILE_LOCKING=FALSE
+__LMOD_REF_COUNT_PE_PKGCONFIG_LIBS=hdf5_hl_parallel:1;hdf5_parallel:1;mpich:1;libsci_mpi:1;libsci:1;dsmml:1
+CPU=x86_64
+XML_CATALOG_FILES=file:///global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/etc/xml/catalog file:///etc/xml/catalog file:///global/common/software/nersc/pe/conda-envs/26.11.0/python-3.13/nersc-python/etc/xml/catalog file:///etc/xml/catalog
+LMOD_FAMILY_NETCDF_VERSION=4.9.2.1
+CRAYPE_VERSION=2.7.35
+LMOD_CMD=/opt/cray/pe/lmod/lmod/libexec/lmod
+_ModuleTable005_=ZHNtbWwiLAp3ViA9ICJeMDAwMDAwMDAuMDAwMDAwMDAzLjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKWyJjcmF5LWhkZjUtcGFyYWxsZWwiXSA9IHsKYWN0aW9uQSA9IHsKInByZXBlbmRfcGF0aChcIk1PRFVMRVBBVEhcIixcIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2hkZjUtcGFyYWxsZWwvaW50ZWwvMjAyMy4yL29maS8xLjAvY3JheS1tcGljaC84LjAvY3JheS1oZGY1LXBhcmFsbGVsLzEuMTQuM1wiKSIsCn0sCmZuID0gIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL21waS9pbnRlbC8yMDIzLjIvb2ZpLzEuMC9jcmF5LW1waWNoLzguMC9jcmF5LWhkZjUtcGFyYWxsZWwvMS4xNC4zLjcubHVhIiwKZnVsbE5hbWUgPSAiY3JheS1oZGY1LXBhcmFsbGVsLzEu
+CRAY_MPICH_PREFIX=/opt/cray/pe/mpich/9.0.1/ofi/intel/2022.1
+LMOD_FAMILY_CONDA_ENV=python
+OMP_NUM_THREADS=1
+LESSOPEN=lessopen.sh %s
+_ModuleTable020_=LCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbWl4X2NvbXBpbGVycyIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvbmV0L29maS8xLjAiCiwgIi9vcHQvY3JheS9wZS9sbW9kL21vZHVsZWZpbGVzL2NwdS94ODYtbWlsYW4vMS4wIgosICIvb3B0L2NyYXkvcGUvbW9kdWxlZmlsZXMvTGludXgiLCAiL29wdC9jcmF5L3BlL21vZHVsZWZpbGVzL0NvcmUiCiwgIi9vcHQvY3JheS9wZS9sbW9kL2xtb2QvbW9kdWxlZmlsZXMvQ29yZSIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY29yZSIKLCAiL29wdC9jcmF5L3BlL2xtb2QvbW9kdWxlZmlsZXMvY3JheXBlLXRhcmdldHMvZGVmYXVsdCIKLCAiL2dsb2JhbC9jb21tb24vc29mdHdhcmUvbmVy
+CRAY_PARALLEL_NETCDF_DIR=/opt/cray/pe/parallel-netcdf/1.12.3.19
+CRAY_XPMEM_INCLUDE_OPTS=-I/usr/include
+LMOD_DIR=/opt/cray/pe/lmod/lmod/libexec
+LMOD_FAMILY_MPI=cray-mpich
+BASH_FUNC___conda_hashr%%=() {  if [ -n "${ZSH_VERSION:+x}" ]; then
+ \rehash;
+ else
+ if [ -n "${POSH_VERSION:+x}" ]; then
+ :;
+ else
+ \hash -r;
+ fi;
+ fi
+}
+BASH_FUNC___mamba_wrap%%=() {  \local cmd="${1-__missing__}";
+ case "${cmd}" in 
+ activate | reactivate | deactivate)
+ __mamba_xctivate "${@}"
+ ;;
+ install | update | upgrade | remove | uninstall)
+ __mamba_exe "${@}" || \return;
+ __mamba_xctivate reactivate
+ ;;
+ self-update)
+ __mamba_exe "${@}" || \return;
+ if [ -f "/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/mamba.bkup" ]; then
+ rm -f "/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/mamba.bkup";
+ fi
+ ;;
+ *)
+ __mamba_exe "${@}"
+ ;;
+ esac
+}
+BASH_FUNC_module%%=() {  if [ -z "${LMOD_SH_DBG_ON+x}" ]; then
+ case "$-" in 
+ *v*x*)
+ __lmod_sh_dbg='vx'
+ ;;
+ *v*)
+ __lmod_sh_dbg='v'
+ ;;
+ *x*)
+ __lmod_sh_dbg='x'
+ ;;
+ esac;
+ fi;
+ if [ -n "${__lmod_sh_dbg:-}" ]; then
+ set +$__lmod_sh_dbg;
+ echo "Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod's output" 1>&2;
+ fi;
+ eval "$($LMOD_CMD shell "$@")" && eval "$(${LMOD_SETTARG_CMD:-:} -s sh)";
+ __lmod_my_status=$?;
+ if [ -n "${__lmod_sh_dbg:-}" ]; then
+ echo "Shell debugging restarted" 1>&2;
+ set -$__lmod_sh_dbg;
+ fi;
+ unset __lmod_sh_dbg;
+ return $__lmod_my_status
+}
+BASH_FUNC_conda%%=() {  \local cmd="${1-__missing__}";
+ case "$cmd" in 
+ activate | deactivate)
+ __conda_activate "$@"
+ ;;
+ install | update | upgrade | remove | uninstall)
+ __conda_exe "$@" || \return;
+ __conda_activate reactivate
+ ;;
+ *)
+ __conda_exe "$@"
+ ;;
+ esac
+}
+BASH_FUNC___conda_activate%%=() {  if [ -n "${CONDA_PS1_BACKUP:+x}" ]; then
+ PS1="$CONDA_PS1_BACKUP";
+ \unset CONDA_PS1_BACKUP;
+ fi;
+ \local ask_conda;
+ ask_conda="$(PS1="${PS1:-}" __conda_exe shell.posix "$@")" || \return;
+ \eval "$ask_conda";
+ __conda_hashr
+}
+BASH_FUNC___conda_exe%%=() {  ( if [ -n "${_CE_M:+x}" ] && [ -n "${_CE_CONDA:+x}" ]; then
+ "$CONDA_EXE" $_CE_M $_CE_CONDA "$@";
+ else
+ "$CONDA_EXE" "$@";
+ fi )
+}
+BASH_FUNC_mamba%%=() {  __mamba_wrap "$@"
+}
+BASH_FUNC___mamba_xctivate%%=() {  \local ask_mamba;
+ ask_mamba="$(PS1="${PS1:-}" __mamba_exe shell "${@}" --shell bash)" || \return;
+ \eval "${ask_mamba}";
+ __mamba_hashr
+}
+BASH_FUNC___mamba_hashr%%=() {  if [ -n "${ZSH_VERSION:+x}" ]; then
+ \rehash;
+ else
+ if [ -n "${POSH_VERSION:+x}" ]; then
+ :;
+ else
+ \hash -r;
+ fi;
+ fi
+}
+BASH_FUNC___mamba_exe%%=() {  ( "/global/common/software/nersc/pe/conda/26.11.0/Miniforge3-26.9.4-1/bin/mamba" "${@}" )
+}
+BASH_FUNC___conda_reactivate%%=() {  echo "'__conda_reactivate' is deprecated and will be removed in 25.9. Use '__conda_activate reactivate' instead." 1>&2;
+ __conda_activate reactivate
+}
+BASH_FUNC_ml%%=() {  eval "$($LMOD_DIR/ml_cmd "$@")"
+}
+_=/usr/bin/env

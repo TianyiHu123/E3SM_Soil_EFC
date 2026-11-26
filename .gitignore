@@ -1,0 +1,73 @@
+# EFC campaign repository — DEFAULT-DENY policy.
+# Everything is ignored unless explicitly un-ignored below. This prevents the
+# large scientific outputs under this campaign root (CIME cases, run/build
+# directories, NetCDF history/restarts, executables, Slurm logs, caches) from
+# ever being committed by accident.
+
+# 1) Ignore everything by default.
+/*
+/**
+
+# 2) Explicitly TRACK curated campaign provenance (directories must be
+#    re-included along with their contents).
+!/.gitignore
+!/README.md
+!/Implementation_Plan.md
+
+!/scripts/
+!/scripts/**
+
+!/log/
+!/log/**
+
+!/configs/
+!/configs/**
+
+# Campaign SourceMods (small Fortran overrides): baseline (frozen) and EFC.
+!/SourceMods/
+!/SourceMods/control-baseline/
+!/SourceMods/control-baseline/**
+!/SourceMods/control-efc/
+!/SourceMods/control-efc/**
+
+# Small, validated EFC forcing product (the only NetCDF we track here).
+!/efc-prediction/
+!/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc
+
+# 3) Re-assert exclusions of generated/large artifacts even within tracked dirs.
+# CIME cases, run roots, build roots, model outputs — never tracked.
+/ABBY/
+/case/
+
+# Notebook checkpoints, caches, temporary and OS files anywhere.
+**/.ipynb_checkpoints/
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+
+# Belt-and-suspenders: large/binary artifact types must never be committed,
+# even if a future rule accidentally un-ignores a directory containing them.
+*.exe
+*.o
+*.mod
+*.a
+*.so
+*.bin
+*.pkl
+# NetCDF: ignore all by default; the one validated forcing file is whitelisted
+# above and git honors the most-specific matching rule.
+*.nc
+!/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc
+# Slurm job logs
+slurm-*.out
+slurm_*.out
+slurm_*.err
+slurm_error_*.out
+slurm_error_*.err
+# Model/component logs
+*.bldlog.*
+e3sm_log.txt
+cpl.log.*
+atm.log.*
+lnd.log.*
+rof.log.*

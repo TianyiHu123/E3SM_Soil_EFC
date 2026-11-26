@@ -1,0 +1,93 @@
+
+
+Entering 'cime'
+
+Entering 'cime/CIME/non_py/cprnc'
+
+Entering 'components/eam/src/physics/cosp2/external'
+
+Entering 'components/eam/src/physics/crm/pam/external'
+
+Entering 'components/eam/src/physics/crm/pam/external/externals/YAKL'
+
+Entering 'components/eam/src/physics/crm/pam/external/externals/yaml-cpp'
+
+Entering 'components/eam/src/physics/rrtmgp/external'
+
+Entering 'components/elm/src/external_models/fates'
+
+Entering 'components/elm/src/external_models/mpp'
+
+Entering 'components/elm/src/external_models/sbetr'
+
+Entering 'components/elm/src/external_models/sbetr/3rd-party/hdf5'
+
+Entering 'components/elm/src/external_models/sbetr/3rd-party/netcdf-c'
+
+Entering 'components/elm/src/external_models/sbetr/3rd-party/netcdf-fortran'
+
+Entering 'components/elm/src/external_models/sbetr/3rd-party/pfunit'
+
+Entering 'components/elm/src/external_models/sbetr/3rd-party/zlib'
+
+Entering 'components/mpas-albany-landice/src/SeaLevelModel'
+
+Entering 'components/mpas-ocean/src/BGC'
+
+Entering 'components/mpas-ocean/src/FFTW'
+
+Entering 'components/mpas-ocean/src/MARBL'
+
+Entering 'components/mpas-ocean/src/SHTNS'
+
+Entering 'components/mpas-ocean/src/cvmix'
+
+Entering 'components/mpas-ocean/src/gotm'
+
+Entering 'components/mpas-ocean/src/ppr'
+
+Entering 'components/mpas-seaice/src/icepack'
+
+Entering 'components/ww3/src/WW3'
+
+Entering 'externals/YAKL'
+
+Entering 'externals/cub'
+
+Entering 'externals/ekat'
+
+Entering 'externals/ekat/extern/Catch2'
+
+Entering 'externals/ekat/extern/kokkos'
+
+Entering 'externals/ekat/extern/spdlog'
+
+Entering 'externals/ekat/extern/yaml-cpp'
+
+Entering 'externals/haero'
+
+Entering 'externals/haero/ext/ekat'
+
+Entering 'externals/haero/ext/ekat/extern/Catch2'
+
+Entering 'externals/haero/ext/ekat/extern/kokkos'
+
+Entering 'externals/haero/ext/ekat/extern/spdlog'
+
+Entering 'externals/haero/ext/ekat/extern/yaml-cpp'
+
+Entering 'externals/mam4xx'
+
+Entering 'externals/mam4xx/ext/skywalker'
+
+Entering 'externals/mam4xx/ext/skywalker/ext/klib'
+
+Entering 'externals/mam4xx/ext/skywalker/ext/libyaml'
+
+Entering 'externals/mam4xx/src/validation/mam_x_validation'
+
+Entering 'externals/mct'
+
+Entering 'externals/scorpio'
+
+Entering 'externals/scorpio_classic'

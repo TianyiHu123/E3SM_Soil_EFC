@@ -1,0 +1,159 @@
+{
+  "in2019_intervals": {
+    "03B-A": 8760,
+    "03B-D": 8760,
+    "03B-F2": 8760
+  },
+  "F2_vs_A_expect_bitwise": {
+    "ref": "03B-A",
+    "cmp": "03B-F2",
+    "ref_file": "ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+    "cmp_file": "ABBY_ctrlvertsoc_restart_alignfix_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+    "n_shared": 8760,
+    "ref_only": 0,
+    "cmp_only": 0,
+    "vars": {
+      "TSOI": {
+        "n_valid": 131400,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "H2OSOI": {
+        "n_valid": 131400,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "T_SCALAR": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "W_SCALAR": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "O_SCALAR": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "K_LITR1": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "K_LITR2": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "K_LITR3": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "LITR3C": {
+        "n_valid": 8760,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      },
+      "HR": {
+        "n_valid": 8760,
+        "max_abs_diff": 0.0,
+        "rmse": 0.0,
+        "frac_exact_equal": 1.0
+      }
+    },
+    "global_max_abs_diff": 0.0,
+    "all_exact_equal": true
+  },
+  "F2_vs_D_expect_largegap": {
+    "ref": "03B-D",
+    "cmp": "03B-F2",
+    "ref_file": "ABBY_ctrlvertsoc_restart_newexe_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+    "cmp_file": "ABBY_ctrlvertsoc_restart_alignfix_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+    "n_shared": 8760,
+    "ref_only": 0,
+    "cmp_only": 0,
+    "vars": {
+      "TSOI": {
+        "n_valid": 131400,
+        "max_abs_diff": 19.544097900390625,
+        "rmse": 2.260196137113336,
+        "frac_exact_equal": 0.03860730593607306
+      },
+      "H2OSOI": {
+        "n_valid": 131400,
+        "max_abs_diff": 0.35680608451366425,
+        "rmse": 0.041008568003002066,
+        "frac_exact_equal": 0.3354566210045662
+      },
+      "T_SCALAR": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.9712212681770325,
+        "rmse": 0.07809220698143933,
+        "frac_exact_equal": 0.0014497716894977168
+      },
+      "W_SCALAR": {
+        "n_valid": 87600,
+        "max_abs_diff": 1.0,
+        "rmse": 0.1299687644398274,
+        "frac_exact_equal": 0.0063470319634703195
+      },
+      "O_SCALAR": {
+        "n_valid": 87600,
+        "max_abs_diff": 0.7999999970197678,
+        "rmse": 0.05830413647641129,
+        "frac_exact_equal": 0.9940867579908675
+      },
+      "K_LITR1": {
+        "n_valid": 87600,
+        "max_abs_diff": 9.827112990024034e-06,
+        "rmse": 9.815925446034194e-07,
+        "frac_exact_equal": 0.003675799086757991
+      },
+      "K_LITR2": {
+        "n_valid": 87600,
+        "max_abs_diff": 6.064037734176964e-07,
+        "rmse": 6.05713387383489e-08,
+        "frac_exact_equal": 0.003664383561643836
+      },
+      "K_LITR3": {
+        "n_valid": 87600,
+        "max_abs_diff": 1.1795476240195057e-07,
+        "rmse": 1.1782047415817375e-08,
+        "frac_exact_equal": 0.003675799086757991
+      },
+      "LITR3C": {
+        "n_valid": 8760,
+        "max_abs_diff": 3.7627105712890625,
+        "rmse": 1.7729484671515798,
+        "frac_exact_equal": 0.00034246575342465754
+      },
+      "HR": {
+        "n_valid": 8760,
+        "max_abs_diff": 9.197802000926458e-06,
+        "rmse": 2.018614993242107e-06,
+        "frac_exact_equal": 0.00011415525114155251
+      }
+    },
+    "global_max_abs_diff": 19.544097900390625,
+    "all_exact_equal": false
+  },
+  "restart2020_F2_vs_A": {
+    "physical_vars": 420,
+    "physical_max_abs_diff": 0.0,
+    "physical_n_nonzero": 0,
+    "physical_top": []
+  }
+}

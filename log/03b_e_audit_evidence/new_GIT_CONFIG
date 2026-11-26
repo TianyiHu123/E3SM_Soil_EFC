@@ -1,0 +1,80 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[submodule]
+	active = .
+[remote "origin"]
+	url = git@github.com:TianyiHu123/E3SM_Hu.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "master"]
+	remote = origin
+	merge = refs/heads/master
+[submodule "cime"]
+	url = git@github.com:ESMCI/cime.git
+[submodule "cosp2"]
+	url = git@github.com:e3sm-project/COSPv2.0.git
+[submodule "rrtmgp"]
+	url = git@github.com:E3SM-Project/rte-rrtmgp.git
+[submodule "fates"]
+	url = git@github.com:NGEET/fates.git
+[submodule "alm-mpp"]
+	url = git@github.com:MPP-LSM/MPP.git
+[submodule "sbetr"]
+	url = git@github.com:BeTR-biogeochemistry-modeling/sbetr.git
+[submodule "gcam"]
+	url = git@github.com:E3SM-Project/giac
+[submodule "components/mpas-albany-landice/src/SeaLevelModel"]
+	url = git@github.com:MALI-Dev/1DSeaLevelModel_FWTW.git
+[submodule "components/mpas-ocean/src/BGC"]
+	url = git@github.com:E3SM-Project/Ocean-BGC.git
+[submodule "components/mpas-ocean/src/FFTW"]
+	url = https://github.com/knbarton/fftw-3.3.8.git
+[submodule "MARBL"]
+	url = git@github.com:E3SM-Project/MARBL.git
+[submodule "components/mpas-ocean/src/SHTNS"]
+	url = https://bitbucket.org/nschaeff/shtns.git
+[submodule "components/mpas-ocean/src/cvmix"]
+	url = git@github.com:CVMix/CVMix-src.git
+[submodule "components/mpas-ocean/src/gotm"]
+	url = git@github.com:E3SM-Project/GOTMcode.git
+[submodule "components/mpas-ocean/src/ppr"]
+	url = https://github.com/dengwirda/PPR.git
+[submodule "components/mpas-seaice/src/icepack"]
+	url = git@github.com:E3SM-Project/Icepack.git
+[submodule "components/ww3/src/source/WW3"]
+	url = git@github.com:E3SM-Project/WW3.git
+[submodule "externals/YAKL"]
+	url = git@github.com:mrnorman/YAKL.git
+[submodule "externals/cub"]
+	url = git@github.com:NVlabs/cub.git
+[submodule "externals/ekat"]
+	url = git@github.com:E3SM-Project/EKAT.git
+[submodule "externals/haero"]
+	url = git@github.com:eagles-project/haero.git
+[submodule "externals/mam4xx"]
+	url = git@github.com:eagles-project/mam4xx.git
+[submodule "externals/mct"]
+	url = git@github.com:MCSclimate/MCT.git
+[submodule "externals/scorpio"]
+	url = git@github.com:E3SM-Project/scorpio.git
+[submodule "externals/scorpio_classic"]
+	url = git@github.com:E3SM-Project/scorpio.git
+[remote "upstream"]
+	url = https://github.com/E3SM-Project/E3SM.git
+	fetch = +refs/heads/*:refs/remotes/upstream/*
+[branch "v3.0.2/soil_decomp"]
+	vscode-merge-base = origin/master
+[submodule "components/eam/src/physics/crm/pam/external"]
+	url = git@github.com:E3SM-Project/PAM.git
+[branch "v3.1.0-alpha/soil_decomp"]
+	vscode-merge-base = origin/master
+	remote = origin
+	merge = refs/heads/v3.1.0-alpha/soil_decomp
+[branch "v3.1.0-alpha-masterconfig/soil_decomp"]
+	remote = origin
+	merge = refs/heads/v3.1.0-alpha-masterconfig/soil_decomp
+[branch "v3.1.0-release"]
+	remote = origin
+	merge = refs/heads/v3.1.0-release

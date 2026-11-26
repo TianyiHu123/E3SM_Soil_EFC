@@ -1,0 +1,248 @@
+{
+  "ctrl_run": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run",
+  "br_run": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/restart_validation/ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC/run",
+  "ctrl_case": "ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC",
+  "br_case": "ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC",
+  "comparisons": [
+    {
+      "stream": "h0",
+      "ctrl_file": "ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc",
+      "br_file": "ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc",
+      "ctrl_records": 1,
+      "br_records": 1,
+      "shared_intervals": 1,
+      "ctrl_only": 0,
+      "br_only": 0,
+      "vars": {
+        "T_SCALAR": {
+          "n_shared_records": 1,
+          "n_valid": 10,
+          "n_exact_equal": 10,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "W_SCALAR": {
+          "n_shared_records": 1,
+          "n_valid": 10,
+          "n_exact_equal": 10,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "O_SCALAR": {
+          "n_shared_records": 1,
+          "n_valid": 10,
+          "n_exact_equal": 10,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "LITR3C": {
+          "n_shared_records": 1,
+          "n_valid": 1,
+          "n_exact_equal": 1,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "LITR3_HR": {
+          "n_shared_records": 1,
+          "n_valid": 1,
+          "n_exact_equal": 1,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "HR": {
+          "n_shared_records": 1,
+          "n_valid": 1,
+          "n_exact_equal": 1,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "TOTSOMC": {
+          "n_shared_records": 1,
+          "n_valid": 1,
+          "n_exact_equal": 1,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "TOTSOMN": {
+          "n_shared_records": 1,
+          "n_valid": 1,
+          "n_exact_equal": 1,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "TSOI": {
+          "n_shared_records": 1,
+          "n_valid": 15,
+          "n_exact_equal": 15,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "H2OSOI": {
+          "n_shared_records": 1,
+          "n_valid": 15,
+          "n_exact_equal": 15,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        }
+      }
+    },
+    {
+      "stream": "h1",
+      "ctrl_file": "ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+      "br_file": "ABBY_ctrlvertsoc_restart_origexe_I20TRCNPRDCTCBC.elm.h1.2019-01-01-03600.nc",
+      "ctrl_records": 8760,
+      "br_records": 8760,
+      "shared_intervals": 8759,
+      "ctrl_only": 1,
+      "br_only": 1,
+      "vars": {
+        "K_LITR3": {
+          "n_shared_records": 8759,
+          "n_valid": 87590,
+          "n_exact_equal": 87590,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "K_LITR1": {
+          "n_shared_records": 8759,
+          "n_valid": 87590,
+          "n_exact_equal": 87590,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "K_LITR2": {
+          "n_shared_records": 8759,
+          "n_valid": 87590,
+          "n_exact_equal": 87590,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "T_SCALAR": {
+          "n_shared_records": 8759,
+          "n_valid": 87590,
+          "n_exact_equal": 87590,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "W_SCALAR": {
+          "n_shared_records": 8759,
+          "n_valid": 87590,
+          "n_exact_equal": 87590,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "O_SCALAR": {
+          "n_shared_records": 8759,
+          "n_valid": 87590,
+          "n_exact_equal": 87590,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "LITR3C": {
+          "n_shared_records": 8759,
+          "n_valid": 8759,
+          "n_exact_equal": 8759,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "LITR3_HR": {
+          "n_shared_records": 8759,
+          "n_valid": 8759,
+          "n_exact_equal": 8759,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "HR": {
+          "n_shared_records": 8759,
+          "n_valid": 8759,
+          "n_exact_equal": 8759,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "TSOI": {
+          "n_shared_records": 8759,
+          "n_valid": 131385,
+          "n_exact_equal": 131385,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        },
+        "H2OSOI": {
+          "n_shared_records": 8759,
+          "n_valid": 131385,
+          "n_exact_equal": 131385,
+          "frac_exact_equal": 1.0,
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "rmse": 0.0,
+          "status": "COMPARED"
+        }
+      }
+    }
+  ],
+  "overall": {
+    "global_max_abs_diff": 0.0,
+    "all_exact_equal": true,
+    "n_var_comparisons": 21,
+    "verdict": "EXACT"
+  }
+}
