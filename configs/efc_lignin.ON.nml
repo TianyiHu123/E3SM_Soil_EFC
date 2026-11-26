@@ -1,0 +1,16 @@
+&efc_lignin_inparm
+  ! EFC lignin-scalar forcing — ENABLED (EFC-ON treatment).
+  !
+  ! use_efc_lignin=.true. makes init_decompcascade_cn load and validate the
+  ! Option A forcing once, and the lignin litter pool (i_litr3) rate uses the
+  ! prescribed EFC scalar in place of t_scalar*w_scalar (depth/oxygen/k_l3/dt and
+  ! all nutrient accounting retained). efc_lignin_file must be the ABSOLUTE path
+  ! to the validated Option A NetCDF, staged/visible from the run directory.
+  !
+  ! STAGING: copy this file to the transient case RUNDIR as "efc_lignin.nml"
+  ! (the reader looks for ./efc_lignin.nml in the run cwd). Example:
+  !   cp configs/efc_lignin.ON.nml  <RUNDIR>/efc_lignin.nml
+  ! and ensure efc_lignin_file below resolves on the compute node.
+  use_efc_lignin  = .true.
+  efc_lignin_file = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc'
+/

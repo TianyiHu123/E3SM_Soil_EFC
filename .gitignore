@@ -23,6 +23,12 @@
 !/configs/
 !/configs/**
 
+# EFC test harness sources (small text). Exclude the generated _work/ (binaries,
+# synthetic NetCDF, object/module files) created when the harness runs.
+!/tests/
+!/tests/**
+/tests/efc/_work/
+
 # Campaign SourceMods (small Fortran overrides): baseline (frozen) and EFC.
 !/SourceMods/
 !/SourceMods/control-baseline/

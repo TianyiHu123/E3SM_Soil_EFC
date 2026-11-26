@@ -1,0 +1,9 @@
+&efc_lignin_inparm
+  ! EFC lignin-scalar forcing — DISABLED (default / EFC-OFF regression).
+  !
+  ! With use_efc_lignin=.false. (or with this file entirely absent from the run
+  ! directory) ELM reproduces the baseline lignin decomposition rate exactly and
+  ! never opens an EFC NetCDF file. This is the EFC-OFF configuration used for
+  ! the bitwise equivalence regression against the accepted efc_control.
+  use_efc_lignin = .false.
+/

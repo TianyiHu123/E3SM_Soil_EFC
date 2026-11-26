@@ -24,6 +24,10 @@ module DecompCascadeCNMod
   use ColumnType             , only : col_pp
   use ColumnDataType         , only : col_es, col_cf
 
+  use EfcLigninForcingMod    , only : use_efc_lignin, efc_lignin_init, &
+                                      efc_lignin_scalar, efc_scalar_is_available, &
+                                      efc_runtime_error, efc_bad_date_key, efc_date_key
+
   use timeinfoMod
   !
   implicit none
@@ -618,6 +622,14 @@ contains
       cascade_receiver_pool(i_cwdl3) = i_litr3
       pathfrac_decomp_cascade(bounds%begc:bounds%endc,1:nlevdecomp,i_cwdl3) = cwd_flig
 
+      ! EFC lignin forcing (campaign SourceMod): load+validate once at host init.
+      ! Default OFF; a missing efc_lignin.nml leaves EFC disabled with no NetCDF
+      ! access. init_decompcascade_cn runs from elm_initializeMod::initialize2()
+      ! after the time manager and parameters are set, and before the first
+      ! decomp_rate_constants_cn, so nlevdecomp is available here. The reader is
+      ! once-only guarded internally (efc_initialized).
+      call efc_lignin_init(nlevdecomp)
+
     end associate
 
    end subroutine init_decompcascade_cn
@@ -647,6 +659,8 @@ contains
      type(cnstate_type)     , intent(inout) :: cnstate_vars
      real(r8)   :: dt                           ! decomp timestep (seconds)
      integer  :: year, mon, day, sec          ! fraction of potential aerobic rate
+     integer  :: efc_rec                       ! EFC forcing record for current model date (1-based)
+     logical  :: efc_ok                        ! EFC record in-range AND date-key exact match
 
 
      !
@@ -1028,13 +1042,42 @@ contains
        end if
        !---------------------------------------------------------------!
 
+       ! EFC lignin forcing: resolve the current model date to a validated
+       ! forcing record ONCE per call (not per layer). efc_scalar_is_available
+       ! checks both in-range and an EXACT date-key match; no clamping. This is
+       ! ACC-safe (no I/O). efc_rec/efc_ok are used only for i_litr3 below.
+       efc_rec = 0
+       efc_ok  = .false.
+       if (use_efc_lignin) then
+          efc_ok = efc_scalar_is_available(year, mon, day, efc_rec)
+          if (.not. efc_ok) then
+             ! Defer the error to the host (cannot endrun in !$acc routine seq).
+             efc_runtime_error = .true.
+             efc_bad_date_key  = efc_date_key(year, mon, day)
+          end if
+       end if
+
        if (use_vertsoilc) then
           do j = 1,nlevdecomp
              do fc = 1,num_soilc
                 c = filter_soilc(fc)
                 decomp_k(c,j,i_litr1) = k_l1 * t_scalar(c,j) * w_scalar(c,j) * depth_scalar(c,j) * o_scalar(c,j) / dt
                 decomp_k(c,j,i_litr2) = k_l2 * t_scalar(c,j) * w_scalar(c,j) * depth_scalar(c,j) * o_scalar(c,j) / dt
-                decomp_k(c,j,i_litr3) = k_l3 * t_scalar(c,j) * w_scalar(c,j) * depth_scalar(c,j) * o_scalar(c,j) / dt
+                ! EFC: for the lignin litter pool (i_litr3) only, replace the
+                ! t_scalar*w_scalar environmental multiplier with the prescribed
+                ! EFC-lignin scalar when enabled. k_l3, depth_scalar, o_scalar,
+                ! /dt, and all nutrient accounting are retained unchanged. When
+                ! OFF, or when the date is unresolved (sentinel), the original
+                ! expression / an impossible negative rate is used.
+                if (use_efc_lignin) then
+                   if (efc_ok) then
+                      decomp_k(c,j,i_litr3) = k_l3 * efc_lignin_scalar(j,efc_rec) * depth_scalar(c,j) * o_scalar(c,j) / dt
+                   else
+                      decomp_k(c,j,i_litr3) = -1._r8   ! sentinel: host aborts via efc_check_runtime_error
+                   end if
+                else
+                   decomp_k(c,j,i_litr3) = k_l3 * t_scalar(c,j) * w_scalar(c,j) * depth_scalar(c,j) * o_scalar(c,j) / dt
+                end if
                 decomp_k(c,j,i_soil1) = k_s1 * t_scalar(c,j) * w_scalar(c,j) * depth_scalar(c,j) * o_scalar(c,j) / dt
                 decomp_k(c,j,i_soil2) = k_s2 * t_scalar(c,j) * w_scalar(c,j) * depth_scalar(c,j) * o_scalar(c,j) / dt
                 decomp_k(c,j,i_soil3) = k_s3 * t_scalar(c,j) * w_scalar(c,j) * depth_scalar(c,j) * o_scalar(c,j) / dt
