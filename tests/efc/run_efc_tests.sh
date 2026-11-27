@@ -41,6 +41,8 @@ for d in $(echo "$NF_FLIBS" | tr ' ' '\n' | sed -n 's/^-L//p'); do RPATH="$RPATH
 export LD_LIBRARY_PATH="${NF_LIBDIRS}${LD_LIBRARY_PATH:-}"
 
 echo "== 3. compile (stubs -> module -> driver) =="
+echo "compiler: $($FC --version 2>&1 | head -1)"
+echo "flags: -O0 -g -ffree-line-length-none $NF_FFLAGS"
 $FC -O0 -g -ffree-line-length-none -c "$HERE/stubs.F90"            || { echo "compile stubs FAILED"; exit 2; }
 $FC -O0 -g -ffree-line-length-none $NF_FFLAGS -c "$SM/EfcLigninForcingMod.F90" \
       || { echo "compile EfcLigninForcingMod FAILED"; exit 2; }
@@ -72,9 +74,11 @@ run_expect() {  # name  expected_exit_class(0=ok, nz=reject)
 }
 
 # pass-expected
-for c in off_missing off_explicit valid; do run_expect "$c" 0; done
-# reject-expected (malformed inputs)
-for c in badcal badunits dup shift short badlev range nan; do run_expect "$c" nz; done
+for c in off_missing off_explicit_unusable valid valid_float; do run_expect "$c" 0; done
+# reject-expected (malformed config/time/dims/values + out-of-range endpoint)
+for c in malformed_nml on_empty_path on_missing_file endpoint_2025 \
+         badcal badunits nonmidnight frac negfrac dup shift short \
+         dimorder levrev levperm levfrac badlev range nan; do run_expect "$c" nz; done
 
 echo "== summary: PASS=$PASS FAIL=$FAILN =="
 [ $FAILN -eq 0 ] && { echo "ALL EFC READER TESTS PASSED"; exit 0; } || exit 1
