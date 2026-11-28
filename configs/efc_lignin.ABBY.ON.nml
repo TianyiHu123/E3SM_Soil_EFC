@@ -1,0 +1,14 @@
+&efc_lignin_inparm
+  ! EFC lignin-scalar forcing — ENABLED, ABBY example (accepted product).
+  !
+  ! This is the ABBY-specific ON configuration using the accepted validated
+  ! Option A forcing. For a different site, use efc_lignin.TEMPLATE.ON.nml and
+  ! set efc_lignin_file to that site's product (do NOT reuse the ABBY path).
+  !
+  ! use_efc_lignin=.true. makes init_decompcascade_cn load+validate the forcing
+  ! once; the lignin litter pool (i_litr3) rate uses the prescribed EFC scalar in
+  ! place of t_scalar*w_scalar (depth/oxygen/k_l3/dt and all nutrient accounting
+  ! retained). See configs/README_efc_staging.md for staging into the RUNDIR.
+  use_efc_lignin  = .true.
+  efc_lignin_file = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc'
+/

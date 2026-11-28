@@ -81,6 +81,14 @@ def test_A_dimensions(out_path, src_depths, nlayer):
     return passed
 
 
+def _full_dates(raw, units, cal):
+    # decoded cftime datetimes (include time-of-day), and the (y,m,d,H,M,S) tuples
+    import cftime
+    dts = cftime.num2date(np.asarray(raw), units=units, calendar=cal)
+    full = [(d.year, d.month, d.day, d.hour, d.minute, d.second) for d in dts]
+    return dts, full
+
+
 def test_B_calendar(out_path, src_path, src_time_units, src_calendar):
     with Dataset(out_path, "r") as ds:
         tvar = ds.variables["time"]
@@ -91,29 +99,38 @@ def test_B_calendar(out_path, src_path, src_time_units, src_calendar):
     with Dataset(src_path, "r") as ds:
         src_raw = np.asarray(ds.variables["time"][:])
 
-    out_ymd = ymd_tuples(raw, units, cal)
-    src_ymd = ymd_tuples(src_raw, src_time_units, src_calendar)
+    _, out_full = _full_dates(raw, units, cal)
+    _, src_full = _full_dates(src_raw, src_time_units, src_calendar)
+    out_ymd = [(y, m, d) for (y, m, d, _h, _mi, _s) in out_full]
 
     ok_cal = cal == CALENDAR
     ok_offsets = np.array_equal(raw, np.arange(ntime))   # canonical 0..N-1
     ok_step = bool(np.all(np.diff(raw) == 1)) if ntime > 1 else True
-    ok_tuples = out_ymd == src_ymd                        # date identity to source
+    # Compare the DECODED instants (date AND time-of-day), so a noon-origin
+    # product cannot pass by matching y/m/d alone.
+    ok_instants = out_full == src_full
+    # output must be midnight-aligned
+    ok_midnight = all((h, mi, s) == (0, 0, 0) for (_y, _m, _d, h, mi, s) in out_full)
     no_feb29 = not any(m == 2 and d == 29 for (_y, m, d) in out_ymd)
-    # ordinary + no-leap boundaries present in THIS file (only if the dates exist)
-    def adjacent(a, b):
+    # no-leap boundary: Feb28->Mar1 ONLY when Mar1 is within coverage (a file
+    # that ENDS on Feb 28 must NOT require the following day).
+    def adjacent(y):
         try:
-            i = out_ymd.index(a)
+            i = out_ymd.index((y, 2, 28))
         except ValueError:
-            return True  # not applicable to this coverage
-        return i + 1 < len(out_ymd) and out_ymd[i + 1] == b
-    ok_bound = all(adjacent((y, 2, 28), (y, 3, 1)) for y in {yy for (yy, _m, _d) in out_ymd})
+            return True                      # Feb 28 not in this coverage
+        if i + 1 >= len(out_ymd):
+            return True                      # Feb 28 is the last record -> OK
+        return out_ymd[i + 1] == (y, 3, 1)
+    ok_bound = all(adjacent(yy) for yy in {y for (y, _m, _d) in out_ymd})
 
-    passed = all([ok_cal, ok_offsets, ok_step, ok_tuples, no_feb29, ok_bound])
+    passed = all([ok_cal, ok_offsets, ok_step, ok_instants, ok_midnight, no_feb29, ok_bound])
     record("B", "Calendar & canonical time axis",
-           "calendar=noleap, canonical offsets 0..N-1 step 1, date tuples match "
-           "source, no Feb 29, Feb28->Mar1 where present",
+           "calendar=noleap, canonical offsets 0..N-1 step 1, decoded instants "
+           "(date+time) match source, output midnight-aligned, no Feb 29, "
+           "Feb28->Mar1 only within coverage",
            f"calendar={cal}, offsets_ok={ok_offsets}, step1={ok_step}, "
-           f"date_tuples_match={ok_tuples}, no_feb29={no_feb29}, "
+           f"instants_match={ok_instants}, midnight={ok_midnight}, no_feb29={no_feb29}, "
            f"first={out_ymd[0]}, last={out_ymd[-1]}, boundaries_ok={ok_bound}",
            passed)
     return passed
@@ -188,7 +205,7 @@ def test_E_metadata(out_path, src_path):
                 hasattr(ds, a) for a in
                 ("source_file", "source_sha256", "efc_normalization",
                  "created", "export_script", "scientific_caveat", "site",
-                 "control_case")
+                 "control_case", "normalization_period")
             )
             nc_detail["site"] = getattr(ds, "site", None)
             nc_detail["control_case"] = getattr(ds, "control_case", None)
@@ -248,17 +265,21 @@ def test_F_repeatability(out_path, src_path, exporter, python_exe, export_args):
             da = np.asarray(a.variables["soil_node_depth_cm"][:], dtype=np.float64)
             db = np.asarray(b.variables["soil_node_depth_cm"][:], dtype=np.float64)
             la = np.asarray(a.variables["levdcmp"][:]); lb = np.asarray(b.variables["levdcmp"][:])
-            meta_keys = ("source_sha256", "efc_normalization", "calendar",
-                         "n_active_decomp_layers", "site", "control_case")
+            ua = getattr(a.variables["time"], "units", None); ub = getattr(b.variables["time"], "units", None)
+            ca = getattr(a.variables["time"], "calendar", None); cb = getattr(b.variables["time"], "calendar", None)
+            meta_keys = ("source_sha256", "efc_normalization", "normalization_period",
+                         "calendar", "n_active_decomp_layers", "site", "control_case")
             ma = {k: getattr(a, k, None) for k in meta_keys}
             mb = {k: getattr(b, k, None) for k in meta_keys}
+        ok_units = (ua == ub) and (ca == cb)
         passed = all([np.array_equal(va, vb), np.array_equal(ta, tb),
-                      np.array_equal(da, db), np.array_equal(la, lb), ma == mb])
+                      np.array_equal(da, db), np.array_equal(la, lb), ma == mb, ok_units])
         record("F", "Repeatability",
-               "identical scalar values, time, depths, levdcmp, stable metadata",
+               "identical scalar values, time (raw+units+calendar), depths, "
+               "levdcmp, stable metadata (incl. normalization_period)",
                f"values={np.array_equal(va, vb)}, time={np.array_equal(ta, tb)}, "
-               f"depths={np.array_equal(da, db)}, levdcmp={np.array_equal(la, lb)}, "
-               f"metadata={ma == mb}", passed)
+               f"time_units={ok_units}, depths={np.array_equal(da, db)}, "
+               f"levdcmp={np.array_equal(la, lb)}, metadata={ma == mb}", passed)
         return passed
     finally:
         if created_temp and os.path.exists(tmp_path):

@@ -28,6 +28,7 @@
 !/tests/
 !/tests/**
 /tests/efc/_work/
+/tests/efc/_work_clock/
 
 # Campaign SourceMods (small Fortran overrides): baseline (frozen) and EFC.
 !/SourceMods/

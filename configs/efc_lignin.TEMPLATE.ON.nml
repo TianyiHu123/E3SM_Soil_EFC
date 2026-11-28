@@ -1,0 +1,14 @@
+&efc_lignin_inparm
+  ! EFC lignin-scalar forcing — ENABLED, GENERIC TEMPLATE.
+  !
+  ! This template has NO active site default. You MUST replace the placeholder
+  ! below with the ABSOLUTE path to the intended site's validated EFC forcing
+  ! product before use. It intentionally does NOT point at ABBY; leaving the
+  ! placeholder will fail at initialization (file not found).
+  !
+  ! use_efc_lignin=.true. enables the lignin-only EFC intervention for i_litr3.
+  ! See configs/README_efc_staging.md for preparing a product (exporter) and
+  ! staging the namelist into the transient RUNDIR.
+  use_efc_lignin  = .true.
+  efc_lignin_file = '/REPLACE/WITH/ABSOLUTE/PATH/TO/<site>_efc_lignin_optA.nc'
+/

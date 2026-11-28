@@ -90,7 +90,9 @@ def main(argv=None):
     # ---- 1. ABBY regression (if source present) ----
     if os.path.isfile(args.abby_source):
         abby_out = os.path.join(work, "abby_regen.nc")
-        r = run(py, EXPORTER, "--source", args.abby_source, "--dest", abby_out, "--site", "ABBY")
+        # ABBY source header has no normalization_period: supply it explicitly.
+        r = run(py, EXPORTER, "--source", args.abby_source, "--dest", abby_out,
+                "--site", "ABBY", "--normalization-period", "2019-2024")
         check("abby_export_rc0", r.returncode == 0, r.stderr.strip()[:200])
         if r.returncode == 0 and os.path.isfile(ACCEPTED):
             with Dataset(abby_out) as a, Dataset(ACCEPTED) as b:
@@ -101,9 +103,12 @@ def main(argv=None):
                       f"shape {va.shape}")
                 check("abby_time_matches_accepted", np.array_equal(ta, tb))
                 check("abby_site_label", getattr(a, "site", None) == "ABBY")
+                check("abby_period_recorded", getattr(a, "normalization_period", None) == "2019-2024",
+                      getattr(a, "normalization_period", None))
             rv = run(py, VALIDATOR, "--source", args.abby_source, "--output", abby_out,
                      "--python", py, "--expect-each-layer-01",
-                     "--export-arg=--site", "--export-arg=ABBY")
+                     "--export-arg=--site", "--export-arg=ABBY",
+                     "--export-arg=--normalization-period", "--export-arg=2019-2024")
             check("abby_validator_pass", rv.returncode == 0, rv.stdout.strip().splitlines()[-1] if rv.stdout else "")
     else:
         print(f"[SKIP] ABBY regression (source not found: {args.abby_source})")
@@ -132,6 +137,49 @@ def main(argv=None):
         rv = run(py, VALIDATOR, "--source", jerc_src, "--output", jerc_out, "--python", py)
         check("jerc_validator_pass_general", rv.returncode == 0,
               rv.stdout.strip().splitlines()[-1] if rv.stdout else rv.stderr.strip()[:200])
+
+    # ---- 3. Exporter layer-coordinate rejects (B3) ----
+    # reversed layer coordinate stored as UNSIGNED integer (subtraction wrap trap)
+    rev = os.path.join(work, "rev_src.nc")
+    with Dataset(rev, "w", format="NETCDF4") as ds:
+        ds.createDimension("time", 10); ds.createDimension("soil_layer", 4)
+        t = ds.createVariable("time", "i4", ("time",)); t[:] = np.arange(10)
+        t.units = "days since 2019-01-01 00:00:00"; t.calendar = "noleap"
+        sl = ds.createVariable("soil_layer", "u4", ("soil_layer",)); sl[:] = np.array([4,3,2,1], dtype="u4")
+        v = ds.createVariable("lignin_mean_minmax", "f8", ("time","soil_layer")); v[:] = 0.5
+        d = ds.createVariable("soil_node_depth_cm", "f8", ("soil_layer",)); d[:] = [1,2,3,4]; d.units="cm"
+        ds.site="X"; ds.case_name="X_ctrl"; ds.normalization_period="2019"
+    r = run(py, EXPORTER, "--source", rev, "--dest", os.path.join(work,"rev_out.nc"))
+    check("reject_reversed_unsigned_layer", r.returncode != 0 and "not strictly" in (r.stdout+r.stderr),
+          (r.stdout+r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr) else "")
+
+    # depth coordinate attached to the WRONG (time) dimension, equal length to time
+    wd = os.path.join(work, "wrongdim_src.nc")
+    with Dataset(wd, "w", format="NETCDF4") as ds:
+        ds.createDimension("time", 4); ds.createDimension("soil_layer", 4)
+        t = ds.createVariable("time", "i4", ("time",)); t[:] = np.arange(4)
+        t.units = "days since 2019-01-01 00:00:00"; t.calendar = "noleap"
+        sl = ds.createVariable("soil_layer", "i4", ("soil_layer",)); sl[:] = np.arange(1,5)
+        v = ds.createVariable("lignin_mean_minmax", "f8", ("time","soil_layer")); v[:] = 0.5
+        d = ds.createVariable("soil_node_depth_cm", "f8", ("time",)); d[:] = [1,2,3,4]; d.units="cm"  # wrong dim
+        ds.site="X"; ds.case_name="X_ctrl"; ds.normalization_period="2019"
+    r = run(py, EXPORTER, "--source", wd, "--dest", os.path.join(work,"wd_out.nc"))
+    check("reject_depth_wrong_dim", r.returncode != 0 and "not on the scalar" in (r.stdout+r.stderr),
+          (r.stdout+r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr) else "")
+
+    # ---- 4. normalization period required when absent ----
+    noper = os.path.join(work, "noper_src.nc")
+    with Dataset(noper, "w", format="NETCDF4") as ds:
+        ds.createDimension("time", 4); ds.createDimension("soil_layer", 4)
+        t = ds.createVariable("time", "i4", ("time",)); t[:] = np.arange(4)
+        t.units = "days since 2019-01-01 00:00:00"; t.calendar = "noleap"
+        sl = ds.createVariable("soil_layer", "i4", ("soil_layer",)); sl[:] = np.arange(1,5)
+        v = ds.createVariable("lignin_mean_minmax", "f8", ("time","soil_layer")); v[:] = 0.5
+        d = ds.createVariable("soil_node_depth_cm", "f8", ("soil_layer",)); d[:] = [1,2,3,4]; d.units="cm"
+        ds.site="X"; ds.case_name="X_ctrl"   # no normalization_period
+    r = run(py, EXPORTER, "--source", noper, "--dest", os.path.join(work,"np_out.nc"))
+    check("reject_missing_period", r.returncode != 0 and "normalization_period" in (r.stdout+r.stderr),
+          (r.stdout+r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr) else "")
 
     # cleanup
     for f in os.listdir(work):

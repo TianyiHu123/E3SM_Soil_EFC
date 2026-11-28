@@ -70,12 +70,14 @@ def fail(msg: str) -> "NoReturn":  # type: ignore[name-defined]
     raise SystemExit(f"ERROR [{SCRIPT_NAME}]: {msg}")
 
 
-def read_and_validate_source(src_path, source_var=SOURCE_VAR, depth_var=DEPTH_VAR):
+def read_and_validate_source(src_path):
     """Open the source, validate it, and return arrays + derived metadata.
 
-    Dimensions, record count, and layer count are derived from the file. Axis
-    identity and layer ordering are verified before any canonical relabeling.
+    Uses the established source schema (SOURCE_VAR / DEPTH_VAR). Dimensions,
+    record count, and layer count are derived from the file. Axis identity and
+    layer ordering are verified before any canonical relabeling.
     """
+    source_var, depth_var = SOURCE_VAR, DEPTH_VAR
     if not os.path.isfile(src_path):
         fail(f"source file does not exist: {src_path}")
 
@@ -121,7 +123,15 @@ def read_and_validate_source(src_path, source_var=SOURCE_VAR, depth_var=DEPTH_VA
         # NOTE: a constant (min==max) already-normalized layer is permitted; it
         # is not rejected here (plan v0.5 §2.3 / normalization simplification).
 
-        # --- depths (coordinate values + units preserved) --------------------
+        # --- depths: must be a 1-D coordinate on the scalar's LAYER dim -------
+        if depth_var not in ds.variables:
+            fail(f"source is missing variable '{depth_var}'")
+        if ds.variables[depth_var].dimensions != (layer_dim,):
+            fail(
+                f"'{depth_var}' dims {ds.variables[depth_var].dimensions} are not "
+                f"('{layer_dim}',) -- depth coordinate not on the scalar's layer "
+                "dimension; refusing to associate mismatched coordinates"
+            )
         depths = np.asarray(ds.variables[depth_var][:], dtype=np.float64)
         if depths.shape != (nlayer,):
             fail(f"'{depth_var}' shape {depths.shape} != ({nlayer},)")
@@ -129,15 +139,30 @@ def read_and_validate_source(src_path, source_var=SOURCE_VAR, depth_var=DEPTH_VA
             fail(f"'{depth_var}' contains non-finite values")
         depth_units = getattr(ds.variables[depth_var], "units", None)
 
-        # --- source layer coordinate: verify ordering if present -------------
+        # --- source layer coordinate: belong to layer dim, 1..N in order -----
+        # Validate as float to avoid unsigned-integer subtraction wrap in the
+        # ordering test, and require the established 1..N indexing convention.
         if layer_dim in ds.variables:
-            src_layer = np.asarray(ds.variables[layer_dim][:])
-            # must be strictly increasing (not reversed/permuted) before we
-            # assign canonical 1..N indices.
-            if not np.all(np.diff(src_layer) > 0):
+            lv = ds.variables[layer_dim]
+            if lv.dimensions != (layer_dim,):
+                fail(
+                    f"layer coordinate '{layer_dim}' dims {lv.dimensions} are not "
+                    f"('{layer_dim}',) -- not a 1-D coordinate on its own dimension"
+                )
+            src_layer = np.asarray(lv[:], dtype=np.float64)
+            if src_layer.shape != (nlayer,):
+                fail(f"layer coordinate '{layer_dim}' shape {src_layer.shape} != ({nlayer},)")
+            # strictly increasing via float differences (no unsigned wrap)
+            if nlayer > 1 and not np.all((src_layer[1:] - src_layer[:-1]) > 0.0):
                 fail(
                     f"source layer coordinate '{layer_dim}' is not strictly "
                     "increasing (reversed/permuted); refusing to silently reorder"
+                )
+            # established convention: integer-valued 1..N
+            if not np.allclose(src_layer, np.arange(1, nlayer + 1), atol=1e-9):
+                fail(
+                    f"source layer coordinate '{layer_dim}' = {src_layer.tolist()} "
+                    f"is not the established 1..{nlayer} index convention"
                 )
         else:
             src_layer = None
@@ -170,8 +195,7 @@ def read_and_validate_source(src_path, source_var=SOURCE_VAR, depth_var=DEPTH_VA
             or getattr(ds, "case_name", None),
             "normalization": getattr(ds, "normalization", None)
             or getattr(ds, "efc_normalization", None),
-            "normalization_period": getattr(ds, "normalization_period", None)
-            or getattr(ds, "prediction_period", None),
+            "normalization_period": getattr(ds, "normalization_period", None),
             "depth_units": depth_units,
         }
 
@@ -304,9 +328,9 @@ def main(argv=None):
                    help="normalization method label (else from source metadata; "
                         f"default '{DEFAULT_NORMALIZATION}')")
     p.add_argument("--normalization-period", default=None,
-                   help="normalization reference period (else from source metadata)")
-    p.add_argument("--source-var", default=SOURCE_VAR)
-    p.add_argument("--depth-var", default=DEPTH_VAR)
+                   help="normalization REFERENCE period; required if the source "
+                        "header does not record 'normalization_period' (the "
+                        "accepted ABBY source does not -- pass e.g. '2019-2024')")
     p.add_argument("--overwrite", action="store_true",
                    help="overwrite an existing destination (still refuses if dest==source)")
     args = p.parse_args(argv)
@@ -319,9 +343,7 @@ def main(argv=None):
         fail(f"destination already exists: {dst_path} (use --overwrite)")
 
     src_sha256 = sha256_of_file(src_path)
-    values, depths, src_layer, src_ymd, src_meta = read_and_validate_source(
-        src_path, args.source_var, args.depth_var
-    )
+    values, depths, src_layer, src_ymd, src_meta = read_and_validate_source(src_path)
 
     site = _resolve(src_meta.get("site"), args.site, "site", required=True)
     control_case = _resolve(
@@ -330,9 +352,11 @@ def main(argv=None):
     normalization = (
         args.normalization or src_meta.get("normalization") or DEFAULT_NORMALIZATION
     )
+    # Normalization reference period must be explicit: either recorded in the
+    # source header or supplied. It is NOT assumed from any prediction window.
     normalization_period = _resolve(
         src_meta.get("normalization_period"), args.normalization_period,
-        "normalization_period", required=False
+        "normalization_period", required=True
     )
 
     offsets, new_ymd, time_units = build_noleap_time(src_ymd)

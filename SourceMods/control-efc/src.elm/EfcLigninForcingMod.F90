@@ -51,6 +51,7 @@ module EfcLigninForcingMod
   ! ---- public API ----------------------------------------------------------
   public :: efc_lignin_init            ! host init: read config + forcing (once)
   public :: efc_check_coverage         ! host: require forcing contains the exec segment
+  public :: efc_forcing_date           ! host: beginning-of-interval date (shared init+runtime)
   public :: efc_prepare_record         ! host: resolve+validate record for a model date
   public :: efc_record_index           ! map (yr,mon,day) -> 1-based record (arithmetic candidate)
   public :: efc_date_key               ! (yr,mon,day) -> YYYYMMDD integer key
@@ -74,6 +75,8 @@ module EfcLigninForcingMod
   integer, parameter :: EFC_DAYS_PER_YEAR = 365     ! no-leap
   integer, parameter, dimension(12) :: EFC_CUMDAYS = &
        (/ 0,31,59,90,120,151,181,212,243,273,304,334 /) ! cumulative no-leap doy base
+  integer, parameter, dimension(12) :: EFC_MONLEN = &
+       (/ 31,28,31,30,31,30,31,31,30,31,30,31 /)         ! no-leap month lengths
 
   !$acc declare create(use_efc_lignin, efc_nlev, efc_ndays, efc_day0, &
   !$acc                 efc_lignin_scalar, efc_date_keys)
@@ -87,6 +90,19 @@ contains
     integer :: key
     key = yr*10000 + mon*100 + day
   end function efc_date_key
+
+  !---------------------------------------------------------------------------
+  pure function efc_valid_noleap_date(yr, mon, day) result(ok)
+    ! True iff (yr,mon,day) is a valid no-leap calendar date: month 1..12 and
+    ! day within the no-leap month length (rejects Feb 29, Apr 31, etc.).
+    !$acc routine seq
+    integer, intent(in) :: yr, mon, day
+    logical :: ok
+    ok = .false.
+    if (mon < 1 .or. mon > 12) return
+    if (day < 1 .or. day > EFC_MONLEN(mon)) return
+    ok = .true.
+  end function efc_valid_noleap_date
 
   !---------------------------------------------------------------------------
   pure function efc_abs_noleap_day(yr, mon, day) result(ad)
@@ -151,22 +167,56 @@ contains
   end subroutine efc_prepare_record
 
   !---------------------------------------------------------------------------
+  subroutine efc_forcing_date(yr, mon, day)
+    ! HOST-side shared helper: the calendar date of the BEGINNING of the current
+    ! physical interval, used BOTH for the initialization coverage-begin and for
+    ! runtime per-step record selection, so the two interpretations are
+    ! identical. Handles initial-step-zero explicitly (the underlying prevTime
+    ! lies one timestep before startup; we select the startup date instead) and
+    ! the restart advance (timemgr_restart advances the clock once before
+    ! initialization returns, so get_prev_date already yields the correct resumed
+    ! interval start). Record selection stays date-based (no step counter).
+    use elm_time_manager, only : is_first_step, get_start_date, get_prev_date
+    integer, intent(out) :: yr, mon, day
+    integer :: tod
+    if (is_first_step()) then
+       ! nstep == 0: initial run, first interval begins at the start date.
+       call get_start_date(yr, mon, day, tod)
+    else
+       ! ordinary step, or first/continuing restart step (post-advance):
+       ! prevTime is the beginning of the interval being integrated.
+       call get_prev_date(yr, mon, day, tod)
+    end if
+  end subroutine efc_forcing_date
+
+  !---------------------------------------------------------------------------
   subroutine efc_check_coverage()
     ! HOST-side, Option 2 coverage containment. Reads the initialized ELM clock
     ! (READ-ONLY) and requires the forcing to contain every daily record of the
-    ! CURRENT execution segment [current date .. stop date]. Extra records
-    ! before/after are allowed. A continuation segment need only cover itself.
-    ! No-op when EFC is OFF. Must be called at init AFTER efc_lignin_init and
-    ! after the time manager is initialized.
-    use elm_time_manager, only : get_curr_date, get_timemgr_defaults, &
-                                  get_calendar, NO_LEAP_C
+    ! CURRENT execution segment. Extra records before/after are allowed; a
+    ! continuation segment need only cover itself. No-op when EFC is OFF. Must be
+    ! called at init AFTER efc_lignin_init and after the time manager is
+    ! initialized.
+    !
+    ! IMPORTANT: get_timemgr_defaults ABORTS once the time manager is initialized
+    ! (it is a startup-defaults accessor), so the stop timestamp and timestep are
+    ! read from the ACTUAL initialized clock via get_clock into a temporary
+    ! ESMF_Clock (never advancing/altering the live clock). The final required
+    ! day is the BEGINNING of the final physical interval = (stopTime - timeStep),
+    ! which is correct for both midnight and non-midnight stops and for runs whose
+    ! stop was computed from an elapsed duration. No fixed day/hour is subtracted.
+    use elm_time_manager, only : get_calendar, NO_LEAP_C, get_clock
+    use ESMF   ! full import so ESMF_Time - ESMF_TimeInterval operator is in scope
     character(len=*), parameter :: subname = 'efc_check_coverage'
-    integer :: cy, cm, cd, ctod          ! current (segment-begin) date at init
-    integer :: stop_ymd, sy, sm, sd
-    integer :: rec_begin, rec_end
+    integer :: by, bm, bd                ! execution-segment begin date
+    integer :: fy, fm, fd, ftod          ! final-interval-begin date
+    integer :: rec_begin, rec_end, rc
     character(len=32) :: cal
+    type(ESMF_Clock)        :: tmpclock
+    type(ESMF_Time)         :: stop_time, final_begin, seed_t
+    type(ESMF_TimeInterval) :: dt_int, seed_dt
 
-    if (.not. use_efc_lignin) return
+    if (.not. use_efc_lignin) return     ! OFF: do not inspect clock or forcing
 
     ! model calendar must be no-leap to match the forcing convention
     cal = get_calendar()
@@ -176,40 +226,59 @@ contains
        call endrun(msg=subname//' ERROR: model calendar is not NO_LEAP'//errMsg(__FILE__,__LINE__))
     end if
 
-    ! segment begin: at init the clock current time equals the segment start
-    ! (startup or continuation). Using get_curr_date here avoids the init-time
-    ! off-by-one that get_prev_date would introduce (prevTime = start - dt).
-    call get_curr_date(cy, cm, cd, ctod)
+    ! segment begin: shared interpretation (startup date at nstep==0, else prev)
+    call efc_forcing_date(by, bm, bd)
 
-    ! segment end: configured run stop date (YYYYMMDD)
-    call get_timemgr_defaults(stop_ymd_out=stop_ymd)
-    sy = stop_ymd / 10000
-    sm = mod(stop_ymd / 100, 100)
-    sd = mod(stop_ymd, 100)
+    ! segment end: read the ACTUAL initialized clock (read-only) via a temporary
+    ! clock object. get_clock copies timeStep/start/stop/ref onto the supplied
+    ! clock; we then read stopTime and timeStep and compute the final-interval
+    ! begin = stopTime - timeStep. The temporary clock is destroyed afterwards;
+    ! the live clock is never advanced or modified.
+    ! Create the temporary clock with valid seed times (ESMF_ClockCreate requires
+    ! timeStep/startTime/stopTime); get_clock then OVERWRITES these with the live
+    ! clock's actual timeStep/start/stop/ref. The live clock is never modified.
+    call ESMF_TimeSet(seed_t, yy=2000, mm=1, dd=1, s=0, rc=rc)
+    if (rc /= ESMF_SUCCESS) &
+         call endrun(msg=subname//' ERROR: seed time set failed'//errMsg(__FILE__,__LINE__))
+    call ESMF_TimeIntervalSet(seed_dt, s=1, rc=rc)
+    if (rc /= ESMF_SUCCESS) &
+         call endrun(msg=subname//' ERROR: seed interval set failed'//errMsg(__FILE__,__LINE__))
+    tmpclock = ESMF_ClockCreate(timeStep=seed_dt, startTime=seed_t, &
+                                stopTime=seed_t+seed_dt, name='efc_tmp_clock', rc=rc)
+    if (rc /= ESMF_SUCCESS) &
+         call endrun(msg=subname//' ERROR: could not create temporary ESMF clock'//errMsg(__FILE__,__LINE__))
+    call get_clock(tmpclock)                       ! copies bounds + timeStep (not currTime)
+    call ESMF_ClockGet(tmpclock, stopTime=stop_time, timeStep=dt_int, rc=rc)
+    if (rc /= ESMF_SUCCESS) &
+         call endrun(msg=subname//' ERROR: could not read stop/timestep from clock'//errMsg(__FILE__,__LINE__))
+    final_begin = stop_time - dt_int               ! beginning of the final interval
+    call ESMF_TimeGet(final_begin, yy=fy, mm=fm, dd=fd, s=ftod, rc=rc)
+    if (rc /= ESMF_SUCCESS) &
+         call endrun(msg=subname//' ERROR: could not decode final-interval date'//errMsg(__FILE__,__LINE__))
+    call ESMF_ClockDestroy(tmpclock, rc=rc)        ! release temporary resources
 
-    ! The final physical interval ends at the stop date 00:00, i.e. it integrates
-    ! the day BEFORE the stop date. Required coverage is therefore
-    ! [segment-begin date .. (stop date - 1 day)]. Work in absolute no-leap days.
-    rec_begin = efc_abs_noleap_day(cy, cm, cd)     - efc_day0 + 1
-    rec_end   = (efc_abs_noleap_day(sy, sm, sd) - 1) - efc_day0 + 1
+    rec_begin = efc_abs_noleap_day(by, bm, bd) - efc_day0 + 1
+    rec_end   = efc_abs_noleap_day(fy, fm, fd) - efc_day0 + 1
 
+    ! Reversed bounds are an explicit diagnostic (not silently repaired).
     if (rec_end < rec_begin) then
-       ! Degenerate/zero-length segment (e.g. stop == start); require the
-       ! begin date to exist and accept.
-       rec_end = rec_begin
+       write(*,*) subname//' ERROR: reversed execution-segment bounds. begin=', &
+                  efc_date_key(by,bm,bd), ' final-interval-begin=', efc_date_key(fy,fm,fd), &
+                  ' (stop before start?). No silent repair.'
+       call endrun(msg=subname//' ERROR: reversed EFC execution-segment bounds'//errMsg(__FILE__,__LINE__))
     end if
 
     if (rec_begin < 1 .or. rec_end > efc_ndays) then
        write(*,*) subname//' ERROR: EFC forcing does not contain the execution segment.'
-       write(*,*) '   segment begin=', efc_date_key(cy,cm,cd), ' stop=', stop_ymd, &
-                  ' (last integrated day before stop)'
+       write(*,*) '   segment begin=', efc_date_key(by,bm,bd), &
+                  ' final-interval-begin=', efc_date_key(fy,fm,fd)
        write(*,*) '   forcing coverage=[', efc_date_keys(1), '..', efc_date_keys(efc_ndays), &
                   '] records=', efc_ndays
        call endrun(msg=subname//' ERROR: EFC forcing coverage does not contain execution segment'//errMsg(__FILE__,__LINE__))
     end if
 
-    write(*,*) subname//': EFC coverage OK. segment [', efc_date_key(cy,cm,cd), &
-               '..(', stop_ymd, ')] contained in forcing [', &
+    write(*,*) subname//': EFC coverage OK. segment [', efc_date_key(by,bm,bd), &
+               '..', efc_date_key(fy,fm,fd), '] contained in forcing [', &
                efc_date_keys(1), '..', efc_date_keys(efc_ndays), '].'
   end subroutine efc_check_coverage
 
@@ -336,8 +405,11 @@ contains
     ! strict "days since YYYY-MM-DD[ HH:MM:SS]" with a MIDNIGHT reference origin.
     ! The origin may be ANY valid calendar date (not restricted to January 1).
     call efc_parse_days_since(tunits, base_yr, base_mon, base_day, base_tod, subname)
-    if (base_mon < 1 .or. base_mon > 12 .or. base_day < 1 .or. base_day > 31) &
-         call endrun(msg=subname//' ERROR: EFC time origin is not a valid date'//errMsg(__FILE__,__LINE__))
+    if (.not. efc_valid_noleap_date(base_yr, base_mon, base_day)) then
+       write(*,*) subname//' ERROR: EFC time origin ', efc_date_key(base_yr,base_mon,base_day), &
+                  ' is not a valid no-leap date (bad month, or day beyond month length / Feb 29)'
+       call endrun(msg=subname//' ERROR: EFC time origin is not a valid no-leap date'//errMsg(__FILE__,__LINE__))
+    end if
     if (base_tod /= 0) &
          call endrun(msg=subname//' ERROR: EFC time reference must be midnight (00:00:00)'//errMsg(__FILE__,__LINE__))
     base_absday = efc_abs_noleap_day(base_yr, base_mon, base_day)
@@ -445,22 +517,20 @@ contains
     read(s(1:4),  *, iostat=ios) yr ; if (ios/=0) call endrun(msg=subname//' ERROR: bad year in time units'//errMsg(__FILE__,__LINE__))
     read(s(6:7),  *, iostat=ios) mon; if (ios/=0) call endrun(msg=subname//' ERROR: bad month in time units'//errMsg(__FILE__,__LINE__))
     read(s(9:10), *, iostat=ios) day; if (ios/=0) call endrun(msg=subname//' ERROR: bad day in time units'//errMsg(__FILE__,__LINE__))
-    ! optional time-of-day; default midnight. Anything present must parse to 0.
+    ! optional time-of-day; default midnight. If present it must be EXACTLY
+    ! "HH:MM:SS" (colon form) and equal to 00:00:00. Any trailing content after
+    ! the seconds field (timezone, offset, 'UTC', 'Z', fractional, etc.) whose
+    ! meaning we do not process is rejected -- not silently ignored.
     tod  = 0
     rest = adjustl(s(11:))
     lr   = len_trim(rest)
     if (lr > 0) then
+       if (lr /= 8 .or. rest(3:3) /= ':' .or. rest(6:6) /= ':') &
+          call endrun(msg=subname//' ERROR: time-of-day must be HH:MM:SS with no trailing text/timezone'//errMsg(__FILE__,__LINE__))
        hh = -1; mm = -1; ss = -1
-       read(rest, *, iostat=ios) hh, mm, ss
-       if (ios /= 0) then
-          ! try HH:MM:SS colon form
-          if (len_trim(rest) >= 8 .and. rest(3:3) == ':' .and. rest(6:6) == ':') then
-             read(rest(1:2), *, iostat=ios) hh
-             read(rest(4:5), *, iostat=ios) mm
-             read(rest(7:8), *, iostat=ios) ss
-          end if
-          if (ios /= 0) call endrun(msg=subname//' ERROR: unparseable time-of-day in time units'//errMsg(__FILE__,__LINE__))
-       end if
+       read(rest(1:2), *, iostat=ios) hh; if (ios/=0) call endrun(msg=subname//' ERROR: bad hour in time units'//errMsg(__FILE__,__LINE__))
+       read(rest(4:5), *, iostat=ios) mm; if (ios/=0) call endrun(msg=subname//' ERROR: bad minute in time units'//errMsg(__FILE__,__LINE__))
+       read(rest(7:8), *, iostat=ios) ss; if (ios/=0) call endrun(msg=subname//' ERROR: bad second in time units'//errMsg(__FILE__,__LINE__))
        if (hh /= 0 .or. mm /= 0 .or. ss /= 0) &
           call endrun(msg=subname//' ERROR: EFC time reference must be midnight'//errMsg(__FILE__,__LINE__))
        tod = hh*3600 + mm*60 + ss

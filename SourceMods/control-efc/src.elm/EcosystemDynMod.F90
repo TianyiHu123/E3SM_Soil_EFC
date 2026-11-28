@@ -303,8 +303,7 @@ contains
     use MaintenanceRespMod          , only: MaintenanceResp
     use DecompCascadeBGCMod   , only: decomp_rate_constants_bgc
     use DecompCascadeCNMod    , only: decomp_rate_constants_cn
-    use EfcLigninForcingMod   , only: use_efc_lignin, efc_prepare_record  ! EFC host-side record prep
-    use elm_time_manager      , only: get_prev_date                       ! beginning-of-interval date
+    use EfcLigninForcingMod   , only: use_efc_lignin, efc_prepare_record, efc_forcing_date  ! EFC host-side prep
     use CropType              , only: crop_type
     use elm_varpar            , only: crop_prog
     use AllocationMod         , only: Allocation1_PlantNPDemand ! Phase-1 of CNAllocation
@@ -336,7 +335,7 @@ contains
     character(len=64) :: event
     real(r8) :: dt, dayspyr
     integer  :: year, mon, day, sec
-    integer  :: efc_yr, efc_mon, efc_day, efc_tod  ! EFC: beginning-of-interval date
+    integer  :: efc_yr, efc_mon, efc_day           ! EFC: beginning-of-interval date
     integer  :: efc_rec                            ! EFC: host-validated 1-based record
     !-----------------------------------------------------------------------
     dt = dtime_mod;
@@ -454,16 +453,17 @@ contains
            canopystate_vars, soilstate_vars, ch4_vars, cnstate_vars)
     else
       ! EFC: resolve and validate the forcing record on the HOST, before the
-      ! decomposition routine, using the BEGINNING-of-interval model date
-      ! (get_prev_date returns prevTime = start of the current timestep). This
-      ! handles the startup initial step (prevTime = start date) and the final
-      ! interval ending YYYY+6-01-01 00:00 (prevTime = YYYY+5-12-31) correctly,
-      ! and is restart-safe (interval-based, not step-count based). efc_prepare_record
-      ! aborts on the host if EFC is ON and the date is out of range or unmatched;
-      ! it is a no-op (efc_rec=0) when EFC is OFF.
+      ! decomposition routine, using the shared efc_forcing_date helper. That
+      ! helper returns the startup date at the initial step (nstep==0) and the
+      ! beginning-of-interval date (get_prev_date) otherwise -- correct for
+      ! ordinary steps and for restart continuation (the restart advance has
+      ! already occurred). It is restart-safe (date/interval based, not step-count
+      ! based) and uses the SAME interpretation as the init coverage check.
+      ! efc_prepare_record aborts on the host if EFC is ON and the date is out of
+      ! range or unmatched; it is a no-op (efc_rec=0) when EFC is OFF.
       efc_rec = 0
       if (use_efc_lignin) then
-         call get_prev_date(efc_yr, efc_mon, efc_day, efc_tod)
+         call efc_forcing_date(efc_yr, efc_mon, efc_day)
          call efc_prepare_record(efc_yr, efc_mon, efc_day, efc_rec)
       end if
       call decomp_rate_constants_cn(bounds, num_soilc, filter_soilc, &

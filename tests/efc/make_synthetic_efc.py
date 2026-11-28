@@ -121,6 +121,14 @@ def main(outdir):
     write_file(os.path.join(outdir, 'efc_nonmidnight.nc'), ndays=365)
     with Dataset(os.path.join(outdir, 'efc_nonmidnight.nc'), 'a') as d:
         d.variables['time'].units = 'days since 2019-01-01 06:00:00'
+    # invalid origin date: April 31 (month-specific no-leap limit)
+    write_file(os.path.join(outdir, 'efc_aprday31.nc'), ndays=365)
+    with Dataset(os.path.join(outdir, 'efc_aprday31.nc'), 'a') as d:
+        d.variables['time'].units = 'days since 2019-04-31 00:00:00'
+    # trailing timezone suffix whose meaning is not processed
+    write_file(os.path.join(outdir, 'efc_tzsuffix.nc'), ndays=365)
+    with Dataset(os.path.join(outdir, 'efc_tzsuffix.nc'), 'a') as d:
+        d.variables['time'].units = 'days since 2019-01-01 00:00:00 +00:00'
     # fractional offsets
     write_file(os.path.join(outdir, 'efc_frac.nc'), ndays=365,
                time_offsets=np.arange(365, dtype='f8') + 0.25, time_dtype='f8')
