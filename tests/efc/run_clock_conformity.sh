@@ -89,6 +89,7 @@ run_case off_no_clock                 pass
 # negative, with intended diagnostic category:
 run_case uncovered_begin   "coverage does not contain execution segment"
 run_case uncovered_end     "coverage does not contain execution segment"
+run_case nonmidnight_stop_uncovered "coverage does not contain execution segment"
 run_case forbidden_defaults "FORBIDDEN"
 
 echo "== clock conformity summary: PASS=$PASS FAIL=$FAILN =="

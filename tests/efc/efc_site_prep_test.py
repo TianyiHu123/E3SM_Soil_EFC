@@ -181,6 +181,64 @@ def main(argv=None):
     check("reject_missing_period", r.returncode != 0 and "normalization_period" in (r.stdout+r.stderr),
           (r.stdout+r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr) else "")
 
+    # ---- 5. General time-encoding validity (equivalent encodings) ----
+    # Build a tiny canonical product, then re-encode its time axis with
+    # equivalent origins/offsets (same daily instants) and validate --general-only.
+    import cftime
+    def make_forcing(path, offsets, units, scalar=None, ndays=3, nlev=4):
+        with Dataset(path, "w", format="NETCDF4") as ds:
+            ds.createDimension("time", ndays); ds.createDimension("levdcmp", nlev)
+            t = ds.createVariable("time", "f8", ("time",)); t[:] = offsets
+            t.units = units; t.calendar = "noleap"
+            lv = ds.createVariable("levdcmp", "i4", ("levdcmp",)); lv[:] = np.arange(1, nlev+1)
+            vals = scalar if scalar is not None else np.full((ndays,nlev), 0.5)
+            v = ds.createVariable("efc_lignin_scalar", "f8", ("time","levdcmp")); v[:] = vals; v.units="1"
+            # also expose the source-schema variable so the full validator pipeline
+            # (which compares output efc_lignin_scalar to source lignin_mean_minmax)
+            # is satisfied; identical values.
+            vs = ds.createVariable("lignin_mean_minmax", "f8", ("time","levdcmp")); vs[:] = vals
+            d = ds.createVariable("soil_node_depth_cm", "f8", ("levdcmp",)); d[:] = np.arange(1,nlev+1); d.units="cm"
+            ds.site="X"; ds.control_case="X_ctrl"; ds.efc_normalization="Option A"
+            ds.normalization_period="2019"; ds.source_file="synthetic"
+            ds.source_sha256="0"; ds.created="synthetic"; ds.export_script="synthetic"
+            ds.scientific_caveat="synthetic"; ds.calendar="noleap"
+            ds.n_active_decomp_layers=np.int32(nlev)
+    # canonical "source" = 3 days from 2019-01-01 as [0,1,2]
+    canon = os.path.join(work, "canon.nc")
+    make_forcing(canon, np.arange(3, dtype="f8"), "days since 2019-01-01 00:00:00")
+    # equivalent + whole-day positive offset: [1,2,3] @ 2018-12-31 -> same instants
+    eqp = os.path.join(work, "eq_pos.nc")
+    make_forcing(eqp, np.arange(1,4, dtype="f8"), "days since 2018-12-31 00:00:00")
+    # equivalent negative offset: [-1,0,1] @ 2019-01-02 -> same instants
+    eqn = os.path.join(work, "eq_neg.nc")
+    make_forcing(eqn, np.arange(-1,2, dtype="f8"), "days since 2019-01-02 00:00:00")
+    # genuinely SHIFTED axis (different instants): [0,1,2] @ 2018-06-01
+    shifted = os.path.join(work, "shifted.nc")
+    make_forcing(shifted, np.arange(3, dtype="f8"), "days since 2018-06-01 00:00:00")
+    # noon origin (not midnight): must fail general validity
+    noon = os.path.join(work, "noon.nc")
+    make_forcing(noon, np.arange(3, dtype="f8"), "days since 2019-01-01 12:00:00")
+    # daily gap: offsets [0,1,3] -> not contiguous
+    gap = os.path.join(work, "gap.nc")
+    make_forcing(gap, np.array([0,1,3], dtype="f8"), "days since 2019-01-01 00:00:00")
+    # Feb-28-ending file (no Mar 1 required): 2 days from 2019-02-27
+    feb = os.path.join(work, "feb28.nc")
+    make_forcing(feb, np.arange(2, dtype="f8"), "days since 2019-02-27 00:00:00", ndays=2)
+
+    def gval(out):  # general-only validation against the canonical source instants
+        return run(py, VALIDATOR, "--source", canon, "--output", out,
+                   "--python", py, "--general-only")
+    check("general_equiv_positive_offset", gval(eqp).returncode == 0, "[1,2,3]@2018-12-31")
+    check("general_equiv_negative_offset", gval(eqn).returncode == 0, "[-1,0,1]@2019-01-02")
+    check("general_reject_shifted_axis", gval(shifted).returncode != 0, "[0,1,2]@2018-06-01 != source")
+    check("general_reject_noon_origin", gval(noon).returncode != 0, "noon origin")
+    check("general_reject_daily_gap",
+          run(py, VALIDATOR, "--source", gap, "--output", gap, "--python", py, "--general-only").returncode != 0,
+          "offsets [0,1,3]")
+    check("general_feb28_endpoint_ok",
+          run(py, VALIDATOR, "--source", feb, "--output", feb, "--python", py, "--general-only").returncode == 0,
+          "Feb28-ending needs no Mar1")
+
     # cleanup
     for f in os.listdir(work):
         os.unlink(os.path.join(work, f))

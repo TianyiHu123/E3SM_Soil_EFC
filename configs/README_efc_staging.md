@@ -26,11 +26,40 @@ Reusable, single-site workflow for the EFC lignin intervention. The model reader
 
 Validate (optionally with the known-complete-product extrema assertion):
 
+The validator re-invokes the exporter for its repeatability (canonical-form)
+check, so it MUST forward the same preparation inputs that were supplied to the
+original export (via repeatable `--export-arg`). For the accepted ABBY product
+(whose header lacks site/normalization-period), the full command is:
+
 ```
 <python> scripts/validate_efc_lignin_forcing.py \
-    --source <source> --output <dest> --python <python> \
-    [--expect-each-layer-01]        # ABBY full-period fixture assertion only
+    --source <source scalar-comparison NetCDF> \
+    --output <exported forcing NetCDF> \
+    --python <python> \
+    --expect-each-layer-01 \            # ABBY full-period fixture assertion only
+    --export-arg=--site --export-arg=ABBY \
+    --export-arg=--normalization-period --export-arg=2019-2024
 ```
+
+For another source product that also needs an explicit source control case,
+forward it too:
+
+```
+    --export-arg=--control-case --export-arg=<SOURCE_CONTROL_CASE>
+```
+
+Validation modes:
+- default: general validity (A–D) + metadata/provenance (E) + canonical form (G)
+  + exporter repeatability (F). Use for the exporter's own canonical output.
+- `--general-only`: general time-encoding validity (A–D) only — accepts
+  semantically-equivalent encodings (different midnight origin / nonzero or
+  negative whole-day first offset representing the same daily instants) and
+  skips the canonical-offset (G) and repeatability (F) assertions.
+
+Distinct windows (do not conflate): the **normalization reference period**
+(provenance of the scalar values; ABBY = 2019–2024), the **forcing-file
+coverage** (dates in the product), and the **model execution period** (the run
+segment, which the reader checks for containment at initialization).
 
 ## 2. Configure and stage the namelist
 

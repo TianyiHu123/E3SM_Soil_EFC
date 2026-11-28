@@ -90,6 +90,10 @@ def _full_dates(raw, units, cal):
 
 
 def test_B_calendar(out_path, src_path, src_time_units, src_calendar):
+    # GENERAL time-encoding validity: evaluate DECODED instants, NOT raw offsets.
+    # A semantically-equivalent encoding (different origin or first offset, e.g.
+    # [0,1]@2019-01-01, [1,2]@2018-12-31, [-1,0]@2019-01-02) must PASS here. The
+    # canonical 0..N-1 / units form is checked separately (test_G, exporter output).
     with Dataset(out_path, "r") as ds:
         tvar = ds.variables["time"]
         cal = getattr(tvar, "calendar", None)
@@ -103,34 +107,37 @@ def test_B_calendar(out_path, src_path, src_time_units, src_calendar):
     _, src_full = _full_dates(src_raw, src_time_units, src_calendar)
     out_ymd = [(y, m, d) for (y, m, d, _h, _mi, _s) in out_full]
 
-    ok_cal = cal == CALENDAR
-    ok_offsets = np.array_equal(raw, np.arange(ntime))   # canonical 0..N-1
-    ok_step = bool(np.all(np.diff(raw) == 1)) if ntime > 1 else True
-    # Compare the DECODED instants (date AND time-of-day), so a noon-origin
-    # product cannot pass by matching y/m/d alone.
-    ok_instants = out_full == src_full
-    # output must be midnight-aligned
+    ok_cal = cal in (CALENDAR, "365_day")
+    # midnight-aligned decoded timestamps
     ok_midnight = all((h, mi, s) == (0, 0, 0) for (_y, _m, _d, h, mi, s) in out_full)
+    # strictly increasing + unique + contiguous by DECODED day (ordinal), so any
+    # origin/offset encoding of the same daily series is accepted.
+    import cftime
+    dts = cftime.num2date(raw, units=units, calendar=cal)
+    ords = [d.toordinal() if hasattr(d, "toordinal") else
+            (d.year*365 + (d.month-1)*31 + d.day) for d in dts]
+    ok_contig = all(ords[i+1] - ords[i] == 1 for i in range(len(ords)-1)) if ntime > 1 else True
+    # decoded instants (date AND time-of-day) agree with the source records
+    ok_instants = out_full == src_full
     no_feb29 = not any(m == 2 and d == 29 for (_y, m, d) in out_ymd)
-    # no-leap boundary: Feb28->Mar1 ONLY when Mar1 is within coverage (a file
-    # that ENDS on Feb 28 must NOT require the following day).
+    # no-leap Feb28->Mar1 ONLY when Mar1 is within coverage (file ending Feb28 OK)
     def adjacent(y):
         try:
             i = out_ymd.index((y, 2, 28))
         except ValueError:
-            return True                      # Feb 28 not in this coverage
+            return True
         if i + 1 >= len(out_ymd):
-            return True                      # Feb 28 is the last record -> OK
+            return True
         return out_ymd[i + 1] == (y, 3, 1)
     ok_bound = all(adjacent(yy) for yy in {y for (y, _m, _d) in out_ymd})
 
-    passed = all([ok_cal, ok_offsets, ok_step, ok_instants, ok_midnight, no_feb29, ok_bound])
-    record("B", "Calendar & canonical time axis",
-           "calendar=noleap, canonical offsets 0..N-1 step 1, decoded instants "
-           "(date+time) match source, output midnight-aligned, no Feb 29, "
-           "Feb28->Mar1 only within coverage",
-           f"calendar={cal}, offsets_ok={ok_offsets}, step1={ok_step}, "
-           f"instants_match={ok_instants}, midnight={ok_midnight}, no_feb29={no_feb29}, "
+    passed = all([ok_cal, ok_midnight, ok_contig, ok_instants, no_feb29, ok_bound])
+    record("B", "General time-encoding validity (decoded instants)",
+           "no-leap calendar, midnight-aligned, strictly-increasing/unique/"
+           "contiguous by decoded day, instants match source, no Feb 29, "
+           "Feb28->Mar1 only within coverage (equivalent origins/offsets accepted)",
+           f"calendar={cal}, midnight={ok_midnight}, contiguous_days={ok_contig}, "
+           f"instants_match={ok_instants}, no_feb29={no_feb29}, "
            f"first={out_ymd[0]}, last={out_ymd[-1]}, boundaries_ok={ok_bound}",
            passed)
     return passed
@@ -286,6 +293,29 @@ def test_F_repeatability(out_path, src_path, exporter, python_exe, export_args):
             os.unlink(tmp_path)
 
 
+def test_G_canonical(out_path):
+    # CANONICAL exporter-output form (distinct from general validity): the
+    # exporter emits contiguous zero-based raw offsets 0..N-1 with units
+    # 'days since <first date> 00:00:00'. This is asserted ONLY for the
+    # exporter's own output, not for arbitrary equivalent encodings.
+    with Dataset(out_path, "r") as ds:
+        tvar = ds.variables["time"]
+        raw = np.asarray(tvar[:]); ntime = raw.size
+        units = getattr(tvar, "units", "")
+        cal = getattr(tvar, "calendar", None)
+    ok_zero = np.array_equal(raw, np.arange(ntime))
+    ok_step = bool(np.all(np.diff(raw) == 1)) if ntime > 1 else True
+    ok_units = units.startswith("days since ") and units.endswith("00:00:00")
+    ok_cal = cal == CALENDAR
+    passed = ok_zero and ok_step and ok_units and ok_cal
+    record("G", "Canonical exporter output form",
+           "raw offsets 0..N-1 step 1, units 'days since <first date> 00:00:00', "
+           "calendar=noleap (exporter-reproducibility, not general validity)",
+           f"zero_based={ok_zero}, step1={ok_step}, units='{units}', calendar={cal}",
+           passed)
+    return passed
+
+
 def main(argv=None):
     here = os.path.dirname(os.path.abspath(__file__))
     p = argparse.ArgumentParser(description="Validate an EFC-lignin ELM forcing (reusable).")
@@ -301,6 +331,11 @@ def main(argv=None):
     p.add_argument("--export-arg", action="append", default=[],
                    help="extra argument to pass through to the exporter during "
                         "the repeatability re-export (repeatable)")
+    p.add_argument("--general-only", action="store_true",
+                   help="validate GENERAL time-encoding validity only (accept "
+                        "equivalent origins/offsets); skip canonical-form (G) and "
+                        "exporter repeatability (F), which apply to canonical "
+                        "exporter output")
     args = p.parse_args(argv)
 
     src_path = os.path.abspath(args.source)
@@ -323,11 +358,16 @@ def main(argv=None):
     print("=" * 72)
 
     test_A_dimensions(out_path, src_depths, nlayer)
-    test_B_calendar(out_path, src_path, src_time_units, src_calendar)
+    test_B_calendar(out_path, src_path, src_time_units, src_calendar)   # GENERAL validity
     test_C_equivalence(out_path, src_path, ntime, nlayer)
     test_D_normalization(out_path, args.expect_each_layer_01)
-    test_E_metadata(out_path, src_path)
-    test_F_repeatability(out_path, src_path, args.exporter, args.python, args.export_arg)
+    if not args.general_only:
+        test_E_metadata(out_path, src_path)                            # provenance (reproducibility)
+        test_G_canonical(out_path)                                     # canonical form
+        test_F_repeatability(out_path, src_path, args.exporter, args.python, args.export_arg)
+    else:
+        print("[SKIP] E/G/F provenance+canonical+repeatability "
+              "(general-only: equivalent encoding accepted)")
 
     print("=" * 72)
     all_pass = all(r[4] for r in RESULTS)

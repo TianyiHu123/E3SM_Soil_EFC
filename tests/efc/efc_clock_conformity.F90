@@ -6,13 +6,26 @@ program efc_clock_conformity
   ! checks the specific diagnostic category (via a tag on stderr/stdout emitted by
   ! the module before endrun), not merely a nonzero exit.
   !
+  ! WHAT THIS IS (accurate scope): these are standalone ESMF 8.9.1 clock-backed
+  ! ADAPTER tests of the production EFC helper logic. They are DISTINCT from:
+  !   * the production ELM time-manager backend (esmf_wrf_timemgr), which is what
+  !     the real model links;
+  !   * the production compile/link result (verified separately by the isolated
+  !     CPU build); and
+  !   * a live ELM execution (the EFC-OFF transient run, Phase 04C section 5).
+  ! The adapter's get_clock RE-CREATES the destination clock (ESMF 8.9.1 forbids
+  ! ESMF_ClockSet of bounds, rc=556), whereas the production get_clock follows the
+  ! pinned ELM copy-onto-supplied-clock implementation. The helper logic under
+  ! test (startup/continuation date selection, stopTime-timeStep coverage) is the
+  ! same production code in both paths.
+  !
   ! The forcing state (efc_date_keys/efc_day0/efc_ndays) is populated directly for
   ! a known no-leap coverage window, so this test isolates clock/coverage logic;
   ! the NetCDF reader is validated separately by run_efc_tests.sh.
   use EfcLigninForcingMod
   use elm_time_manager, only : tmadapter_init, tmadapter_advance, &
                                tmadapter_calendar_override, is_first_step, &
-                               get_prev_date, get_start_date
+                               get_prev_date, get_start_date, get_curr_date
   implicit none
 
   character(len=64) :: cse
@@ -89,20 +102,37 @@ program efc_clock_conformity
      call pass('nonmidnight_stop')
 
   case ('two_timesteps')
-     ! clock-derived timestamps actually change with dt: with dt=86400 and stop
-     ! 2019-01-03 00:00, final interval begins 2019-01-02; with the same stop and
-     ! dt=3600 the final interval also begins 2019-01-02 23:00 -> same date, but
-     ! prevTime differs by tod. Prove dt changes the timestamps.
+     ! The clock-derived timestamp must RESPOND to the configured timestep.
+     ! After exactly one advance from the same start, the current-time tod equals
+     ! the timestep length; two different dt values must give two different
+     ! current times. We assert this explicitly (not merely non-crash), using the
+     ! same adapter clock the production helper reads.
      call setup_forcing_window(2019,1,1, 365)
-     call tmadapter_init(20190101, 0, 20190103, 0, 86400, .false.)
-     call tmadapter_advance()                   ! nstep=1
-     call get_prev_date(py,pm,pd,ptod)          ! daily step -> prev tod 0
+     ! hourly: after 1 advance, curr = 2019-01-01 01:00 (tod=3600)
      call tmadapter_init(20190101, 0, 20190103, 0, 3600, .false.)
      call tmadapter_advance()
-     call get_prev_date(sy,sm,sd,stod)          ! hourly step -> prev tod 0 but curr differs
-     ! verify the step size actually differs by checking curr tod after one step
-     call verify_dt_effect()
+     call get_curr_date(py,pm,pd,ptod)
+     if (ptod /= 3600) call fail('two_timesteps: hourly curr tod should be 3600')
+     ! 6-hourly: after 1 advance, curr = 2019-01-01 06:00 (tod=21600)
+     call tmadapter_init(20190101, 0, 20190103, 0, 21600, .false.)
+     call tmadapter_advance()
+     call get_curr_date(sy,sm,sd,stod)
+     if (stod /= 21600) call fail('two_timesteps: 6-hourly curr tod should be 21600')
+     if (ptod == stod) call fail('two_timesteps: timestamps did not respond to dt')
+     ! and the daily forcing record is correctly the start day for both (same day)
+     call efc_forcing_date(y,m,d)
+     call expect_date('two_timesteps rec-day', y,m,d, 2019,1,1)
      call pass('two_timesteps')
+
+  case ('nonmidnight_stop_uncovered')
+     ! Non-midnight stop whose FINAL interval begins on an UNCOVERED day.
+     ! Forcing covers only 2019 (ends 2019-12-31). Stop = 2020-01-01 01:00,
+     ! dt = 1 h => final interval begins 2020-01-01 00:00, requiring the
+     ! 2020-01-01 record, which is ABSENT. Coverage must FAIL for that reason.
+     call setup_forcing_window(2019,1,1, 365)             ! 2019 only
+     call tmadapter_init(20190101, 0, 20200101, 3600, 3600, .false.)  ! stop 2020-01-01 01:00
+     call efc_check_coverage()                            ! must abort (missing 2020-01-01)
+     call fail('nonmidnight_stop_uncovered: should have aborted for missing Jan-1 record')
 
   case ('uncovered_begin')
      ! segment begins 2018-12-01, before the forcing (2019-01-01..)
@@ -187,16 +217,6 @@ contains
     end do
     call fail('advance_to_prevdate: target not reached')
   end subroutine advance_to_prevdate
-
-  subroutine verify_dt_effect()
-    ! confirm the current-time tod advances by the configured dt
-    integer :: a,b,c,t1,t2
-    call tmadapter_init(20190101, 0, 20190103, 0, 3600, .false.)
-    call tmadapter_advance(); call get_prev_date(a,b,c,t1)   ! prev tod
-    ! curr after 1 hourly step is 2019-01-01 01:00; after another it's 02:00
-    call tmadapter_advance()
-    ! nothing to assert beyond non-crash; dt effect is exercised by distinct stops
-  end subroutine verify_dt_effect
 
   subroutine call_forbidden_defaults()
     use elm_time_manager, only : get_timemgr_defaults
