@@ -1,0 +1,67 @@
+{
+  "phase": "04C",
+  "purpose": "Matched EFC-OFF transient (EFC-capable exe, use_efc_lignin=.false.) vs accepted efc_control, ABBY 2019-2024",
+  "campaign_starting_commit": "4b0127048a599fac6de3d8f10f3ebed4d947d29e",
+  "pinned_e3sm_revision": "c5c57db25b68d8bc87e28f1ff60e6e849939af67",
+  "olmt_worktree_head": "9b418630762a9475e4142032683db14f21c5835a",
+  "off_case": {
+    "caseroot": "case/ABBY/efc_off_04c/ABBY_efc_off_04c_I20TRCNPRDCTCBC",
+    "rundir": "ABBY/efc_off_04c/ABBY_efc_off_04c_I20TRCNPRDCTCBC/run",
+    "exeroot": "build/efc_compile_followup/bld",
+    "executable_sha256": "0d4fad5a030be808790e8c8544c947f7a8d5de3e3632265f2c9f3ae540595f0d",
+    "executable_provenance": "Phase 04B-followup isolated CPU build; reviewed production SourceMods (control-efc); E3SM c5c57db; intel pm-cpu; reused unchanged this phase",
+    "compset": "I20TRCNPRDCTCBC",
+    "run_type": "startup",
+    "continue_run": false,
+    "run_startdate": "2019-01-01",
+    "stop_n": 6,
+    "stop_option": "nyears",
+    "model_stop": "2025-01-01",
+    "finidat": "ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc",
+    "finidat_sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+    "finidat_consistency_checks": "check_finidat_fsurdat_consistency=.false., check_finidat_year_consistency=.false.",
+    "datm_stream": "datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024",
+    "datm_alignment": "yearAlign=2018 yearFirst=2018 yearLast=2024; model 2019->2019 .. 2024->2024 (datm_in identical to efc_control)",
+    "efc_state": "use_efc_lignin=.false. staged at <RUNDIR>/efc_lignin.nml (no NetCDF path); lnd.log: 'EFC lignin forcing DISABLED'; no EFC NetCDF opened",
+    "hist": "hist_mfilt=1,8760 hist_nhtfrq=-8760,-1 (h0 annual + h1 hourly)",
+    "science": "use_vertsoilc=.true., use_nofire=.true., CNP/RD/CTC, clm_params_c211124.nc, NEON ABBY surf/domain",
+    "intended_differences_vs_efc_control": [
+      "case/output paths (efc_off_04c vs efc_control)",
+      "executable identity (EFC-capable 0d4fad5a vs baseline 93fe98b6)",
+      "EFC-capable SourceMods present (EcosystemDynMod/EfcLigninForcingMod) with feature OFF",
+      "explicit OFF efc_lignin.nml staged in RUNDIR"
+    ],
+    "final_restart_2025": "ABBY/efc_off_04c/.../ABBY_efc_off_04c_I20TRCNPRDCTCBC.elm.r.2025-01-01-00000.nc",
+    "final_restart_2025_sha256": "5c3c4ec3acf40565e265ca118566777d5d4b3833cb6a3a8d486f7467c960dfdc"
+  },
+  "reference_efc_control": {
+    "caseroot": "case/ABBY/efc_control/ABBY_efc_control_I20TRCNPRDCTCBC",
+    "rundir": "ABBY/efc_control/ABBY_efc_control_I20TRCNPRDCTCBC/run",
+    "executable_sha256": "93fe98b69aa2989b975fff3909fd8f9b874c09746959c40500de8d0091e8b051",
+    "final_restart_2025_sha256": "4309b55f5a51f972..."
+  },
+  "job": {
+    "job_id": "62137627",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:02:56",
+    "submit": "2026-11-28T01:03:29",
+    "end": "2026-11-28T01:07:00",
+    "termination": "SUCCESSFUL TERMINATION OF CPL7-e3sm",
+    "script": "scripts/run_abby_efc_off_transient_04c.slurm",
+    "forcing_years_read": "2019-2024 (CLM1PT)",
+    "outputs": "7 x h0 (2019..2025) + 7 x h1 (2019-01-01..2025-01-01) + 2025-01-01 restart"
+  },
+  "comparison": {
+    "script": "scripts/compare_efc_off_04c.py",
+    "summary_json": "log/04c_comparison_summary.json",
+    "verdict": "PASS",
+    "target": "exact scientific-array agreement (same startup+forcing; EFC OFF no-op; NOT the earlier startup-vs-continuation tolerance)",
+    "history": "h0 (7 recs) + h1 (52561 recs): all compared variables max_abs=0.0, n_diff=0, exact=True; coverage complete; calendars noleap/noleap",
+    "restart_2025_physical": "420 physical arrays, max_abs_diff=0.0, n_nonzero=0 (bitwise-identical physical state; file-SHA differs only by metadata: case name/paths/creation/container)"
+  },
+  "forcing_product_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+  "deferrals": {
+    "source_layer_ordering": "deferred to efc-model-refactor (upstream); exporter + Fortran layer checks retained unchanged this phase; no remapping / no missing-coordinate or fractional-label corrections added"
+  }
+}

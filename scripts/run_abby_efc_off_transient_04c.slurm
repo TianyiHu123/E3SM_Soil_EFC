@@ -1,0 +1,41 @@
+#!/bin/bash -e
+# Phase 04C: matched EFC-OFF transient (2019-2024) using the EFC-capable
+# executable with EFC disabled, to validate the default (EFC-OFF) path against
+# the accepted efc_control. Adapted from scripts/run_abby_efc_control_transient_03bf4.slurm
+# (model-execution commands unchanged; paths/labels + EFC-capable exe substituted).
+
+#SBATCH --time=00:30:00
+#SBATCH --constraint=cpu
+#SBATCH --qos=shared
+#SBATCH --account=m4803
+#SBATCH -J ABBY_efc_off_04c_I20TRCNPRDCTCBC
+#SBATCH --nodes=1
+#SBATCH --output=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_off_04c/slurm_%j.out
+#SBATCH --error=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_off_04c/slurm_%j.err
+
+CASE=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/case/ABBY/efc_off_04c/ABBY_efc_off_04c_I20TRCNPRDCTCBC
+RUNDIR=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_off_04c/ABBY_efc_off_04c_I20TRCNPRDCTCBC/run
+EXE=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/build/efc_compile_followup/bld/e3sm.exe
+
+cd "$CASE"
+export LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2025.3/lib:/opt/intel/oneapi/compiler/2025.3/opt/compiler/lib:/opt/intel/oneapi/compiler/2025.3/lib:/opt/cray/libfabric/2.3.1/lib64
+
+./preview_namelists
+
+cd "$RUNDIR"
+# The OFF efc_lignin.nml must already be staged here (use_efc_lignin=.false.).
+if [ ! -f "$RUNDIR/efc_lignin.nml" ]; then echo "ERROR: missing OFF efc_lignin.nml in RUNDIR"; exit 2; fi
+mkdir -p timing/checkpoints
+
+e3sm_pids=()
+srun -n 1 -c 1 "$EXE" > "$RUNDIR/e3sm_log.txt" 2>&1 &
+e3sm_pids+=($!)
+
+e3sm_status=0
+for pid in "${e3sm_pids[@]}"; do
+  wait $pid || e3sm_status=1
+done
+if [ $e3sm_status -ne 0 ]; then
+  echo "efc_off_04c transient FAILED ($e3sm_status); logs retained"; exit $e3sm_status
+fi
+echo "efc_off_04c transient completed (rc=0); logs retained."
