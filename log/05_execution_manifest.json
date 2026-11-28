@@ -1,0 +1,51 @@
+{
+  "phase": "05",
+  "purpose": "Full historical ABBY EFC-ON treatment 2019-01-01..2025-01-01 (six years 2019-2024) vs Phase-04C efc_off_04c",
+  "pilot_closeout_commit": "fdc3b59bebbe0d74bc50f79be3547cc9d2432776",
+  "starting_commit": "3b6cafb11efe2851926c52ed4b3cad5fedd5841a",
+  "pinned_e3sm_revision": "c5c57db25b68d8bc87e28f1ff60e6e849939af67",
+  "olmt_worktree_head": "9b418630762a9475e4142032683db14f21c5835a",
+  "on_case": {
+    "caseroot": "case/ABBY/efc_on_historical_05/ABBY_efc_on_historical_05_I20TRCNPRDCTCBC",
+    "rundir": "ABBY/efc_on_historical_05/ABBY_efc_on_historical_05_I20TRCNPRDCTCBC/run",
+    "exeroot": "build/efc_compile_followup/bld",
+    "executable_sha256": "0d4fad5a030be808790e8c8544c947f7a8d5de3e3632265f2c9f3ae540595f0d",
+    "executable_provenance": "reviewed Phase 04B-followup EFC-capable build (control-efc SourceMods git-clean, E3SM c5c57db, intel pm-cpu); reused unchanged",
+    "compset": "I20TRCNPRDCTCBC", "run_type": "startup", "continue_run": false,
+    "run_startdate": "2019-01-01", "stop_option": "nyears", "stop_n": 6,
+    "rest_option": "nyears", "rest_n": 1, "resubmit": 0, "dout_s": false,
+    "model_stop": "2025-01-01",
+    "finidat_sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+    "efc_file": "efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc",
+    "efc_file_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+    "efc_state": "use_efc_lignin=.true.; records=2190 layers=10; coverage OK segment [20190101..20241231]",
+    "datm_alignment": "yearAlign=2018 yearFirst=2018 yearLast=2024; model 2019-2024 -> forcing 2019-2024",
+    "hist": "hist_mfilt=1,8760 hist_nhtfrq=-8760,-1", "dt_s": 3600, "atm_ncpl": 24,
+    "paramfile": "clm_params_c211124.nc (staged); use_vertsoilc=.true. use_nofire=.true.",
+    "annual_restarts": {
+      "2020-01-01": "59dfc637ba2dba21", "2021-01-01": "710da59435064093",
+      "2022-01-01": "3b0f64394b54e264", "2023-01-01": "ff31278165c627d2",
+      "2024-01-01": "57e3167f3ce0589c", "2025-01-01": "2f38265084bd235b"
+    }
+  },
+  "off_reference": {
+    "case": "ABBY_efc_off_04c_I20TRCNPRDCTCBC",
+    "rundir": "ABBY/efc_off_04c/ABBY_efc_off_04c_I20TRCNPRDCTCBC/run",
+    "note": "completed Phase-04C EFC-OFF six-year run (EFC-capable exe, EFC disabled); primary counterfactual"
+  },
+  "job": {
+    "job_id": "62143498", "state": "COMPLETED", "exit_code": "0:0", "elapsed": "00:03:10",
+    "submit": "2026-11-28T04:10:51", "end": "2026-11-28T04:14:53",
+    "termination": "SUCCESSFUL TERMINATION OF CPL7-e3sm at YMD,TOD=20250101 0",
+    "script": "scripts/run_abby_efc_on_historical_05.slurm",
+    "forcing_years_read": "2019-2024 (CLM1PT)",
+    "outputs": "7 h0 (2019..2025) + 7 h1 + annual restarts 2020-2025; no EFC errors; no raised CN balance errors"
+  },
+  "analysis": {
+    "script": "scripts/analyze_efc_historical_05.py (uses scripts/efc_hist_lib.py)",
+    "summary_json": "log/05_historical_summary.json",
+    "validation": "PASS: coverage 52560/52560 physical hours, 2190 EFC records, no Feb29, all month/year transitions; first-year EXACT vs pilot (max_abs_diff=0); rate application 525600 layer-hour checks max resid 7.4e-15 1/s (tol 1.6e-12) 0 missing dates 288 zero-EFC; non-lignin K_LITR1/2 native within tol",
+    "response_signed": "cumulative ON-OFF gC/m2: GPP +43.1, ER +18.6, HR -1.45, NEE -24.5, LITR3_HR +0.04; h0 endpoint stocks ON-OFF LITR3C peaks +15.9 (2021) -> +0.76 (2025), TOTLITC +8.6 (2025), TOTSOMC -8.6 (2021) -> +2.7 (2025), TOTSOMN +0.28 (2025); oxygen affected 0.23% layer-hours; TSOI year-mean -0.002..-0.020 K (peak 2021, relaxing); H2OSOI ~1e-4"
+  },
+  "deferrals_unchanged": "upstream source-layer labels (efc-model-refactor), physical-depth matching/remapping, Fortran parser hardening, missing-value handling, PPE/sites/spinup/online/GPU/ensembles/retraining"
+}
