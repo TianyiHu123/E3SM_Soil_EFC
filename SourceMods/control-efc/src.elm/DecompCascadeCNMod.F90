@@ -25,6 +25,7 @@ module DecompCascadeCNMod
   use ColumnDataType         , only : col_es, col_cf
 
   use EfcLigninForcingMod    , only : use_efc_lignin, efc_lignin_init, &
+                                      efc_check_coverage, &
                                       efc_lignin_scalar
 
   use timeinfoMod
@@ -628,6 +629,11 @@ contains
       ! decomp_rate_constants_cn, so nlevdecomp is available here. The reader is
       ! once-only guarded internally (efc_initialized).
       call efc_lignin_init(nlevdecomp)
+
+      ! EFC Option-2 coverage containment: require the loaded forcing to cover
+      ! the current execution segment from the initialized ELM clock (read-only).
+      ! No-op when EFC is OFF. The time manager is initialized before this point.
+      call efc_check_coverage()
 
     end associate
 

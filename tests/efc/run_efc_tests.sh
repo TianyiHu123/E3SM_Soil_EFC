@@ -74,11 +74,29 @@ run_expect() {  # name  expected_exit_class(0=ok, nz=reject)
 }
 
 # pass-expected
-for c in off_missing off_explicit_unusable valid valid_float; do run_expect "$c" 0; done
-# reject-expected (malformed config/time/dims/values + out-of-range endpoint)
-for c in malformed_nml on_empty_path on_missing_file endpoint_2025 \
-         badcal badunits nonmidnight frac negfrac dup shift short \
-         dimorder levrev levperm levfrac badlev range nan; do run_expect "$c" nz; done
+for c in off_missing off_explicit_unusable valid valid_float offset_repr negoffset \
+         partial_year lev12 constant_layer \
+         contained_run partial_year_run offset_run short_contained \
+         clock_startup clock_continuation clock_midnight clock_yearboundary; do
+  run_expect "$c" 0
+done
+# reject-expected (malformed config/time/dims/values + uncovered segments)
+for c in malformed_nml on_empty_path on_missing_file \
+         uncovered_begin uncovered_end badcalendar_run \
+         badcal badunits nonmidnight frac negfrac dup gap reorder \
+         dimorder levrev levperm levfrac badlev range nan; do
+  run_expect "$c" nz
+done
 
-echo "== summary: PASS=$PASS FAIL=$FAILN =="
-[ $FAILN -eq 0 ] && { echo "ALL EFC READER TESTS PASSED"; exit 0; } || exit 1
+echo "== summary (Fortran reader/clock): PASS=$PASS FAIL=$FAILN =="
+
+echo "== 5. site-preparation tests (exporter/validator; ABBY regression + synthetic JERC) =="
+SITE_RC=0
+"$PY" "$HERE/efc_site_prep_test.py" --python "$PY" || SITE_RC=$?
+echo "== site-prep exit: $SITE_RC =="
+
+if [ $FAILN -eq 0 ] && [ $SITE_RC -eq 0 ]; then
+  echo "ALL EFC TESTS PASSED"; exit 0
+else
+  echo "EFC TESTS FAILED (fortran_fail=$FAILN site_rc=$SITE_RC)"; exit 1
+fi

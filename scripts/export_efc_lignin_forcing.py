@@ -1,38 +1,39 @@
 #!/usr/bin/env python3
-"""Export an ELM-compatible EFC-lignin forcing NetCDF.
+"""Export an ELM-compatible EFC-lignin forcing NetCDF (reusable across sites).
 
-Phase 02 of the EFC-lignin / ELM integration campaign.
-
-This converter reads the existing EFC "scalar comparison" NetCDF produced by
-``efc-model-refactor`` and writes a new, ELM-ready forcing file that exposes
+Reads an EFC "scalar comparison" NetCDF produced by ``efc-model-refactor`` and
+writes an ELM-ready forcing file exposing
 
     efc_lignin_scalar(time, levdcmp)
 
 on ELM's 365-day ``noleap`` calendar.
 
+Reusability (campaign plan v0.5 §2.3/§3): dates, record count, and active-layer
+count are DERIVED FROM THE SOURCE DATA. Site identity, source control-case
+identity, and normalization provenance come from source metadata or explicit
+command-line inputs. No ABBY-specific constants or personal paths are baked in;
+an explicitly named ABBY example is provided in the campaign docs/tests.
+
 What it does:
-  * Copies the source ``lignin_mean_minmax`` values **exactly** (no re-normalization,
-    no interpolation, no clipping). Both source and output are float64.
-  * Rebuilds the time coordinate as contiguous no-leap day offsets 0..N-1
-    (``days since 2019-01-01``, ``calendar=noleap``). The source already omits
-    Feb 29 in leap years, so the record ordering is preserved 1:1 and only the
-    numerical coordinate is regenerated.
-  * Carries the 10 active decomposition layers and their soil node depths.
-  * Records provenance (source path + SHA256, normalization method, revision,
-    creation timestamp) and a scientific caveat.
+  * Copies the source normalized-lignin values **exactly** (no re-normalization,
+    interpolation, or clipping). Both source and output are float64.
+  * Verifies source axis identity and layer ordering, then rebuilds the time
+    coordinate as a canonical contiguous no-leap day offset starting at 0 with
+    the first source date as origin (``days since <first source date>``,
+    ``calendar=noleap``). The source already omits Feb 29, so records map 1:1.
+  * Carries the N active decomposition layers and their soil node depths
+    (coordinate values and units preserved).
+  * Records provenance (source path + SHA256, normalization method/period, site,
+    source control case, revision, timestamp) and a scientific caveat.
 
 What it deliberately does NOT do:
-  * It does not retrain / re-infer / recompute EFC, and does not recompute the
-    Option A normalization.
-  * It refuses to overwrite an existing destination unless ``--overwrite`` is
-    given, and even then it stops if the destination equals the source.
-  * It fails loudly (non-zero exit) on any malformed / invalid input rather than
-    silently repairing it.
+  * No retrain/re-infer/recompute; no Option A renormalization or subsetting.
+  * No overwrite without ``--overwrite`` (and never when dest == source).
+  * No silent repair: it fails loudly on malformed/invalid input.
 
-ELM layer-count note (verified Phase 01/02): with ``use_vertsoilc=.true.`` the
-ABBY control has ``nlevsoi=10 -> nlevdecomp=10`` and ``nlevgrnd=15 ->
-nlevdecomp_full=15``. Active decomposition iterates ``1:nlevdecomp`` (=10), so
-the forcing contains exactly 10 layers. No values are produced for layers 11-15.
+Layer-count note: with ``use_vertsoilc=.true.`` the active decomposition layers
+are ``1:nlevdecomp``. The forcing contains exactly the source's active layers;
+the model-side reader additionally requires ``file_nlev == model nlevdecomp``.
 """
 
 from __future__ import annotations
@@ -48,26 +49,13 @@ import cftime
 from netCDF4 import Dataset
 
 SCRIPT_NAME = "export_efc_lignin_forcing.py"
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "2.0.0"
 
-# Expected characteristics of the ABBY source (used only for validation, not to
-# fabricate or repair data).
+# Source conventions (documented; the accepted ABBY product uses these names).
 SOURCE_VAR = "lignin_mean_minmax"
 DEPTH_VAR = "soil_node_depth_cm"
-N_ACTIVE_LAYERS = 10            # ELM nlevdecomp for ABBY_ctrlvertsoc (use_vertsoilc)
-TIME_UNITS = "days since 2019-01-01 00:00:00"
 CALENDAR = "noleap"
-EXPECTED_FIRST = (2019, 1, 1)
-EXPECTED_LAST = (2024, 12, 31)
-NORMALIZATION = "Option A, per-layer min-max"
-CAVEAT = (
-    "Option A uses per-layer minimum and maximum EFC abundances from the "
-    "complete 2019-2024 historical period. It is intended for a retrospective "
-    "structural sensitivity test and is NOT a physically calibrated "
-    "decomposition-rate multiplier. Each layer is scaled to [0,1], which sets "
-    "the layer minimum to 0, removes absolute across-layer abundance "
-    "differences, and uses full-period hindsight."
-)
+DEFAULT_NORMALIZATION = "Option A, per-layer min-max"
 
 
 def sha256_of_file(path: str, chunk: int = 1 << 20) -> str:
@@ -82,108 +70,93 @@ def fail(msg: str) -> "NoReturn":  # type: ignore[name-defined]
     raise SystemExit(f"ERROR [{SCRIPT_NAME}]: {msg}")
 
 
-def read_and_validate_source(src_path: str):
-    """Open the source, validate it, and return the arrays needed downstream."""
+def read_and_validate_source(src_path, source_var=SOURCE_VAR, depth_var=DEPTH_VAR):
+    """Open the source, validate it, and return arrays + derived metadata.
+
+    Dimensions, record count, and layer count are derived from the file. Axis
+    identity and layer ordering are verified before any canonical relabeling.
+    """
     if not os.path.isfile(src_path):
         fail(f"source file does not exist: {src_path}")
 
     with Dataset(src_path, "r") as ds:
-        # --- variable presence -------------------------------------------------
-        if SOURCE_VAR not in ds.variables:
-            fail(f"source is missing variable '{SOURCE_VAR}'")
-        if DEPTH_VAR not in ds.variables:
-            fail(f"source is missing variable '{DEPTH_VAR}'")
+        if source_var not in ds.variables:
+            fail(f"source is missing variable '{source_var}'")
+        if depth_var not in ds.variables:
+            fail(f"source is missing variable '{depth_var}'")
         if "time" not in ds.variables:
             fail("source is missing 'time' coordinate variable")
 
-        var = ds.variables[SOURCE_VAR]
+        var = ds.variables[source_var]
         dims = var.dimensions
         if len(dims) != 2:
-            fail(f"'{SOURCE_VAR}' must be 2-D (time, layer); got dims {dims}")
+            fail(f"'{source_var}' must be 2-D (time, layer); got dims {dims}")
         time_dim, layer_dim = dims  # source order is (time, soil_layer)
+
+        # --- axis identity: 'time' must be the first dimension's coordinate ---
+        if time_dim != "time":
+            fail(
+                f"'{source_var}' first dimension is '{time_dim}', expected 'time'; "
+                "refusing to guess axis identity"
+            )
+        if "time" not in ds.variables or ds.variables["time"].dimensions != ("time",):
+            fail("source 'time' is not a 1-D coordinate on the 'time' dimension")
 
         ntime = ds.dimensions[time_dim].size
         nlayer = ds.dimensions[layer_dim].size
+        if ntime < 1 or nlayer < 1:
+            fail(f"source has empty dimension(s): time={ntime}, layer={nlayer}")
 
-        if nlayer != N_ACTIVE_LAYERS:
-            fail(
-                f"source layer dimension '{layer_dim}' has size {nlayer}, "
-                f"expected {N_ACTIVE_LAYERS} active decomposition layers"
-            )
-
-        # --- scalar values (exact copy, as float64) ---------------------------
-        # Read raw values; do NOT let a _FillValue mask silently drop data.
+        # --- scalar values (exact copy, float64) ------------------------------
         values = np.asarray(var[:], dtype=np.float64)
         if values.shape != (ntime, nlayer):
-            fail(
-                f"'{SOURCE_VAR}' shape {values.shape} does not match "
-                f"(time={ntime}, layer={nlayer})"
-            )
+            fail(f"'{source_var}' shape {values.shape} != (time={ntime}, layer={nlayer})")
 
-        # --- finiteness / range (fail, do not repair) -------------------------
         n_nonfinite = int((~np.isfinite(values)).sum())
         if n_nonfinite:
-            fail(
-                f"'{SOURCE_VAR}' contains {n_nonfinite} non-finite (NaN/Inf) "
-                f"values; refusing to export invalid forcing"
-            )
+            fail(f"'{source_var}' contains {n_nonfinite} non-finite values")
         vmin, vmax = float(values.min()), float(values.max())
         if vmin < 0.0 or vmax > 1.0:
-            fail(
-                f"'{SOURCE_VAR}' out of [0,1]: min={vmin!r}, max={vmax!r}; "
-                f"refusing to clip or repair"
-            )
+            fail(f"'{source_var}' out of [0,1]: min={vmin!r}, max={vmax!r}; refusing to clip")
+        # NOTE: a constant (min==max) already-normalized layer is permitted; it
+        # is not rejected here (plan v0.5 §2.3 / normalization simplification).
 
-        # --- degenerate-layer guard (min==max over the record) ----------------
-        per_layer_min = values.min(axis=0)
-        per_layer_max = values.max(axis=0)
-        degenerate = np.where(per_layer_min == per_layer_max)[0]
-        if degenerate.size:
-            fail(
-                "degenerate/constant layer(s) detected "
-                f"(min==max) at 0-based index {degenerate.tolist()}; a valid "
-                "per-layer min-max normalization cannot be constant"
-            )
-
-        # --- depths -----------------------------------------------------------
-        depths = np.asarray(ds.variables[DEPTH_VAR][:], dtype=np.float64)
+        # --- depths (coordinate values + units preserved) --------------------
+        depths = np.asarray(ds.variables[depth_var][:], dtype=np.float64)
         if depths.shape != (nlayer,):
-            fail(f"'{DEPTH_VAR}' shape {depths.shape} != ({nlayer},)")
+            fail(f"'{depth_var}' shape {depths.shape} != ({nlayer},)")
         if not np.all(np.isfinite(depths)):
-            fail(f"'{DEPTH_VAR}' contains non-finite values")
+            fail(f"'{depth_var}' contains non-finite values")
+        depth_units = getattr(ds.variables[depth_var], "units", None)
 
-        # --- layer index coordinate, if present ------------------------------
+        # --- source layer coordinate: verify ordering if present -------------
         if layer_dim in ds.variables:
             src_layer = np.asarray(ds.variables[layer_dim][:])
+            # must be strictly increasing (not reversed/permuted) before we
+            # assign canonical 1..N indices.
+            if not np.all(np.diff(src_layer) > 0):
+                fail(
+                    f"source layer coordinate '{layer_dim}' is not strictly "
+                    "increasing (reversed/permuted); refusing to silently reorder"
+                )
         else:
             src_layer = None
 
-        # --- source time: decode using the source's own calendar -------------
+        # --- source time decode (source's own calendar) ----------------------
         tvar = ds.variables["time"]
         src_time_raw = np.asarray(tvar[:])
         src_units = getattr(tvar, "units", None)
         src_calendar = getattr(tvar, "calendar", "standard")
         if src_units is None:
             fail("source 'time' has no 'units' attribute")
-        src_dates = cftime.num2date(
-            src_time_raw, units=src_units, calendar=src_calendar
-        )
-        # Derive (y,m,d) tuples from the source records, in order.
+        src_dates = cftime.num2date(src_time_raw, units=src_units, calendar=src_calendar)
         src_ymd = [(d.year, d.month, d.day) for d in src_dates]
 
-        # Monotonic strictly-increasing check on raw offsets.
         if not np.all(np.diff(src_time_raw) > 0):
             fail("source 'time' offsets are not strictly increasing")
-
-        # No Feb 29 anywhere in the source (it should already be excluded).
         feb29 = [ymd for ymd in src_ymd if ymd[1] == 2 and ymd[2] == 29]
         if feb29:
             fail(f"source unexpectedly contains Feb 29 records: {feb29[:5]}")
-
-        if src_ymd[0] != EXPECTED_FIRST:
-            fail(f"source first date {src_ymd[0]} != {EXPECTED_FIRST}")
-        if src_ymd[-1] != EXPECTED_LAST:
-            fail(f"source last date {src_ymd[-1]} != {EXPECTED_LAST}")
 
         src_meta = {
             "time_dim": time_dim,
@@ -192,66 +165,59 @@ def read_and_validate_source(src_path: str):
             "src_calendar": src_calendar,
             "title": getattr(ds, "title", ""),
             "case_name": getattr(ds, "case_name", ""),
+            "site": getattr(ds, "site", None),
+            "control_case": getattr(ds, "control_case", None)
+            or getattr(ds, "case_name", None),
+            "normalization": getattr(ds, "normalization", None)
+            or getattr(ds, "efc_normalization", None),
+            "normalization_period": getattr(ds, "normalization_period", None)
+            or getattr(ds, "prediction_period", None),
+            "depth_units": depth_units,
         }
 
     return values, depths, src_layer, src_ymd, src_meta
 
 
 def build_noleap_time(src_ymd):
-    """Build contiguous no-leap offsets 0..N-1 and verify date-tuple identity.
-
-    The source already omits Feb 29, so record k maps to no-leap offset k. We
-    reconstruct the no-leap dates from 0..N-1 and require that their (y,m,d)
-    tuples equal the source (y,m,d) tuples exactly. This guards against any
-    hidden record drop/duplication.
-    """
+    """Canonical contiguous no-leap offsets 0..N-1 with the FIRST source date as
+    origin; verify (y,m,d) identity against the source after reconstruction."""
     n = len(src_ymd)
+    y0, m0, d0 = src_ymd[0]
+    units = f"days since {y0:04d}-{m0:02d}-{d0:02d} 00:00:00"
     offsets = np.arange(n, dtype=np.int32)
-    new_dates = cftime.num2date(offsets, units=TIME_UNITS, calendar=CALENDAR)
+    new_dates = cftime.num2date(offsets, units=units, calendar=CALENDAR)
     new_ymd = [(d.year, d.month, d.day) for d in new_dates]
 
     mismatches = [
         (k, src_ymd[k], new_ymd[k]) for k in range(n) if src_ymd[k] != new_ymd[k]
     ]
     if mismatches:
-        preview = mismatches[:5]
         fail(
-            f"no-leap remap mismatch for {len(mismatches)} record(s); "
-            f"first few (index, source_ymd, noleap_ymd): {preview}"
+            f"no-leap remap mismatch for {len(mismatches)} record(s); first few "
+            f"(index, source_ymd, noleap_ymd): {mismatches[:5]}"
         )
-
-    # Sanity: exactly 365 records per calendar year present in the data.
-    years = sorted({y for (y, _m, _d) in new_ymd})
-    for y in years:
-        cnt = sum(1 for (yy, _m, _d) in new_ymd if yy == y)
-        if cnt != 365:
-            fail(f"year {y} has {cnt} records, expected 365 (no-leap)")
-
-    return offsets, new_ymd
+    return offsets, new_ymd, units
 
 
-def write_output(dst_path, values, depths, offsets, src_path, src_sha256,
-                 src_meta):
+def write_output(dst_path, values, depths, offsets, time_units, src_path,
+                 src_sha256, src_meta, site, control_case, normalization,
+                 normalization_period):
     ntime, nlayer = values.shape
-    os.makedirs(os.path.dirname(dst_path), exist_ok=True)
-
+    os.makedirs(os.path.dirname(os.path.abspath(dst_path)), exist_ok=True)
     created = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     with Dataset(dst_path, "w", format="NETCDF4") as out:
         out.createDimension("time", ntime)
         out.createDimension("levdcmp", nlayer)
 
-        # --- efc_lignin_scalar(time, levdcmp) float64 ------------------------
-        scalar = out.createVariable(
-            "efc_lignin_scalar", "f8", ("time", "levdcmp")
-        )
+        scalar = out.createVariable("efc_lignin_scalar", "f8", ("time", "levdcmp"))
         scalar[:] = values
         scalar.long_name = (
             "EFC-lignin relative-abundance decomposition multiplier "
-            "(Option A, per-layer min-max normalized ensemble mean)"
+            "(per-layer normalized)"
         )
         scalar.units = "1"
-        scalar.normalization = NORMALIZATION
+        scalar.normalization = normalization
         scalar.source_variable = SOURCE_VAR
         scalar.comment = (
             "Prescribed daily multiplier intended to replace t_scalar*w_scalar "
@@ -259,102 +225,135 @@ def write_output(dst_path, values, depths, offsets, src_path, src_sha256,
             "modifiers are retained in ELM. Values copied exactly from source."
         )
 
-        # --- time(time) ------------------------------------------------------
         tvar = out.createVariable("time", "i4", ("time",))
         tvar[:] = offsets
-        tvar.units = TIME_UNITS
+        tvar.units = time_units
         tvar.calendar = CALENDAR
         tvar.long_name = "time"
         tvar.axis = "T"
 
-        # --- levdcmp(levdcmp) integer 1..nlayer ------------------------------
         lvar = out.createVariable("levdcmp", "i4", ("levdcmp",))
         lvar[:] = np.arange(1, nlayer + 1, dtype=np.int32)
         lvar.long_name = (
             "ELM biogeochemically active decomposition layer index (1-based)"
         )
         lvar.comment = (
-            "nlevdecomp = 10 active layers for ABBY_ctrlvertsoc "
-            "(use_vertsoilc=.true., nlevsoi=10). Layers 11-15 "
-            "(nlevdecomp_full=15) do not participate in decomposition and are "
-            "intentionally absent."
+            f"{nlayer} active decomposition layers (use_vertsoilc=.true.); "
+            "model-side reader requires file layer count == model nlevdecomp."
         )
 
-        # --- soil_node_depth_cm(levdcmp) -------------------------------------
         dvar = out.createVariable("soil_node_depth_cm", "f8", ("levdcmp",))
         dvar[:] = depths
-        dvar.units = "cm"
+        if src_meta.get("depth_units"):
+            dvar.units = src_meta["depth_units"]
         dvar.long_name = "soil node depth of each active decomposition layer"
 
-        # --- global attributes (provenance) ----------------------------------
-        out.title = "ELM-compatible EFC-lignin forcing (Option A), ABBY_ctrlvertsoc"
-        out.site = "ABBY"
-        out.control_case = "ABBY_ctrlvertsoc"
+        out.title = f"ELM-compatible EFC-lignin forcing ({normalization}), {control_case}"
+        out.site = site
+        out.control_case = control_case
         out.source_file = os.path.abspath(src_path)
         out.source_sha256 = src_sha256
         out.source_variable = SOURCE_VAR
         out.source_time_units = src_meta["src_units"]
         out.source_time_calendar = src_meta["src_calendar"]
-        out.efc_normalization = NORMALIZATION
-        out.prediction_period = "2019-2024"
+        out.efc_normalization = normalization
+        if normalization_period:
+            out.normalization_period = normalization_period
         out.calendar = CALENDAR
         out.n_active_decomp_layers = np.int32(nlayer)
-        out.nlevdecomp = np.int32(10)
-        out.nlevdecomp_full = np.int32(15)
         out.export_script = SCRIPT_NAME
         out.export_script_version = SCRIPT_VERSION
         out.created = created
-        out.scientific_caveat = CAVEAT
-        out.conventions_note = (
-            "time regenerated as contiguous no-leap day offsets 0..N-1; "
-            "source already excluded Feb 29 so records map 1:1."
+        out.scientific_caveat = (
+            f"{normalization} is a retrospective per-layer normalization over "
+            "its reference period; it is NOT a physically calibrated "
+            "decomposition-rate multiplier. Each layer is scaled to [0,1], "
+            "removing absolute across-layer abundance differences."
         )
+        out.conventions_note = (
+            "time regenerated as contiguous no-leap day offsets 0..N-1 with the "
+            "first source date as origin; source already excluded Feb 29 so "
+            "records map 1:1."
+        )
+
+
+def _resolve(meta_val, arg_val, name, required):
+    """Prefer explicit arg; fall back to source metadata; else fail if required."""
+    val = arg_val if arg_val is not None else meta_val
+    if required and not val:
+        fail(
+            f"'{name}' is not in source metadata and was not supplied; "
+            f"pass --{name.replace('_', '-')}"
+        )
+    return val
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(
         description="Export an ELM-compatible EFC-lignin forcing NetCDF "
-                    "(no-leap calendar) from the EFC scalar-comparison file."
+                    "(no-leap calendar) from an EFC scalar-comparison file. "
+                    "Reusable across sites via source metadata or arguments."
     )
     p.add_argument("--source", required=True, help="source scalar-comparison NetCDF")
     p.add_argument("--dest", required=True, help="destination ELM forcing NetCDF")
-    p.add_argument(
-        "--overwrite", action="store_true",
-        help="overwrite an existing destination (still refuses if dest==source)",
-    )
+    p.add_argument("--site", default=None, help="site identity (else from source metadata)")
+    p.add_argument("--control-case", default=None,
+                   help="SOURCE control-case identity (else from source metadata); "
+                        "distinct from the target EFC treatment case")
+    p.add_argument("--normalization", default=None,
+                   help="normalization method label (else from source metadata; "
+                        f"default '{DEFAULT_NORMALIZATION}')")
+    p.add_argument("--normalization-period", default=None,
+                   help="normalization reference period (else from source metadata)")
+    p.add_argument("--source-var", default=SOURCE_VAR)
+    p.add_argument("--depth-var", default=DEPTH_VAR)
+    p.add_argument("--overwrite", action="store_true",
+                   help="overwrite an existing destination (still refuses if dest==source)")
     args = p.parse_args(argv)
 
     src_path = os.path.abspath(args.source)
     dst_path = os.path.abspath(args.dest)
-
     if src_path == dst_path:
         fail("destination must differ from source")
-
     if os.path.exists(dst_path) and not args.overwrite:
-        fail(
-            f"destination already exists: {dst_path}\n"
-            f"       refusing to overwrite without --overwrite "
-            f"(existing file preserved)"
-        )
+        fail(f"destination already exists: {dst_path} (use --overwrite)")
 
     src_sha256 = sha256_of_file(src_path)
-    values, depths, src_layer, src_ymd, src_meta = read_and_validate_source(src_path)
-    offsets, new_ymd = build_noleap_time(src_ymd)
-    write_output(dst_path, values, depths, offsets, src_path, src_sha256, src_meta)
+    values, depths, src_layer, src_ymd, src_meta = read_and_validate_source(
+        src_path, args.source_var, args.depth_var
+    )
 
-    # --- concise summary ------------------------------------------------------
+    site = _resolve(src_meta.get("site"), args.site, "site", required=True)
+    control_case = _resolve(
+        src_meta.get("control_case"), args.control_case, "control_case", required=True
+    )
+    normalization = (
+        args.normalization or src_meta.get("normalization") or DEFAULT_NORMALIZATION
+    )
+    normalization_period = _resolve(
+        src_meta.get("normalization_period"), args.normalization_period,
+        "normalization_period", required=False
+    )
+
+    offsets, new_ymd, time_units = build_noleap_time(src_ymd)
+    write_output(dst_path, values, depths, offsets, time_units, src_path,
+                 src_sha256, src_meta, site, control_case, normalization,
+                 normalization_period)
+
     nt, nl = values.shape
     print("EFC-lignin forcing export complete")
     print(f"  source      : {src_path}")
     print(f"  source sha256: {src_sha256}")
     print(f"  dest        : {dst_path}")
     print(f"  dest sha256 : {sha256_of_file(dst_path)}")
+    print(f"  site        : {site}")
+    print(f"  control_case: {control_case}")
+    print(f"  normalization: {normalization} (period={normalization_period})")
     print(f"  records     : {nt} (time) x {nl} (levdcmp)")
     print(f"  first date  : {new_ymd[0][0]:04d}-{new_ymd[0][1]:02d}-{new_ymd[0][2]:02d}")
     print(f"  last date   : {new_ymd[-1][0]:04d}-{new_ymd[-1][1]:02d}-{new_ymd[-1][2]:02d}")
-    print(f"  time offsets: {offsets[0]}..{offsets[-1]} (calendar={CALENDAR})")
+    print(f"  time units  : {time_units} (calendar={CALENDAR})")
     print(f"  value range : [{values.min():.6f}, {values.max():.6f}]")
-    print(f"  normalization: {NORMALIZATION}")
     return 0
 
 

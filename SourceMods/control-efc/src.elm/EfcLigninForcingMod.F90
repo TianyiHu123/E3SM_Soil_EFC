@@ -1,32 +1,39 @@
 module EfcLigninForcingMod
 
   !-----------------------------------------------------------------------------
-  ! EFC lignin-scalar forcing (Phase 04B campaign SourceMod; 04B correction).
+  ! EFC lignin-scalar forcing (campaign SourceMod).
   !
   ! Prescribes a daily, per-active-layer EFC-lignin relative-abundance scalar
   ! (Option A) that replaces the t_scalar*w_scalar environmental multiplier for
   ! the lignin litter decomposition pool (i_litr3) in ELM, when enabled.
   !
-  ! Design (see log/04a_efc_source_design.md, log/04b_efc_correction.md):
-  !   * Disabled by default. Configuration via a standalone efc_lignin.nml.
-  !     A missing namelist file means OFF (no NetCDF access).
-  !   * ON: load the validated Option A forcing ONCE at host initialization
-  !     (efc_lignin_init), using plain NetCDF. The ORIGINAL time coordinate is
-  !     read as real(r8) and validated (finite, integral, contiguous daily
-  !     offsets, midnight reference origin, noleap) BEFORE integer conversion.
-  !     Dimension identity/order and the levdcmp coordinate (values 1..10) are
-  !     checked. Scalar values are copied exactly (no renorm / no interpolation).
-  !   * An integer YYYYMMDD date-key array is built from the validated time.
-  !   * Timestep->record mapping is resolved and validated ON THE HOST, before
-  !     decomp_rate_constants_cn, using the BEGINNING-of-interval model date
-  !     (get_prev_date). The validated 1-based record is passed into the
-  !     decomposition routine as a local argument (no shared mutable state, no
-  !     in-routine I/O, no negative-rate sentinel). The exact date-key equality
-  !     check is enforced on the host; it aborts before the rate calculation.
-  !
-  ! Memory: efc_lignin_scalar(nlev, ndays) with nlev=10, ndays=2190 (~170 KB).
-  ! Single-site single-column initial target; generalizable to multi-column by
-  ! adding a column dimension later (interface preserved).
+  ! Design (see log/04a_efc_source_design.md, log/04b_efc_correction.md,
+  ! log/04b_time_site_correction.md; plan Implementation_Plan.md v0.5 §2.2-2.5):
+  !   * Disabled by default (standalone efc_lignin.nml; missing file => OFF, no
+  !     NetCDF access).
+  !   * ON: load the validated Option A forcing ONCE at host initialization.
+  !     Time decoding is GENERAL: any nonempty, contiguous, strictly increasing
+  !     daily no-leap series with a midnight reference origin and whole-day
+  !     offsets is accepted (arbitrary start/end, partial years, nonzero or
+  !     negative whole-day first offset). There are NO fixed-year, fixed-record,
+  !     January-1-origin, zero-first-offset, or fixed-10-layer requirements.
+  !     The ORIGINAL time coordinate is read as real(r8) and validated (finite,
+  !     whole-day, contiguous, no Feb 29) BEFORE integer conversion. Dimension
+  !     identity/order and the levdcmp coordinate (values 1..N in order) are
+  !     checked. The file layer count must equal the initialized model
+  !     nlevdecomp. Scalar values are copied exactly (no renorm/interpolation).
+  !   * Record mapping uses an ABSOLUTE no-leap day index, so any valid origin
+  !     and first-offset decode consistently. A YYYYMMDD date-key per record is
+  !     retained; runtime selection requires an EXACT date match.
+  !   * Option 2 coverage: at initialization the forcing must CONTAIN every day
+  !     of the current model execution segment (from the initialized ELM clock);
+  !     extra records before/after are allowed, and continuation runs need only
+  !     their own segment covered. No equal-length requirement, no manual
+  !     start/end namelist, no clamping/wrapping.
+  !   * Timestep->record mapping is resolved and validated ON THE HOST before
+  !     decomp_rate_constants_cn, using the BEGINNING-of-interval model date; the
+  !     validated 1-based record is passed into the decomposition routine as a
+  !     local argument (no shared mutable state, no in-routine I/O/sentinel).
   !
   ! Scope note (owner decision): this product has no _FillValue/missing_value;
   ! missing-value metadata handling is intentionally NOT implemented. Finite and
@@ -43,16 +50,18 @@ module EfcLigninForcingMod
 
   ! ---- public API ----------------------------------------------------------
   public :: efc_lignin_init            ! host init: read config + forcing (once)
-  public :: efc_prepare_record         ! host: resolve+validate record for the current timestep
+  public :: efc_check_coverage         ! host: require forcing contains the exec segment
+  public :: efc_prepare_record         ! host: resolve+validate record for a model date
   public :: efc_record_index           ! map (yr,mon,day) -> 1-based record (arithmetic candidate)
   public :: efc_date_key               ! (yr,mon,day) -> YYYYMMDD integer key
+  public :: efc_abs_noleap_day         ! (yr,mon,day) -> absolute no-leap day index (epoch yr 0)
 
   ! ---- public configuration / state ----------------------------------------
   logical , public :: use_efc_lignin = .false.      ! master switch (default OFF)
   character(len=256), public :: efc_lignin_file = ' '
-  integer , public :: efc_nlev  = 0                 ! active decomp layers (=10)
-  integer , public :: efc_ndays = 0                 ! records (=2190)
-  integer , public :: efc_year0 = 0                 ! first forcing year (=2019)
+  integer , public :: efc_nlev  = 0                 ! active decomp layers (= nlevdecomp)
+  integer , public :: efc_ndays = 0                 ! number of daily records (dynamic)
+  integer , public :: efc_day0  = 0                 ! absolute no-leap day index of record 1
 
   ! Scalar values: (layer, day). Layer-major so the per-day column is
   ! contiguous for the decomposition loop over j=1:nlevdecomp.
@@ -66,7 +75,7 @@ module EfcLigninForcingMod
   integer, parameter, dimension(12) :: EFC_CUMDAYS = &
        (/ 0,31,59,90,120,151,181,212,243,273,304,334 /) ! cumulative no-leap doy base
 
-  !$acc declare create(use_efc_lignin, efc_nlev, efc_ndays, efc_year0, &
+  !$acc declare create(use_efc_lignin, efc_nlev, efc_ndays, efc_day0, &
   !$acc                 efc_lignin_scalar, efc_date_keys)
 
 contains
@@ -80,29 +89,43 @@ contains
   end function efc_date_key
 
   !---------------------------------------------------------------------------
-  pure function efc_record_index(yr, mon, day) result(rec)
-    ! 1-based arithmetic candidate record for a no-leap date relative to
-    ! efc_year0-01-01: rec = (yr-efc_year0)*365 + day_of_year(no-leap).
-    ! Returns <=0 or >ndays for out-of-range dates. The caller MUST still
-    ! confirm efc_date_keys(rec) equals the requested date (exact match).
+  pure function efc_abs_noleap_day(yr, mon, day) result(ad)
+    ! Absolute no-leap day index relative to a fixed epoch (year 0, Jan 1 = 0).
+    ! 365 days/year, fixed month lengths, no Feb 29. Valid for any year, and
+    ! consistent for any origin and (nonzero/negative) first offset.
     !$acc routine seq
     integer, intent(in) :: yr, mon, day
-    integer :: rec, doy
+    integer :: ad
     if (mon < 1 .or. mon > 12 .or. day < 1 .or. day > 31) then
+       ad = -huge(1)            ! sentinel for invalid date (caller bounds-checks)
+       return
+    end if
+    ad = yr*EFC_DAYS_PER_YEAR + EFC_CUMDAYS(mon) + (day - 1)
+  end function efc_abs_noleap_day
+
+  !---------------------------------------------------------------------------
+  pure function efc_record_index(yr, mon, day) result(rec)
+    ! 1-based arithmetic candidate record for a no-leap date, using the stored
+    ! absolute day index of record 1 (efc_day0). The caller MUST still confirm
+    ! efc_date_keys(rec) equals the requested date (exact match).
+    !$acc routine seq
+    integer, intent(in) :: yr, mon, day
+    integer :: rec, ad
+    ad = efc_abs_noleap_day(yr, mon, day)
+    if (ad == -huge(1)) then
        rec = -1
        return
     end if
-    doy = EFC_CUMDAYS(mon) + day
-    rec = (yr - efc_year0) * EFC_DAYS_PER_YEAR + doy
+    rec = ad - efc_day0 + 1
   end function efc_record_index
 
   !---------------------------------------------------------------------------
   subroutine efc_prepare_record(yr, mon, day, rec)
-    ! HOST-side. Given the BEGINNING-of-interval model date (yr,mon,day) for the
-    ! current timestep, resolve and validate the 1-based forcing record. The
-    ! decoded NetCDF date coordinate is authoritative: the arithmetic candidate
+    ! HOST-side. Given a model date (yr,mon,day) -- the BEGINNING-of-interval
+    ! date for the current timestep -- resolve and validate the 1-based forcing
+    ! record. The decoded NetCDF date coordinate is authoritative: the candidate
     ! index is confirmed against efc_date_keys(rec). Aborts (endrun) if EFC is ON
-    ! and the date is out of range or does not match -- no clamping, no sentinel.
+    ! and the date is out of range or does not match -- no clamping, no wrapping.
     ! When EFC is OFF, returns rec=0 (unused by the OFF rate expression).
     integer, intent(in)  :: yr, mon, day
     integer, intent(out) :: rec
@@ -116,9 +139,9 @@ contains
     key = efc_date_key(yr, mon, day)
     if (rec < 1 .or. rec > efc_ndays) then
        write(*,*) subname//' ERROR: EFC forcing requested for model date YYYYMMDD=', key, &
-                  ' (record candidate ', rec, ') outside validated coverage ', &
-                  efc_year0*10000+101, '..', (efc_year0+5)*10000+1231, '. No clamping.'
-       call endrun(msg=subname//' ERROR: EFC model date outside validated forcing coverage'//errMsg(__FILE__,__LINE__))
+                  ' (record candidate ', rec, ') outside file coverage [', &
+                  efc_date_keys(1), '..', efc_date_keys(efc_ndays), ']. No clamping.'
+       call endrun(msg=subname//' ERROR: EFC model date outside forcing coverage'//errMsg(__FILE__,__LINE__))
     end if
     if (efc_date_keys(rec) /= key) then
        write(*,*) subname//' ERROR: EFC date mismatch. model YYYYMMDD=', key, &
@@ -128,23 +151,86 @@ contains
   end subroutine efc_prepare_record
 
   !---------------------------------------------------------------------------
+  subroutine efc_check_coverage()
+    ! HOST-side, Option 2 coverage containment. Reads the initialized ELM clock
+    ! (READ-ONLY) and requires the forcing to contain every daily record of the
+    ! CURRENT execution segment [current date .. stop date]. Extra records
+    ! before/after are allowed. A continuation segment need only cover itself.
+    ! No-op when EFC is OFF. Must be called at init AFTER efc_lignin_init and
+    ! after the time manager is initialized.
+    use elm_time_manager, only : get_curr_date, get_timemgr_defaults, &
+                                  get_calendar, NO_LEAP_C
+    character(len=*), parameter :: subname = 'efc_check_coverage'
+    integer :: cy, cm, cd, ctod          ! current (segment-begin) date at init
+    integer :: stop_ymd, sy, sm, sd
+    integer :: rec_begin, rec_end
+    character(len=32) :: cal
+
+    if (.not. use_efc_lignin) return
+
+    ! model calendar must be no-leap to match the forcing convention
+    cal = get_calendar()
+    if (trim(adjustl(cal)) /= trim(NO_LEAP_C)) then
+       write(*,*) subname//' ERROR: model calendar="'//trim(cal)// &
+                  '" but EFC forcing requires NO_LEAP'
+       call endrun(msg=subname//' ERROR: model calendar is not NO_LEAP'//errMsg(__FILE__,__LINE__))
+    end if
+
+    ! segment begin: at init the clock current time equals the segment start
+    ! (startup or continuation). Using get_curr_date here avoids the init-time
+    ! off-by-one that get_prev_date would introduce (prevTime = start - dt).
+    call get_curr_date(cy, cm, cd, ctod)
+
+    ! segment end: configured run stop date (YYYYMMDD)
+    call get_timemgr_defaults(stop_ymd_out=stop_ymd)
+    sy = stop_ymd / 10000
+    sm = mod(stop_ymd / 100, 100)
+    sd = mod(stop_ymd, 100)
+
+    ! The final physical interval ends at the stop date 00:00, i.e. it integrates
+    ! the day BEFORE the stop date. Required coverage is therefore
+    ! [segment-begin date .. (stop date - 1 day)]. Work in absolute no-leap days.
+    rec_begin = efc_abs_noleap_day(cy, cm, cd)     - efc_day0 + 1
+    rec_end   = (efc_abs_noleap_day(sy, sm, sd) - 1) - efc_day0 + 1
+
+    if (rec_end < rec_begin) then
+       ! Degenerate/zero-length segment (e.g. stop == start); require the
+       ! begin date to exist and accept.
+       rec_end = rec_begin
+    end if
+
+    if (rec_begin < 1 .or. rec_end > efc_ndays) then
+       write(*,*) subname//' ERROR: EFC forcing does not contain the execution segment.'
+       write(*,*) '   segment begin=', efc_date_key(cy,cm,cd), ' stop=', stop_ymd, &
+                  ' (last integrated day before stop)'
+       write(*,*) '   forcing coverage=[', efc_date_keys(1), '..', efc_date_keys(efc_ndays), &
+                  '] records=', efc_ndays
+       call endrun(msg=subname//' ERROR: EFC forcing coverage does not contain execution segment'//errMsg(__FILE__,__LINE__))
+    end if
+
+    write(*,*) subname//': EFC coverage OK. segment [', efc_date_key(cy,cm,cd), &
+               '..(', stop_ymd, ')] contained in forcing [', &
+               efc_date_keys(1), '..', efc_date_keys(efc_ndays), '].'
+  end subroutine efc_check_coverage
+
+  !---------------------------------------------------------------------------
   subroutine efc_lignin_init(nlevdecomp_active)
     ! Host-side, once-only. Reads efc_lignin.nml; if OFF, returns without any
     ! NetCDF access. If ON, loads and validates the forcing + time coordinate.
     use netcdf
-    integer, intent(in) :: nlevdecomp_active   ! = nlevdecomp (active layers, 10)
+    integer, intent(in) :: nlevdecomp_active   ! = nlevdecomp (active layers)
 
     character(len=*), parameter :: nmlfile = 'efc_lignin.nml'
     character(len=*), parameter :: subname = 'efc_lignin_init'
     logical :: exists
     integer :: nu, ios
     integer :: ncid, did_time, did_lev, vid_scal, vid_time, vid_lev
-    integer :: nt, nlev, i, j, ndims, cndims, off_i
+    integer :: nt, nlev, i, j, ndims, cndims, off_i, off0
     integer :: sdimids(2), tdimids(1), ldimids(1)
     real(r8), allocatable :: trealv(:), lrealv(:)
     real(r8), allocatable :: raw2d(:,:)
     character(len=256) :: tunits, tcal
-    integer :: base_yr, base_mon, base_day, base_tod
+    integer :: base_yr, base_mon, base_day, base_tod, base_absday
     integer :: yr, mon, day, prevkey
     real(r8) :: vmin, vmax, off_r
 
@@ -185,16 +271,13 @@ contains
     call efc_nc(nf90_inquire_dimension(ncid, did_time, len=nt),  subname, 'len time')
     call efc_nc(nf90_inquire_dimension(ncid, did_lev,  len=nlev), subname, 'len levdcmp')
 
+    ! Layer count must equal the initialized model nlevdecomp (no fixed literal).
     if (nlev /= nlevdecomp_active) then
        write(*,*) subname//' ERROR: levdcmp=', nlev, ' /= active nlevdecomp=', nlevdecomp_active
-       call endrun(msg=subname//' ERROR: EFC layer count mismatch'//errMsg(__FILE__,__LINE__))
+       call endrun(msg=subname//' ERROR: EFC layer count mismatch with model nlevdecomp'//errMsg(__FILE__,__LINE__))
     end if
-    if (nlev /= 10) &
-       call endrun(msg=subname//' ERROR: EFC must have 10 active layers'//errMsg(__FILE__,__LINE__))
-    if (nt /= 6*EFC_DAYS_PER_YEAR) then   ! expect 2190 for 2019-2024 no-leap
-       write(*,*) subname//' ERROR: time length=', nt, ' /= expected ', 6*EFC_DAYS_PER_YEAR
-       call endrun(msg=subname//' ERROR: EFC record count mismatch'//errMsg(__FILE__,__LINE__))
-    end if
+    ! Nonempty daily series (record count is dynamic).
+    if (nt < 1) call endrun(msg=subname//' ERROR: EFC time dimension is empty'//errMsg(__FILE__,__LINE__))
     efc_nlev  = nlev
     efc_ndays = nt
 
@@ -228,7 +311,7 @@ contains
     allocate(raw2d(nlev, nt))
     call efc_nc(nf90_get_var(ncid, vid_scal, raw2d), subname, 'get scalar')
 
-    ! --- layer coordinate: read as real, validate integral 1..10 in order ---
+    ! --- layer coordinate: read as real, validate integral 1..N in order ----
     allocate(lrealv(nlev))
     call efc_nc(nf90_get_var(ncid, vid_lev, lrealv), subname, 'get levdcmp')
     do j = 1, nlev
@@ -236,7 +319,7 @@ contains
             call endrun(msg=subname//' ERROR: non-finite levdcmp coordinate'//errMsg(__FILE__,__LINE__))
        if (abs(lrealv(j) - real(j,r8)) > 1.0e-9_r8) then
           write(*,*) subname//' ERROR: levdcmp(',j,')=',lrealv(j),' expected ',j,' (reversed/permuted/fractional)'
-          call endrun(msg=subname//' ERROR: levdcmp coordinate must be 1..10 in order'//errMsg(__FILE__,__LINE__))
+          call endrun(msg=subname//' ERROR: levdcmp coordinate must be 1..N in order'//errMsg(__FILE__,__LINE__))
        end if
     end do
     deallocate(lrealv)
@@ -250,13 +333,14 @@ contains
        write(*,*) subname//' ERROR: unsupported calendar="'//trim(tcal)//'"'
        call endrun(msg=subname//' ERROR: EFC calendar must be noleap/365_day'//errMsg(__FILE__,__LINE__))
     end if
-    ! strict "days since YYYY-MM-DD[ HH:MM:SS]" with midnight reference origin
+    ! strict "days since YYYY-MM-DD[ HH:MM:SS]" with a MIDNIGHT reference origin.
+    ! The origin may be ANY valid calendar date (not restricted to January 1).
     call efc_parse_days_since(tunits, base_yr, base_mon, base_day, base_tod, subname)
-    if (base_mon /= 1 .or. base_day /= 1) &
-         call endrun(msg=subname//' ERROR: EFC time base must be YYYY-01-01'//errMsg(__FILE__,__LINE__))
+    if (base_mon < 1 .or. base_mon > 12 .or. base_day < 1 .or. base_day > 31) &
+         call endrun(msg=subname//' ERROR: EFC time origin is not a valid date'//errMsg(__FILE__,__LINE__))
     if (base_tod /= 0) &
          call endrun(msg=subname//' ERROR: EFC time reference must be midnight (00:00:00)'//errMsg(__FILE__,__LINE__))
-    efc_year0 = base_yr
+    base_absday = efc_abs_noleap_day(base_yr, base_mon, base_day)
 
     ! --- read time coordinate as REAL; validate BEFORE integer conversion ---
     allocate(trealv(nt))
@@ -265,23 +349,29 @@ contains
 
     allocate(efc_date_keys(nt))
     prevkey = -1
+    off0    = 0
     do i = 1, nt
        off_r = trealv(i)
        ! finiteness
        if (off_r /= off_r .or. abs(off_r) > huge(1.0_r8)) &
             call endrun(msg=subname//' ERROR: non-finite time offset'//errMsg(__FILE__,__LINE__))
-       ! integral (reject fractional / non-midnight shifts) BEFORE int convert
+       ! whole-day integrality (reject fractional / sub-daily shifts) BEFORE int
        if (abs(off_r - anint(off_r)) > 1.0e-6_r8) then
           write(*,*) subname//' ERROR: fractional time offset[',i,']=',off_r,' (not a whole day)'
           call endrun(msg=subname//' ERROR: EFC time offsets must be whole days'//errMsg(__FILE__,__LINE__))
        end if
        off_i = nint(off_r)
-       ! contiguous 0..N-1 (catches negatives, gaps, duplicates, shifts, reorder)
-       if (off_i /= i-1) then
-          write(*,*) subname//' ERROR: time offset[',i,']=',off_i,' expected ',i-1
-          call endrun(msg=subname//' ERROR: EFC time offsets not contiguous 0..N-1'//errMsg(__FILE__,__LINE__))
+       if (i == 1) off0 = off_i
+       ! contiguous daily: offset(i) == offset(1) + (i-1). The first offset may be
+       ! any whole number (nonzero or negative). This catches gaps, duplicates,
+       ! reordering, and non-unit steps while allowing an arbitrary origin.
+       if (off_i /= off0 + (i-1)) then
+          write(*,*) subname//' ERROR: time offset[',i,']=',off_i,' expected ',off0+(i-1), &
+                     ' (non-contiguous/duplicate/reordered)'
+          call endrun(msg=subname//' ERROR: EFC time offsets not contiguous daily from first'//errMsg(__FILE__,__LINE__))
        end if
-       call efc_offset_to_date(off_i, base_yr, yr, mon, day)   ! no-leap decode
+       ! decode absolute no-leap date from origin + offset
+       call efc_absday_to_date(base_absday + off_i, yr, mon, day)
        if (mon == 2 .and. day == 29) &
           call endrun(msg=subname//' ERROR: EFC contains Feb 29 (not no-leap)'//errMsg(__FILE__,__LINE__))
        efc_date_keys(i) = efc_date_key(yr, mon, day)
@@ -291,11 +381,8 @@ contains
     end do
     deallocate(trealv)
 
-    ! coverage endpoints
-    if (efc_date_keys(1)  /= efc_year0*10000 + 101) &
-         call endrun(msg=subname//' ERROR: EFC does not start at YYYY-01-01'//errMsg(__FILE__,__LINE__))
-    if (efc_date_keys(nt) /= (efc_year0+5)*10000 + 1231) &
-         call endrun(msg=subname//' ERROR: EFC does not end at (YYYY+5)-12-31'//errMsg(__FILE__,__LINE__))
+    ! absolute no-leap day index of record 1 (origin abs-day + first offset)
+    efc_day0 = base_absday + off0
 
     ! --- finiteness + [0,1] range; exact copy, no renormalization -----------
     allocate(efc_lignin_scalar(nlev, nt))
@@ -316,9 +403,10 @@ contains
 
     write(*,*) subname//': EFC lignin forcing ENABLED. file=', trim(efc_lignin_file)
     write(*,*) subname//':   records=', efc_ndays, ' layers=', efc_nlev, &
-               ' years=', efc_year0, '..', efc_year0+5, ' range=[',vmin,',',vmax,']'
+               ' coverage=[', efc_date_keys(1), '..', efc_date_keys(nt), ']', &
+               ' range=[',vmin,',',vmax,']'
 
-    !$acc update device(use_efc_lignin, efc_nlev, efc_ndays, efc_year0)
+    !$acc update device(use_efc_lignin, efc_nlev, efc_ndays, efc_day0)
     !$acc update device(efc_lignin_scalar, efc_date_keys)
 
   end subroutine efc_lignin_init
@@ -340,7 +428,8 @@ contains
   subroutine efc_parse_days_since(units, yr, mon, day, tod, subname)
     ! Strict parse of 'days since YYYY-MM-DD[ HH:MM:SS]'. Reject anything whose
     ! full meaning is not understood: wrong leading token, malformed date
-    ! separators, non-numeric fields, or a nonzero/garbled time-of-day.
+    ! separators, non-numeric fields, or a nonzero/garbled time-of-day. The
+    ! reference DATE may be any valid calendar date (origin not restricted).
     character(len=*), intent(in)  :: units
     integer,          intent(out) :: yr, mon, day, tod
     character(len=*), intent(in)  :: subname
@@ -378,13 +467,14 @@ contains
     end if
   end subroutine efc_parse_days_since
 
-  subroutine efc_offset_to_date(off, base_yr, yr, mon, day)
-    ! Convert a no-leap day offset (0-based) from base_yr-01-01 to (yr,mon,day).
-    integer, intent(in)  :: off, base_yr
+  subroutine efc_absday_to_date(ad, yr, mon, day)
+    ! Convert an absolute no-leap day index (epoch yr 0, Jan 1 = 0) to (y,m,d).
+    integer, intent(in)  :: ad
     integer, intent(out) :: yr, mon, day
     integer :: rem, m
-    yr  = base_yr + off / EFC_DAYS_PER_YEAR
-    rem = mod(off, EFC_DAYS_PER_YEAR)          ! 0-based day-of-year
+    ! floor division so negative absolute days (early origins) still decode.
+    yr  = floor(real(ad,r8) / real(EFC_DAYS_PER_YEAR,r8))
+    rem = ad - yr*EFC_DAYS_PER_YEAR            ! 0..364, 0-based day-of-year
     mon = 1; day = 1
     do m = 12, 1, -1
        if (rem >= EFC_CUMDAYS(m)) then
@@ -393,6 +483,6 @@ contains
           exit
        end if
     end do
-  end subroutine efc_offset_to_date
+  end subroutine efc_absday_to_date
 
 end module EfcLigninForcingMod

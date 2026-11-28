@@ -1,50 +1,62 @@
 #!/usr/bin/env python
 """Generate synthetic EFC-lignin NetCDF files for the Fortran reader tests.
 
-Produces a VALID file (2190 no-leap days 2019-2024, 10 layers, int time) plus a
-VALID-float-time variant, and a set of malformed files each of which the reader
-must reject. Owner decision: no missing-value (_FillValue/missing_value) cases.
+Covers the GENERALIZED time contract: arbitrary contiguous no-leap daily
+coverage (partial years, nonzero/negative whole-day first offsets, midnight
+origin anywhere), plus malformed cases that must be rejected. Owner decision:
+no missing-value cases.
 
-Sentinel scheme (VALID files): efc_lignin_scalar[time=t, levdcmp=j] encodes the
-record and layer so the Fortran reader's element selection can be checked
-unambiguously, while staying inside [0,1]:
-    value(rec1, lay1) = ((rec1-1) + (lay1-1)/100.0) / 3000.0   # 1-based
+Sentinel scheme (valid files): efc_lignin_scalar[time=t, levdcmp=j] =
+    ((rec-1) + (lay-1)/100) / scale   (1-based), scale chosen to keep [0,1].
+Every (day,layer) distinct so element selection can be checked unambiguously.
 """
 import os, sys
 import numpy as np
 from netCDF4 import Dataset
 
-NDAYS = 2190           # 6 * 365 (no-leap)
-NLEV  = 10
-YEAR0 = 2019
 MON_LEN = [31,28,31,30,31,30,31,31,30,31,30,31]   # no-leap
 
 
-def sentinel(rec1, lay1):
-    return ((rec1 - 1) + (lay1 - 1) / 100.0) / 3000.0
+def sentinel(rec1, lay1, scale):
+    return ((rec1 - 1) + (lay1 - 1) / 100.0) / scale
 
 
-def build_scalar(ndays=NDAYS, nlev=NLEV):
+def noleap_dates(ndays, y0, m0, d0):
+    out = []
+    y, m, d = y0, m0, d0
+    for _ in range(ndays):
+        out.append((y, m, d))
+        d += 1
+        if d > MON_LEN[m - 1]:
+            d = 1; m += 1
+            if m > 12:
+                m = 1; y += 1
+    return out
+
+
+def build_scalar(ndays, nlev, scale):
     s = np.empty((ndays, nlev), dtype='f8')
     for t in range(ndays):
         for j in range(nlev):
-            s[t, j] = sentinel(t + 1, j + 1)
+            s[t, j] = sentinel(t + 1, j + 1, scale)
     return s
 
 
-def write_file(path, *, ndays=NDAYS, nlev=NLEV, calendar='noleap',
-               units='days since 2019-01-01 00:00:00',
-               time_offsets=None, time_dtype='i4',
-               lev_coord=None, lev_dtype='i4',
-               scalar=None, dim_order='time_lev',
-               scalar_range_break=False, nan_break=False):
+def write_file(path, *, ndays, nlev=10, calendar='noleap',
+               origin=(2019, 1, 1), time_offsets=None, time_dtype='i4',
+               lev_coord=None, lev_dtype='i4', scalar=None,
+               dim_order='time_lev', scale=None,
+               scalar_range_break=False, nan_break=False, constant=False):
     if os.path.exists(path):
         os.remove(path)
+    if scale is None:
+        scale = max(ndays * nlev, 10)
+    oy, om, od = origin
     ds = Dataset(path, 'w', format='NETCDF4')
     ds.createDimension('time', ndays)
     ds.createDimension('levdcmp', nlev)
     tv = ds.createVariable('time', time_dtype, ('time',))
-    tv.units = units
+    tv.units = f'days since {oy:04d}-{om:02d}-{od:02d} 00:00:00'
     tv.calendar = calendar
     if time_offsets is None:
         time_offsets = np.arange(ndays)
@@ -54,15 +66,18 @@ def write_file(path, *, ndays=NDAYS, nlev=NLEV, calendar='noleap',
         lev_coord = np.arange(1, nlev + 1)
     lv[:] = np.asarray(lev_coord, dtype=lev_dtype)
     if scalar is None:
-        scalar = build_scalar(ndays, nlev)
-        if scalar_range_break:
-            scalar[5, 3] = 1.5
-        if nan_break:
-            scalar[7, 2] = np.nan
+        if constant:
+            scalar = np.full((ndays, nlev), 0.5, dtype='f8')
+        else:
+            scalar = build_scalar(ndays, nlev, scale)
+            if scalar_range_break:
+                scalar[min(5, ndays-1), min(3, nlev-1)] = 1.5
+            if nan_break:
+                scalar[min(7, ndays-1), min(2, nlev-1)] = np.nan
     if dim_order == 'time_lev':
         sv = ds.createVariable('efc_lignin_scalar', 'f8', ('time', 'levdcmp'))
         sv[:, :] = scalar
-    elif dim_order == 'lev_time':  # scalar attached to (levdcmp,time) on disk -> wrong order
+    else:
         sv = ds.createVariable('efc_lignin_scalar', 'f8', ('levdcmp', 'time'))
         sv[:, :] = scalar.T
     sv.units = '1'
@@ -72,58 +87,80 @@ def write_file(path, *, ndays=NDAYS, nlev=NLEV, calendar='noleap',
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
 
-    # VALID (integer time)
-    write_file(os.path.join(outdir, 'efc_valid.nc'))
-    # VALID (float time with whole-day values)
-    write_file(os.path.join(outdir, 'efc_valid_float.nc'),
-               time_offsets=np.arange(NDAYS, dtype='f8'), time_dtype='f8')
+    # VALID (ABBY-like full coverage, int offsets 0..2189)
+    write_file(os.path.join(outdir, 'efc_valid.nc'), ndays=2190, origin=(2019, 1, 1))
+    # VALID float time (whole days)
+    write_file(os.path.join(outdir, 'efc_valid_float.nc'), ndays=2190,
+               origin=(2019, 1, 1),
+               time_offsets=np.arange(2190, dtype='f8'), time_dtype='f8')
+    # VALID longer file (2018-2025, 8 yr) for coverage-containment tests
+    write_file(os.path.join(outdir, 'efc_long.nc'), ndays=8*365, origin=(2018, 1, 1))
+    # VALID nonzero whole-day first offset (origin 2018-01-01, first offset 365
+    # => first date 2019-01-01), equivalent representation of a 2019 start
+    write_file(os.path.join(outdir, 'efc_offset.nc'), ndays=730, origin=(2018, 1, 1),
+               time_offsets=np.arange(365, 365 + 730, dtype='i4'))
+    # VALID negative whole-day first offset (origin 2019-07-01, first offset -181
+    # => first date 2019-01-01)
+    write_file(os.path.join(outdir, 'efc_negoffset.nc'), ndays=365, origin=(2019, 7, 1),
+               time_offsets=np.arange(-181, -181 + 365, dtype='i4'))
+    # VALID partial-year (mid-year start, 200 days from 2021-03-15)
+    write_file(os.path.join(outdir, 'efc_partial.nc'), ndays=200, origin=(2021, 3, 15))
+    # VALID mid-year midnight origin, zero-based
+    write_file(os.path.join(outdir, 'efc_midorigin.nc'), ndays=120, origin=(2022, 6, 10))
+    # VALID one-year file (reclassified "short": a contained one-year segment is
+    # NOT a format error under the general coverage contract)
+    write_file(os.path.join(outdir, 'efc_short.nc'), ndays=365, origin=(2019, 1, 1))
 
-    # --- time-coordinate malformed ---
-    write_file(os.path.join(outdir, 'efc_badcal.nc'), calendar='gregorian')
-    write_file(os.path.join(outdir, 'efc_badunits.nc'),
-               units='hours since 2019-01-01 00:00:00')
-    write_file(os.path.join(outdir, 'efc_nonmidnight.nc'),
-               units='days since 2019-01-01 06:00:00')
-    # fractional offsets 0.25,1.25,... stored as float
-    write_file(os.path.join(outdir, 'efc_frac.nc'),
-               time_offsets=np.arange(NDAYS, dtype='f8') + 0.25, time_dtype='f8')
-    # negative fractional first offset
-    neg = np.arange(NDAYS, dtype='f8'); neg[0] = -0.5
-    write_file(os.path.join(outdir, 'efc_negfrac.nc'),
-               time_offsets=neg, time_dtype='f8')
-    # duplicate day (offsets not 0..N-1)
-    off = np.arange(NDAYS, dtype='i4'); off[100] = off[99]
-    write_file(os.path.join(outdir, 'efc_dup.nc'), time_offsets=off)
-    # shifted
-    write_file(os.path.join(outdir, 'efc_shift.nc'),
-               time_offsets=np.arange(1, NDAYS + 1, dtype='i4'))
-    # short coverage
-    write_file(os.path.join(outdir, 'efc_short.nc'), ndays=365,
-               time_offsets=np.arange(365, dtype='i4'),
-               scalar=build_scalar(365, NLEV))
+    # --- malformed TIME ---
+    write_file(os.path.join(outdir, 'efc_badcal.nc'), ndays=365, calendar='gregorian')
+    write_file(os.path.join(outdir, 'efc_badunits.nc'), ndays=365)  # patched below
+    # patch efc_badunits to an unsupported units string
+    with Dataset(os.path.join(outdir, 'efc_badunits.nc'), 'a') as d:
+        d.variables['time'].units = 'hours since 2019-01-01 00:00:00'
+    # non-midnight origin reference
+    write_file(os.path.join(outdir, 'efc_nonmidnight.nc'), ndays=365)
+    with Dataset(os.path.join(outdir, 'efc_nonmidnight.nc'), 'a') as d:
+        d.variables['time'].units = 'days since 2019-01-01 06:00:00'
+    # fractional offsets
+    write_file(os.path.join(outdir, 'efc_frac.nc'), ndays=365,
+               time_offsets=np.arange(365, dtype='f8') + 0.25, time_dtype='f8')
+    # negative FRACTIONAL first offset (invalid: not whole day)
+    negf = np.arange(365, dtype='f8'); negf[0] = -0.5
+    write_file(os.path.join(outdir, 'efc_negfrac.nc'), ndays=365,
+               time_offsets=negf, time_dtype='f8')
+    # duplicate day (non-contiguous)
+    dup = np.arange(365, dtype='i4'); dup[100] = dup[99]
+    write_file(os.path.join(outdir, 'efc_dup.nc'), ndays=365, time_offsets=dup)
+    # gap (skip a day)
+    gap = np.arange(365, dtype='i4'); gap[200:] += 1
+    write_file(os.path.join(outdir, 'efc_gap.nc'), ndays=365, time_offsets=gap)
+    # reordered
+    reo = np.arange(365, dtype='i4'); reo[10], reo[11] = reo[11], reo[10]
+    write_file(os.path.join(outdir, 'efc_reorder.nc'), ndays=365, time_offsets=reo)
 
-    # --- dimension / layer-coordinate malformed ---
-    # scalar attached to (levdcmp,time) on disk -> Fortran dim order (time,levdcmp): wrong
-    write_file(os.path.join(outdir, 'efc_dimorder.nc'), dim_order='lev_time')
-    # reversed layer coordinate 10..1
-    write_file(os.path.join(outdir, 'efc_levrev.nc'),
-               lev_coord=np.arange(NLEV, 0, -1))
-    # permuted layer coordinate
-    perm = [1,2,3,4,5,6,7,9,8,10]
-    write_file(os.path.join(outdir, 'efc_levperm.nc'), lev_coord=perm)
-    # fractional layer IDs (float)
-    write_file(os.path.join(outdir, 'efc_levfrac.nc'),
-               lev_coord=np.arange(1, NLEV + 1, dtype='f8') + 0.5, lev_dtype='f8')
-    # wrong layer count
-    write_file(os.path.join(outdir, 'efc_badlev.nc'), nlev=8,
-               lev_coord=np.arange(1, 9), scalar=build_scalar(NDAYS, 8))
+    # --- malformed DIM / LAYER ---
+    write_file(os.path.join(outdir, 'efc_dimorder.nc'), ndays=365, dim_order='lev_time')
+    write_file(os.path.join(outdir, 'efc_levrev.nc'), ndays=365,
+               lev_coord=np.arange(10, 0, -1))
+    write_file(os.path.join(outdir, 'efc_levperm.nc'), ndays=365,
+               lev_coord=[1,2,3,4,5,6,7,9,8,10])
+    write_file(os.path.join(outdir, 'efc_levfrac.nc'), ndays=365,
+               lev_coord=np.arange(1, 11, dtype='f8') + 0.5, lev_dtype='f8')
+    # count mismatch vs model nlevdecomp(=10): file has 8 layers
+    write_file(os.path.join(outdir, 'efc_badlev.nc'), ndays=365, nlev=8,
+               lev_coord=np.arange(1, 9), scalar=build_scalar(365, 8, 3650))
+    # a DIFFERENT matching count (nlev=12) to prove removal of the literal 10:
+    # reader called with model nlevdecomp=12 should accept this.
+    write_file(os.path.join(outdir, 'efc_lev12.nc'), ndays=365, nlev=12,
+               lev_coord=np.arange(1, 13), scalar=build_scalar(365, 12, 4380))
 
-    # --- value malformed ---
-    write_file(os.path.join(outdir, 'efc_range.nc'), scalar_range_break=True)
-    write_file(os.path.join(outdir, 'efc_nan.nc'), nan_break=True)
+    # --- VALUE malformed / normalization ---
+    write_file(os.path.join(outdir, 'efc_range.nc'), ndays=365, scalar_range_break=True)
+    write_file(os.path.join(outdir, 'efc_nan.nc'), ndays=365, nan_break=True)
+    # constant (already-normalized) layer => MUST be accepted
+    write_file(os.path.join(outdir, 'efc_constant.nc'), ndays=365, constant=True)
 
     print('wrote synthetic EFC files to', outdir)
-    print('sentinel v(1,1)=%.6f v(2190,10)=%.6f' % (sentinel(1, 1), sentinel(NDAYS, NLEV)))
 
 
 if __name__ == '__main__':
