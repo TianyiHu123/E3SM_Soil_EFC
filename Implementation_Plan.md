@@ -4,7 +4,7 @@
 **Initial site / reference case:** NEON ABBY / `ABBY_ctrlvertsoc`  
 **Computing platform:** NERSC Perlmutter CPU  
 **Campaign root:** `/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc`  
-**Document version:** 0.4 · 2026-11-26
+**Document version:** 0.5 · 2026-11-27
 
 > **Purpose and governance.** This document defines the campaign's scientific objectives, numerical contract, architectural decisions, reference assets, and enduring validation requirements. It is **not** a progress tracker, execution handoff, or authorization record. Detailed procedures, phase-specific acceptance checklists, job IDs, validation results, unresolved incidents, and implementation status belong in the corresponding `log/` reports and standalone Codex kickoff prompts. Revise this plan only when the scientific scope or a consequential campaign-level design decision changes.
 
@@ -21,7 +21,14 @@ The initial experiment is a controlled, **offline, one-way structural sensitivit
 - **Controlled factors:** retain the reference parameter, forcing, surface, domain, CO₂, and relevant initialization configurations unless a difference is explicitly part of a documented experiment.
 - **Scope boundary:** no EFC retraining, online Python–Fortran exchange, additional-site generalization, ensemble parameter perturbation, or surrogate–MCMC calibration in the initial ABBY experiment. The workflow enhancements described below should nevertheless support those future activities.
 
-**Interpretation limits.** The prescribed EFC series is inferred from existing control hydrothermal states and does not respond to feedbacks in the EFC-driven run. Option A applies a **per-layer min–max normalization over the full 2019–2024 period**; it is not a physically calibrated kinetic parameterization, removes absolute between-layer abundance information, can set a layer's minimum multiplier to zero, and has a range different from the original `t_scalar * w_scalar` multiplier. Results must be interpreted as retrospective structural sensitivity, not as a prospective or independently calibrated enzyme-kinetics prediction.
+**Interpretation limits.** The prescribed EFC series is inferred from existing control hydrothermal states and does not respond to feedbacks in the EFC-driven run. Option A applies a **per-layer min–max normalization over a defined reference period** (for ABBY, the full 2019–2024 control period); it is not a physically calibrated kinetic parameterization, removes absolute between-layer abundance information, can set a layer's minimum multiplier to zero, and has a range different from the original `t_scalar * w_scalar` multiplier. Results must be interpreted as retrospective structural sensitivity, not as a prospective or independently calibrated enzyme-kinetics prediction.
+
+**Reusable contract vs. concrete ABBY experiment.** This plan defines two things that must be kept distinct:
+
+- a **reusable EFC implementation contract** for single-site historical CN/CTC runs on the currently validated soil-layer configuration (the reader, exporter, validator, generic configuration template, and their data/clock/normalization rules), and
+- the **concrete ABBY experiment** and its accepted reference assets (ABBY's specific 2019–2024 dates, ten active layers, control-case names, forcing product, and restart provenance).
+
+ABBY's dates, ten active layers, and control-case names remain valid **reference information for the ABBY experiment**. They are **not** universal requirements for every EFC forcing file or future site. Where the contract states a general rule, a site (ABBY, JERC, or another) satisfies it through data and configuration, deriving dates and dimensions from the source product rather than from hardcoded constants. The reusable path targets **one site / one grid cell** per run; regional/global forcing and spatial mapping are out of scope (§4.7, deferred work).
 
 ## 2. Scientific and numerical contract
 
@@ -43,25 +50,50 @@ The actual Fortran implementation must follow ELM's existing timestep, index, in
 
 ### 2.2 Soil-layer mapping
 
-For the specified ABBY configuration, ELM has `nlevsoi=10`, `nlevgrnd=15`, `nlevdecomp=10`, and `nlevdecomp_full=15`. The active decomposition-rate and flux loops operate over `j=1:nlevdecomp`. Some related history arrays are allocated with a 15-layer dimension, but **layers 11–15 are not active decomposition layers**. The prescribed EFC forcing therefore covers exactly ten layers, without deep-layer extrapolation or a layer-11–15 fallback formula.
+**General contract.** The EFC forcing covers exactly the model's **active decomposition layers**: the file layer count must equal the initialized model `nlevdecomp`, and the layer coordinate must be the ordered `1 … N` convention, with source axis identity and ordering verified before use. There is no deep-layer extrapolation or layer fallback formula; active-layer count and depth metadata are **derived from the input/source data**, not fixed to a particular number in generic code. The current soil-layer configuration is the validated scientific configuration; physical-depth comparison against ELM, vertical interpolation/remapping, and validation of alternative grids are deferred (§4.7).
+
+**Concrete ABBY instance.** For the specified ABBY configuration, ELM has `nlevsoi=10`, `nlevgrnd=15`, `nlevdecomp=10`, and `nlevdecomp_full=15`. The active decomposition-rate and flux loops operate over `j=1:nlevdecomp`. Some related history arrays are allocated with a 15-layer dimension, but **layers 11–15 are not active decomposition layers**. The ABBY EFC forcing therefore covers exactly ten layers (`1..10`), without deep-layer extrapolation or a layer-11–15 fallback formula.
 
 ### 2.3 EFC forcing specification
 
-**Reference input:** existing EFC comparison NetCDF variable `lignin_mean_minmax(time, soil_layer)` produced by `efc-model-refactor` for ABBY.  
-**ELM-compatible product:** `efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc` (path relative to campaign root).
+**Reference input:** an EFC comparison NetCDF variable of per-layer normalized lignin relative abundance produced by `efc-model-refactor` for the site (for ABBY, `lignin_mean_minmax(time, soil_layer)`).
+**ELM-compatible product (ABBY instance):** `efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc` (path relative to campaign root).
+
+#### General forcing contract (reusable)
 
 | Property | Required contract |
 |---|---|
 | Scalar variable | `efc_lignin_scalar(time, levdcmp)`, dimensionless, `float64` |
-| Time coverage | 2019-01-01 through 2024-12-31, 2,190 days |
-| Calendar | CF `noleap`, 365 days per year, no February 29 |
-| Time coordinate | `days since 2019-01-01 00:00:00`, contiguous day offsets `0..2189` |
-| Soil dimension | `levdcmp=10`, layer identifiers `1..10` |
-| Depth metadata | `soil_node_depth_cm(levdcmp)` with source-consistent ordering |
-| Values | Exactly preserve Option A `lignin_mean_minmax` (no interpolation, clipping, or renormalization) |
+| Time coverage | **Arbitrary supported coverage**, including partial years; any contiguous daily span is acceptable. No particular years, no required number of complete years, no fixed record count, no required January-1 origin, and no required zero first numeric offset. |
+| Calendar | CF `noleap` (365-day), no February 29 |
+| Time coordinate | Daily records on a supported "`days since` …" origin. The **actual time coordinate must be validated**: valid calendar dates, strictly increasing, unique, and contiguous (one record per day, no gaps/duplicates/reordering). Record count and dimensions are **derived from the file**, not fixed. |
+| Soil dimension | `levdcmp=N` equal to the initialized model `nlevdecomp`, ordered layer identifiers `1 … N` (§2.2) |
+| Depth metadata | `soil_node_depth_cm(levdcmp)` (or equivalent) in its established units, source-consistent ordering, carried through from source |
+| Values | Exactly preserve the Option A normalized values (no interpolation, clipping, or renormalization); finite and within `[0,1]` |
 | Temporal application | Daily step function, held constant at all subdaily timesteps on the corresponding ELM date |
 
-The ELM interface must check date coverage, layer ordering, value validity, and date-to-record mapping before use; invalid input should fail explicitly rather than silently substitute or interpolate. A resumed model must determine its forcing day from **the current simulation calendar**, not an assumed timestep offset. The implementation should load the small forcing dataset at an appropriate initialization point and avoid I/O in the decomposition hot loop. MPI/thread/device safety and the mapping from site-level values to ELM columns require explicit treatment.
+**Coverage vs. execution segment (containment, not equality).** At initialization the reader compares the forcing coverage with the dates required by the **current model execution segment**, obtained from the initialized ELM clock (§2.4). The requirement is **coverage containment**: every model date in the segment must be present in the forcing. The file may contain **additional records before or after** the requested segment. File length and run length need not be equal. For **continuation** runs, coverage need not extend back to the original simulation start — only the current segment must be covered. The implementation must **not** introduce duplicate manual model-start/model-end namelist settings to express the segment; the initialized clock is authoritative.
+
+**Normalization reference period vs. file coverage vs. execution period.** These three windows are distinct and must not be conflated:
+- the **normalization reference period** is the window over which Option A per-layer min–max normalization was computed (provenance of the scalar values; for ABBY, the 2019–2024 control period);
+- the **forcing-file coverage** is the set of dates actually present in the product;
+- the **model execution period** is the segment the current run integrates.
+Normalization provenance is preserved from the source product; it is **not** inferred from an arbitrary export window. Option A normalization, the upstream normalization algorithm, and the supplied scalar values are preserved as-is: no subsetting workflow, no renormalization, and no new normalization option. The validator reports observed per-layer extrema; it does **not** require that every exported layer span the full `[0,1]` range or that values vary over the exported records. Known full-period ABBY extrema may remain **fixture-specific** regression assertions, not general requirements.
+
+**Shared contract.** The exporter, validator, and standalone tests apply the **same** general date and dimension contract (dates/dimensions derived from source data), so a site is supported through data and configuration rather than code specialization.
+
+The ELM interface must check coverage containment, layer ordering, value validity, and date-to-record mapping before use; invalid input fails explicitly rather than silently substituting or interpolating. A resumed model determines its forcing day from **the current simulation calendar** (§2.4), not an assumed timestep offset. The implementation loads the small forcing dataset at an appropriate initialization point and avoids I/O in the decomposition hot loop. MPI/thread/device safety and the mapping from site-level values to the ELM column require explicit treatment.
+
+#### Concrete ABBY instance
+
+| Property | ABBY value |
+|---|---|
+| Time coverage | 2019-01-01 through 2024-12-31 (2,190 no-leap days) |
+| Time coordinate | `days since 2019-01-01 00:00:00`, contiguous day offsets `0..2189` |
+| Soil dimension | `levdcmp=10`, identifiers `1..10`; `soil_node_depth_cm(levdcmp)` |
+| Normalization reference period | 2019–2024 (full ABBY control period) |
+
+These ABBY values are the validated instance of the general contract above; they are reference facts for the ABBY experiment, not universal requirements.
 
 ### 2.4 DATM meteorological-forcing alignment
 
@@ -76,6 +108,16 @@ yearLast  = 2024
 ```
 
 which serves 2019→2019 … 2024→2024 for the 2019–2024 transient. Deriving `yearAlign` from the transient start year is incorrect whenever the run starts later than `yearFirst` (it shifts the forcing one or more years early). The case-generation workflow must compute `yearAlign` from the meteorological first year for calendar-matched transients and **validate the expected model-year→data-year mapping before simulation**, failing explicitly if calendar-matched forcing cannot be achieved with the available data. The deliberate multi-year forcing **cycling** used by AD/final spinup is a separate, intended mode and must be preserved.
+
+### 2.5 Model-clock interpretation for forcing selection
+
+Startup, continuation, and timestep-boundary handling for selecting the daily forcing record must be **consistent** between the initialization coverage check (§2.3) and runtime record selection. Both use the same interpretation of the initialized ELM clock:
+
+- **Startup** runs select the record for the clock's start date on the first step (the initial startup call must map to the first required segment date, not an off-by-one date).
+- **Continuation** runs select the record for the resumed segment's current date, determined from the model calendar and independent of elapsed timestep count (restart-safe).
+- **Timestep-boundary** handling uses a single, documented convention for mapping a model timestep to its applicable calendar day, applied identically at every step.
+
+The reader derives the execution segment's required dates from this clock at initialization and checks coverage containment against the forcing; at run time it maps each step's model date to a record with an exact date match. Standalone tests must exercise the **production** clock-to-date logic — including the initial startup call and a continuation step — rather than a reimplemented copy of that logic. The existing CN initialization location is retained; a common initialization restructuring is **not** part of this contract.
 
 ## 3. Model, data, and configuration references
 
@@ -96,6 +138,16 @@ which serves 2019→2019 … 2024→2024 for the 2019–2024 transient. Deriving
 - **EFC model development:** `/pscratch/sd/t/tianyihu/efc-model-refactor`.
 - **EFC operational products:** `/pscratch/sd/t/tianyihu/efc-prediction/ABBY/ABBY_ctrlvertsoc/operational/attempt3/`.
 - **Option A source data:** `scalar_comparison/ABBY_ctrlvertsoc_lignin_vs_scalars.nc` beneath that operational directory.
+
+### Reusable site preparation (exporter, validator, configuration template)
+
+The exporter, validator, and a generic configuration template must support ABBY, JERC, and other single sites through **data and configuration changes**, not code edits per site. A modest extension of the existing interfaces is sufficient; a new configuration framework is unnecessary.
+
+- Dates, record count, and active-layer count/metadata are **derived from the source data**, not hardcoded. The exporter verifies source axis identity and layer ordering before writing canonical `1 … N` layer indices, and preserves the supplied depth coordinate and its established units.
+- Site identity, **source control-case** identity, and normalization provenance come from verified source metadata or explicit preparation inputs — not from constants baked into generic code or templates. Hardcoded ABBY identity and personal absolute paths are removed from reusable code/templates.
+- Source-product provenance (the upstream normalized-lignin product and its normalization reference period) is preserved end to end.
+- The **source control case** (the simulation that produced the hydrothermal states used to derive the forcing) is distinct from the **target EFC treatment case** (the EFC-ON run); their names need not match.
+- An explicitly named ABBY example and the ABBY historical reproduction records are retained as reference instances of the reusable path.
 
 ### Campaign-owned reference assets
 
@@ -167,6 +219,25 @@ EFC scientific changes are implemented **through campaign-owned SourceMods** (`S
 
 The Perlmutter/CIME machine environment may produce module-unload warnings from the `pm-cpu` machine configuration. **General cleanup of `config_machines.xml`, module unload/load policies, or an OLMT environment-mode redesign is an independent infrastructure task**, not a feature of the OLMT prepare-only/external-restart extensions. Use a demonstrably working environment for validation and separately investigate genuine compiler or dynamic-library failures; do not conflate benign warnings with failed runtime initialization.
 
+### 4.7 Model scope and deferred work
+
+The current scope targets the existing **CN/CTC** lignin implementation on **one site / one grid cell** with the validated soil-layer configuration. The following are preserved as-is:
+
+- lignin-only replacement of `t_scalar*w_scalar` through `k_l3` / `i_litr3`;
+- existing depth, oxygen, timestep conversion, non-lignin rates, diagnostics, and C/N/P accounting;
+- default-OFF behavior;
+- existing accelerated-spinup code and configuration behavior — **no EFC-plus-spinup rejection is added**. EFC spinup with climatological inputs will be addressed in a later phase.
+
+Explicitly deferred (out of scope for this contract):
+
+- CENTURY, BeTR, and FATES compatibility work or new decomposition-mode guards;
+- regional/global forcing and spatial mapping;
+- alternative calendars, online Python–Fortran coupling, GPU validation, and ensemble expansion;
+- missing-value metadata handling, imputation, or related features (existing finite-value and `[0,1]` checks remain);
+- physical-depth comparison against ELM, vertical interpolation/remapping, and alternative-grid validation (§2.2).
+
+This plan does **not** claim support for alternative grids or decomposition models; such support would require a separate, approved scope extension.
+
 ## 5. Scientific evaluation and durable quality requirements
 
 The campaign's validation strategy is to establish a reference baseline before introducing EFC, then isolate the EFC intervention from all other changes:
@@ -187,7 +258,7 @@ The campaign is organized into the following logical workstreams, which define *
 | Workstream | Enduring output or purpose |
 |---|---|
 | Source and input audit | Pin scientific source, baseline configuration, restart conventions, and EFC data provenance |
-| EFC forcing preparation | Produce a validated ten-layer, 2,190-day no-leap Option A NetCDF |
+| EFC forcing preparation | Produce a validated no-leap Option A NetCDF whose layer count and daily coverage are derived from the source product (ABBY instance: ten layers, 2,190 days) |
 | Annual-control reproduction | Preserve a scientifically equivalent 2018–2024 control and annual full-component restart sets |
 | Restart and OLMT workflow validation | Retain full 2019 branch restart as the exact-continuation reference; provide OLMT prepare-only/external startup-`finidat` initialization with corrected DATM alignment; validate a fresh OLMT baseline build |
 | EFC-OFF operational control | Produce and preserve the accepted startup-initialized `efc_control` (2019–2024) as the EFC-OFF reference |
@@ -207,3 +278,4 @@ This history records **campaign-design changes only**, not execution milestones.
 | 0.2 | 2026-11-25 | Added independent 2019 branch validation and reusable OLMT prepare-only/external-initialization requirements; separated general CIME environment maintenance |
 | 0.3 | 2026-11-25 | Refactored the plan into a stable scientific/architecture reference; removed phase status and operational handoff content without changing experiment scope |
 | 0.4 | 2026-11-26 | Adopted the validated campaign architecture: retained the full CIME branch restart as the exact-continuation validation method (§4.1) while making startup-from-`finidat` via OLMT `--prepare-only` the production initialization (§4.2); added the DATM forcing-year alignment contract `yearAlign=yearFirst` for calendar-matched transients with pre-run mapping validation (§2.4); designated the Phase-03B-F4 `ABBY_efc_control_I20TRCNPRDCTCBC` as the operational EFC-OFF reference and required staged EFC-OFF equivalence before EFC-ON attribution (§4.4); documented `E3SM_Hu`/`elm-olmt`/campaign repository separation with EFC via campaign SourceMods (§4.5). Scientific contracts (lignin-only intervention, Option A forcing, ten active layers, daily no-leap forcing, C/N/P accounting, diagnostics) unchanged. |
+| 0.5 | 2026-11-27 | Separated the **reusable single-site EFC implementation contract** from the **concrete ABBY experiment** (§1). Generalized the forcing specification (§2.3) to accept arbitrary supported no-leap daily coverage (including partial years) with dates/records/dimensions derived from the file; removed fixed-year, six-complete-year, 2,190-record, January-1-origin, and zero-first-offset requirements; replaced run-length equality with **coverage containment** against the current model execution segment from the initialized clock, permitting extra records and continuation segments without coverage back to the original start, and without duplicate manual start/end namelist settings. Added the model-clock interpretation contract for startup/continuation/timestep-boundary record selection with tests exercising production clock-to-date logic (§2.5). Reframed soil-layer mapping as file-count = `nlevdecomp` with dims derived from input, ABBY ten layers as the concrete instance (§2.2). Distinguished normalization reference period, file coverage, and execution period; kept Option A and supplied values; dropped downstream "every layer spans [0,1] / must vary" requirements, keeping ABBY extrema as fixture-specific assertions (§2.3). Added reusable site-preparation contract for ABBY/JERC/other via data/config, source vs target case distinction, de-hardcoded identity/paths (§3). Added model scope and deferred work: CN/CTC single-site only, preserve default-OFF and existing spinup behavior with **no EFC-plus-spinup rejection**, defer CENTURY/BeTR/FATES, regional/global, alternative calendars/online/GPU/ensemble, and missing-value handling (§4.7). Documentation-only; lignin-only intervention and accepted architecture (§4.1–4.6) unchanged. |
