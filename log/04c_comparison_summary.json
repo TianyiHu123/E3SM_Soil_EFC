@@ -1,7 +1,17 @@
 {
   "off_case": "ABBY_efc_off_04c_I20TRCNPRDCTCBC",
   "control_case": "ABBY_efc_control_I20TRCNPRDCTCBC",
-  "target": "exact scientific-array agreement (same startup+forcing; EFC OFF no-op)",
+  "target": "exact numerical agreement of required history + restart (same startup+forcing; EFC OFF no-op)",
+  "metadata_exclusions_restart": [
+    "timemgr_",
+    "nstep",
+    "mcdate",
+    "mcsec",
+    "annsum_counter",
+    "tempavg_",
+    "_counter"
+  ],
+  "issues": [],
   "h0": {
     "stream": "h0",
     "calendar_off": "noleap",
@@ -26,8 +36,7 @@
       "string_length": 16,
       "levdcmp": 15,
       "levtrc": 10,
-      "hist_interval": 2,
-      "time": 1
+      "hist_interval": 2
     },
     "dims_ctl": {
       "lndgrid": 1,
@@ -49,138 +58,130 @@
       "string_length": 16,
       "levdcmp": 15,
       "levtrc": 10,
-      "hist_interval": 2,
-      "time": 1
+      "hist_interval": 2
     },
-    "n_off": 7,
-    "n_ctl": 7,
-    "n_shared": 7,
+    "levdcmp_off": [
+      0.0071006352081894875,
+      0.027924999594688416,
+      0.06225857511162758,
+      0.11886506527662277,
+      0.21219339966773987,
+      0.3660658001899719,
+      0.6197584867477417,
+      1.038027048110962,
+      1.7276352643966675,
+      2.864607095718384,
+      4.739156723022461,
+      7.829766273498535,
+      12.925320625305176,
+      21.32646942138672,
+      35.17761993408203
+    ],
+    "levdcmp_ctl": [
+      0.0071006352081894875,
+      0.027924999594688416,
+      0.06225857511162758,
+      0.11886506527662277,
+      0.21219339966773987,
+      0.3660658001899719,
+      0.6197584867477417,
+      1.038027048110962,
+      1.7276352643966675,
+      2.864607095718384,
+      4.739156723022461,
+      7.829766273498535,
+      12.925320625305176,
+      21.32646942138672,
+      35.17761993408203
+    ],
+    "n_off_phys": 6,
+    "n_ctl_phys": 6,
+    "n_shared_phys": 6,
+    "n_off_init": 1,
+    "n_ctl_init": 1,
+    "init_end_off": [
+      2019,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
     "only_in_off": [],
     "only_in_ctl": [],
     "coverage_complete": true,
+    "asymmetric_vars": [],
     "per_year": {
-      "2019": {
-        "TSOI": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 15
-        },
-        "H2OSOI": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 15
-        },
-        "T_SCALAR": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 10
-        },
-        "W_SCALAR": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 10
-        },
-        "O_SCALAR": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 10
-        },
-        "LITR3C": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 1
-        },
-        "LITR3_HR": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 1
-        },
-        "HR": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 1
-        },
-        "TOTSOMC": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 1
-        },
-        "TOTSOMN": {
-          "max_abs": 0.0,
-          "rmse": 0.0,
-          "n_diff": 0,
-          "n": 1
-        }
-      },
       "2020": {
         "TSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         }
       },
       "2021": {
@@ -188,61 +189,71 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         }
       },
       "2022": {
@@ -250,61 +261,71 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         }
       },
       "2023": {
@@ -312,61 +333,71 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         }
       },
       "2024": {
@@ -374,61 +405,71 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         }
       },
       "2025": {
@@ -436,61 +477,71 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         }
       }
     },
@@ -499,79 +550,83 @@
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 105,
+        "n": 90,
+        "one_sided_mask": 0,
         "exact": true
       },
       "H2OSOI": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 105,
+        "n": 90,
+        "one_sided_mask": 0,
         "exact": true
       },
       "T_SCALAR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 70,
+        "n": 60,
+        "one_sided_mask": 0,
         "exact": true
       },
       "W_SCALAR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 70,
+        "n": 60,
+        "one_sided_mask": 0,
         "exact": true
       },
       "O_SCALAR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 70,
+        "n": 60,
+        "one_sided_mask": 0,
         "exact": true
       },
       "LITR3C": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 7,
+        "n": 6,
+        "one_sided_mask": 0,
         "exact": true
       },
       "LITR3_HR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 7,
+        "n": 6,
+        "one_sided_mask": 0,
         "exact": true
       },
       "HR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 7,
+        "n": 6,
+        "one_sided_mask": 0,
         "exact": true
       },
       "TOTSOMC": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 7,
+        "n": 6,
+        "one_sided_mask": 0,
         "exact": true
       },
       "TOTSOMN": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 7,
+        "n": 6,
+        "one_sided_mask": 0,
         "exact": true
       }
-    },
-    "missing_vars": [],
-    "not_in_stream": [
-      "K_LITR1",
-      "K_LITR2",
-      "K_LITR3"
-    ]
+    }
   },
   "h1": {
     "stream": "h1",
@@ -597,8 +652,7 @@
       "string_length": 16,
       "levdcmp": 15,
       "levtrc": 10,
-      "hist_interval": 2,
-      "time": 8760
+      "hist_interval": 2
     },
     "dims_ctl": {
       "lndgrid": 1,
@@ -620,94 +674,151 @@
       "string_length": 16,
       "levdcmp": 15,
       "levtrc": 10,
-      "hist_interval": 2,
-      "time": 8760
+      "hist_interval": 2
     },
-    "n_off": 52561,
-    "n_ctl": 52561,
-    "n_shared": 52561,
+    "levdcmp_off": [
+      0.0071006352081894875,
+      0.027924999594688416,
+      0.06225857511162758,
+      0.11886506527662277,
+      0.21219339966773987,
+      0.3660658001899719,
+      0.6197584867477417,
+      1.038027048110962,
+      1.7276352643966675,
+      2.864607095718384,
+      4.739156723022461,
+      7.829766273498535,
+      12.925320625305176,
+      21.32646942138672,
+      35.17761993408203
+    ],
+    "levdcmp_ctl": [
+      0.0071006352081894875,
+      0.027924999594688416,
+      0.06225857511162758,
+      0.11886506527662277,
+      0.21219339966773987,
+      0.3660658001899719,
+      0.6197584867477417,
+      1.038027048110962,
+      1.7276352643966675,
+      2.864607095718384,
+      4.739156723022461,
+      7.829766273498535,
+      12.925320625305176,
+      21.32646942138672,
+      35.17761993408203
+    ],
+    "n_off_phys": 52560,
+    "n_ctl_phys": 52560,
+    "n_shared_phys": 52560,
+    "n_off_init": 1,
+    "n_ctl_init": 1,
+    "init_end_off": [
+      2019,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
     "only_in_off": [],
     "only_in_ctl": [],
     "coverage_complete": true,
+    "asymmetric_vars": [],
     "per_year": {
       "2019": {
         "TSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131385,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131385,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87590,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87590,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87590,
+          "one_sided_mask": 0
         },
         "K_LITR1": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87590,
+          "one_sided_mask": 0
         },
         "K_LITR2": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87590,
+          "one_sided_mask": 0
         },
         "K_LITR3": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87590,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8759,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8759,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8759,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8759,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8759,
+          "one_sided_mask": 0
         }
       },
       "2020": {
@@ -715,79 +826,92 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR1": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR2": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR3": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         }
       },
       "2021": {
@@ -795,79 +919,92 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR1": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR2": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR3": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         }
       },
       "2022": {
@@ -875,79 +1012,92 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR1": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR2": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR3": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         }
       },
       "2023": {
@@ -955,79 +1105,92 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR1": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR2": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR3": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         }
       },
       "2024": {
@@ -1035,79 +1198,92 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 131400
+          "n": 131400,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR1": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR2": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "K_LITR3": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 87600
+          "n": 87600,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 8760
+          "n": 8760,
+          "one_sided_mask": 0
         }
       },
       "2025": {
@@ -1115,79 +1291,92 @@
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "H2OSOI": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 15
+          "n": 15,
+          "one_sided_mask": 0
         },
         "T_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "W_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "O_SCALAR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "K_LITR1": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "K_LITR2": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "K_LITR3": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 10
+          "n": 10,
+          "one_sided_mask": 0
         },
         "LITR3C": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "LITR3_HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "HR": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMC": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         },
         "TOTSOMN": {
           "max_abs": 0.0,
           "rmse": 0.0,
           "n_diff": 0,
-          "n": 1
+          "n": 1,
+          "one_sided_mask": 0
         }
       }
     },
@@ -1196,169 +1385,153 @@
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 788415,
+        "n": 788400,
+        "one_sided_mask": 0,
         "exact": true
       },
       "H2OSOI": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 788415,
+        "n": 788400,
+        "one_sided_mask": 0,
         "exact": true
       },
       "T_SCALAR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 525610,
+        "n": 525600,
+        "one_sided_mask": 0,
         "exact": true
       },
       "W_SCALAR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 525610,
+        "n": 525600,
+        "one_sided_mask": 0,
         "exact": true
       },
       "O_SCALAR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 525610,
+        "n": 525600,
+        "one_sided_mask": 0,
         "exact": true
       },
       "K_LITR1": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 525610,
+        "n": 525600,
+        "one_sided_mask": 0,
         "exact": true
       },
       "K_LITR2": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 525610,
+        "n": 525600,
+        "one_sided_mask": 0,
         "exact": true
       },
       "K_LITR3": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 525610,
+        "n": 525600,
+        "one_sided_mask": 0,
         "exact": true
       },
       "LITR3C": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 52561,
+        "n": 52560,
+        "one_sided_mask": 0,
         "exact": true
       },
       "LITR3_HR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 52561,
+        "n": 52560,
+        "one_sided_mask": 0,
         "exact": true
       },
       "HR": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 52561,
+        "n": 52560,
+        "one_sided_mask": 0,
         "exact": true
       },
       "TOTSOMC": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 52561,
+        "n": 52560,
+        "one_sided_mask": 0,
         "exact": true
       },
       "TOTSOMN": {
         "max_abs": 0.0,
         "rmse": 0.0,
         "n_diff": 0,
-        "n": 52561,
+        "n": 52560,
+        "one_sided_mask": 0,
         "exact": true
       }
-    },
-    "missing_vars": [],
-    "not_in_stream": []
+    }
   },
-  "first_day_week_perlayer_2019": {
+  "first_periods_2019": {
     "TSOI": {
-      "hour1": 0.0,
       "first_day_max": 0.0,
       "first_week_max": 0.0,
       "year_max": 0.0,
-      "per_layer_at_max": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ]
+      "n_phys_2019": 8759
     },
     "K_LITR3": {
-      "hour1": 0.0,
       "first_day_max": 0.0,
       "first_week_max": 0.0,
       "year_max": 0.0,
-      "per_layer_at_max": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ]
+      "n_phys_2019": 8759
     },
     "LITR3C": {
-      "hour1": 0.0,
       "first_day_max": 0.0,
       "first_week_max": 0.0,
-      "year_max": 0.0
+      "year_max": 0.0,
+      "n_phys_2019": 8759
     },
     "HR": {
-      "hour1": 0.0,
       "first_day_max": 0.0,
       "first_week_max": 0.0,
-      "year_max": 0.0
+      "year_max": 0.0,
+      "n_phys_2019": 8759
     }
   },
   "restart_2025": {
-    "physical_vars": 420,
+    "status": "compared",
+    "date": "2025-01-01",
+    "physical_vars": 418,
     "physical_max_abs_diff": 0.0,
     "physical_n_nonzero": 0,
-    "physical_top": []
+    "physical_mask_mismatch": 0,
+    "one_sided_vars": [],
+    "shape_mismatch": [],
+    "physical_top": [],
+    "n_compared": true
   },
-  "earliest_divergence": [],
   "aggregate": {
     "history_max_abs": 0.0,
     "history_n_diff": 0,
+    "history_mask_mismatch": 0,
     "restart_max_abs": 0.0,
     "restart_n_nonzero": 0,
+    "restart_mask_mismatch": 0,
     "global_max_abs": 0.0,
     "issues": []
   },

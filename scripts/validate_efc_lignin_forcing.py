@@ -110,6 +110,12 @@ def test_B_calendar(out_path, src_path, src_time_units, src_calendar):
     ok_cal = cal in (CALENDAR, "365_day")
     # midnight-aligned decoded timestamps
     ok_midnight = all((h, mi, s) == (0, 0, 0) for (_y, _m, _d, h, mi, s) in out_full)
+    # supported encoding: raw offsets must be WHOLE days (reader contract). A
+    # fractional raw offset is not a supported reader-compatible encoding even if
+    # some decode to midnight. (Equivalent WHOLE-day positive/negative offsets and
+    # supported alternative midnight origins remain accepted.)
+    rawf = np.asarray(raw, float)
+    ok_whole = bool(np.all(np.abs(rawf - np.rint(rawf)) <= 1.0e-6))
     # strictly increasing + unique + contiguous by DECODED day (ordinal), so any
     # origin/offset encoding of the same daily series is accepted.
     import cftime
@@ -131,7 +137,7 @@ def test_B_calendar(out_path, src_path, src_time_units, src_calendar):
         return out_ymd[i + 1] == (y, 3, 1)
     ok_bound = all(adjacent(yy) for yy in {y for (y, _m, _d) in out_ymd})
 
-    passed = all([ok_cal, ok_midnight, ok_contig, ok_instants, no_feb29, ok_bound])
+    passed = all([ok_cal, ok_midnight, ok_whole, ok_contig, ok_instants, no_feb29, ok_bound])
     record("B", "General time-encoding validity (decoded instants)",
            "no-leap calendar, midnight-aligned, strictly-increasing/unique/"
            "contiguous by decoded day, instants match source, no Feb 29, "
@@ -201,7 +207,7 @@ def test_D_normalization(out_path, expect_each_layer_01):
     return passed
 
 
-def test_E_metadata(out_path, src_path):
+def test_E_metadata(out_path, src_path, general_only=False):
     nc_ok, nc_detail, recorded_sha = True, {}, None
     try:
         with Dataset(out_path, "r") as ds:
@@ -234,7 +240,13 @@ def test_E_metadata(out_path, src_path):
         xr_detail["error"] = repr(exc)
 
     sha_ok = recorded_sha == sha256_of_file(src_path)
-    passed = (nc_ok and xr_ok and sha_ok
+    # Provenance attributes (source_file/sha/normalization/period/site/control_case/
+    # created/script/caveat) stay REQUIRED in general validation. The source_sha256
+    # EQUALITY to this --source is only meaningful when --source is the exporter's
+    # actual source; under --general-only (a re-encoded equivalent TIME axis) the
+    # provided --source is a different valid encoding, so the sha-equality is N/A.
+    sha_required = (not general_only)
+    passed = (nc_ok and xr_ok and (sha_ok or not sha_required)
               and nc_detail.get("units") == "1"
               and nc_detail.get("time_cal") == CALENDAR
               and nc_detail.get("has_provenance", False)
@@ -361,13 +373,13 @@ def main(argv=None):
     test_B_calendar(out_path, src_path, src_time_units, src_calendar)   # GENERAL validity
     test_C_equivalence(out_path, src_path, ntime, nlayer)
     test_D_normalization(out_path, args.expect_each_layer_01)
+    test_E_metadata(out_path, src_path, general_only=args.general_only)  # provenance (sha N/A under general-only)
     if not args.general_only:
-        test_E_metadata(out_path, src_path)                            # provenance (reproducibility)
         test_G_canonical(out_path)                                     # canonical form
         test_F_repeatability(out_path, src_path, args.exporter, args.python, args.export_arg)
     else:
-        print("[SKIP] E/G/F provenance+canonical+repeatability "
-              "(general-only: equivalent encoding accepted)")
+        print("[SKIP] G/F canonical+repeatability (general-only: equivalent encoding accepted; "
+              "provenance attributes still checked, source-sha equality N/A)")
 
     print("=" * 72)
     all_pass = all(r[4] for r in RESULTS)

@@ -36,10 +36,11 @@ original export (via repeatable `--export-arg`). For the accepted ABBY product
     --source <source scalar-comparison NetCDF> \
     --output <exported forcing NetCDF> \
     --python <python> \
-    --expect-each-layer-01 \            # ABBY full-period fixture assertion only
+    --expect-each-layer-01 \
     --export-arg=--site --export-arg=ABBY \
     --export-arg=--normalization-period --export-arg=2019-2024
 ```
+(`--expect-each-layer-01` is the ABBY full-period fixture assertion only; omit it for other sites.)
 
 For another source product that also needs an explicit source control case,
 forward it too:
