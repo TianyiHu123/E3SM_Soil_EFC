@@ -1,0 +1,59 @@
+{
+  "phase": "04D",
+  "purpose": "2019 EFC-ON pilot (one calendar year) vs paired Phase-04C efc_off_04c 2019 interval",
+  "campaign_04c_closeout_commit": "5bcbb78e75256225f4d253aee01c77095ce22421",
+  "campaign_starting_commit": "d432bbe93dd14d5a3d49879c142a49ff6a328176",
+  "pinned_e3sm_revision": "c5c57db25b68d8bc87e28f1ff60e6e849939af67",
+  "olmt_worktree_head": "9b418630762a9475e4142032683db14f21c5835a",
+  "on_pilot_case": {
+    "caseroot": "case/ABBY/efc_on_pilot_04d/ABBY_efc_on_pilot_04d_I20TRCNPRDCTCBC",
+    "rundir": "ABBY/efc_on_pilot_04d/ABBY_efc_on_pilot_04d_I20TRCNPRDCTCBC/run",
+    "exeroot": "build/efc_compile_followup/bld",
+    "executable_sha256": "0d4fad5a030be808790e8c8544c947f7a8d5de3e3632265f2c9f3ae540595f0d",
+    "executable_provenance": "reviewed Phase 04B-followup EFC-capable build (control-efc SourceMods, E3SM c5c57db, intel pm-cpu); reused unchanged; control-efc git-clean",
+    "compset": "I20TRCNPRDCTCBC",
+    "run_type": "startup", "continue_run": false,
+    "run_startdate": "2019-01-01", "stop_n": 1, "stop_option": "nyears",
+    "model_stop": "2020-01-01",
+    "finidat": "ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/...elm.r.2019-01-01-00000.nc",
+    "finidat_sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+    "finidat_consistency_checks": "check_finidat_fsurdat_consistency=.false., check_finidat_year_consistency=.false.",
+    "datm_alignment": "yearAlign=2018 yearFirst=2018 yearLast=2024; model 2019->forcing 2019",
+    "efc_state": "use_efc_lignin=.true.; efc_lignin_file=efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc",
+    "efc_file_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+    "efc_init_log": "EFC lignin forcing ENABLED; records=2190 layers=10; coverage OK segment [20190101..20191231] contained in forcing",
+    "hist": "hist_mfilt=1,8760 hist_nhtfrq=-8760,-1 (h0 annual + h1 hourly)",
+    "rest": "REST_OPTION=nyears REST_N=1 (set so the 1-year pilot writes the 2020-01-01 restart; scientific inputs unchanged)",
+    "intended_differences_vs_04c_off": [
+      "isolated case/output paths (efc_on_pilot_04d)",
+      "one-year stop (STOP_N=1 -> 2020-01-01); REST_N=1",
+      "EFC ENABLED with the accepted Option A forcing path (OFF had use_efc_lignin=.false.)"
+    ],
+    "final_restart_2020": "...elm.r.2020-01-01-00000.nc",
+    "final_restart_2020_sha256_prefix": "a38e137f5f866bd2"
+  },
+  "paired_reference": {
+    "off_case": "ABBY_efc_off_04c_I20TRCNPRDCTCBC",
+    "off_rundir": "ABBY/efc_off_04c/ABBY_efc_off_04c_I20TRCNPRDCTCBC/run",
+    "note": "2019 interval of the completed Phase-04C EFC-OFF 6-year run; selected by decoded timestamps/bounds (not filename)"
+  },
+  "job": {
+    "job_id": "62140313",
+    "state": "COMPLETED", "exit_code": "0:0", "elapsed": "00:00:38",
+    "submit": "2026-11-28T02:31:37", "end": "2026-11-28T02:32:39",
+    "termination": "SUCCESSFUL TERMINATION OF CPL7-e3sm at YMD,TOD=20200101 0",
+    "prior_attempt": "62140249 completed (EFC-ON) but REST_N=6 (inherited) wrote no 1-yr restart; rerun with REST_N=1; prior logs preserved under run/attempt1_norestart/",
+    "script": "scripts/run_abby_efc_on_pilot_04d.slurm",
+    "forcing_years_read": "2019 (CLM1PT)",
+    "outputs": "h0 2019-01-01,2020-01-01 + h1 2019-01-01,2020-01-01 + 2020-01-01 restart; no EFC date/layer/range errors; 0 non-finite in key diagnostics; no CN balance abort"
+  },
+  "analysis": {
+    "script": "scripts/analyze_efc_on_pilot_04d.py",
+    "summary_json": "log/04d_pilot_summary.json",
+    "rate_reconstruction": "K_LITR3_ON = (1-exp(-k_l3_cn*dt/86400))/dt * EFC(begin_date,j) * exp(-zsoi(j)/decomp_depth_efolding) * O_SCALAR_ON; max abs residual 6.9e-15 1/s vs rate ~1e-7 (float32 history precision, max rel ~1.9e-7); effective-multiplier recovery residual 1.1e-7; boundary/seasonal (Jan1/Feb28/Mar1/Jul15/Dec31) all ~1e-15",
+    "params": "k_l3_cn=0.01409892 1/day; k_l3_sec=1.631e-7 1/s; decomp_depth_efolding=0.33 m; dt=3600 s; 10 active layers",
+    "non_lignin_native": "K_LITR1 resid 1.2e-12, K_LITR2 resid 7.6e-14 vs native k*T_SCALAR*W_SCALAR*depth*O (unchanged formulas)",
+    "on_vs_off_2019": "K_LITR3 changes in all records (rel 0.85); LITR3C +11.4 gC/m2; LITR3_HR/HR respond; non-lignin K_LITR1/2 + T/W_SCALAR shift via feedback; TSOI end-2019 per-layer |diff| max 0.0028 K (offline-prescription assumption holds well over 1 yr)"
+  },
+  "deferrals_unchanged": "upstream source-layer labels (efc-model-refactor), physical-depth matching/remapping, Fortran parser hardening, missing-value handling, spinup/other-modes/regional/online/GPU/ensembles"
+}
