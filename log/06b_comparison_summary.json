@@ -1,0 +1,325 @@
+{
+  "phase": "06B",
+  "verdict": "PASS",
+  "identities": {
+    "exe_sha256": "0d4fad5a030be808790e8c8544c947f7a8d5de3e3632265f2c9f3ae540595f0d",
+    "finidat_sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+    "efc_file_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+    "exe_ok": true,
+    "finidat_ok": true,
+    "efc_ok": true
+  },
+  "efc_namelists": {
+    "off": "&efc_lignin_inparm\n  use_efc_lignin = .false.\n/\n",
+    "on": "&efc_lignin_inparm\n  use_efc_lignin  = .true.\n  efc_lignin_file = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc'\n/\n",
+    "off_disabled": true,
+    "on_enabled": true
+  },
+  "coverage_off": {
+    "expected_physical_hours": 52560,
+    "got_physical": 52560,
+    "n_missing": 0,
+    "n_extra": 0,
+    "n_bad_duration": 0,
+    "complete": true,
+    "n_init": 1,
+    "init_end": [
+      2019,
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "coverage_on": {
+    "expected_physical_hours": 52560,
+    "got_physical": 52560,
+    "n_missing": 0,
+    "n_extra": 0,
+    "n_bad_duration": 0,
+    "complete": true,
+    "n_init": 1,
+    "init_end": [
+      2019,
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "off_vs_04c": {
+    "verdict": "PASS",
+    "aggregate": {
+      "history_max_abs": 0.0,
+      "history_n_diff": 0,
+      "history_mask_mismatch": 0,
+      "restart_max_abs": 0.0,
+      "restart_n_nonzero": 0,
+      "restart_mask_mismatch": 0,
+      "global_max_abs": 0.0,
+      "issues": []
+    },
+    "h0_phys": 6,
+    "h1_phys": 52560,
+    "restarts": {
+      "2020-01-01": {
+        "status": "ref_absent",
+        "physical_max_abs_diff": null,
+        "physical_n_nonzero": null,
+        "physical_mask_mismatch": null
+      },
+      "2021-01-01": {
+        "status": "ref_absent",
+        "physical_max_abs_diff": null,
+        "physical_n_nonzero": null,
+        "physical_mask_mismatch": null
+      },
+      "2022-01-01": {
+        "status": "ref_absent",
+        "physical_max_abs_diff": null,
+        "physical_n_nonzero": null,
+        "physical_mask_mismatch": null
+      },
+      "2023-01-01": {
+        "status": "ref_absent",
+        "physical_max_abs_diff": null,
+        "physical_n_nonzero": null,
+        "physical_mask_mismatch": null
+      },
+      "2024-01-01": {
+        "status": "ref_absent",
+        "physical_max_abs_diff": null,
+        "physical_n_nonzero": null,
+        "physical_mask_mismatch": null
+      },
+      "2025-01-01": {
+        "status": "compared",
+        "physical_max_abs_diff": 0.0,
+        "physical_n_nonzero": 0,
+        "physical_mask_mismatch": 0
+      }
+    }
+  },
+  "on_vs_05": {
+    "verdict": "PASS",
+    "aggregate": {
+      "history_max_abs": 0.0,
+      "history_n_diff": 0,
+      "history_mask_mismatch": 0,
+      "restart_max_abs": 0.0,
+      "restart_n_nonzero": 0,
+      "restart_mask_mismatch": 0,
+      "global_max_abs": 0.0,
+      "issues": []
+    },
+    "h0_phys": 6,
+    "h1_phys": 52560,
+    "restarts": {
+      "2020-01-01": {
+        "status": "compared",
+        "physical_max_abs_diff": 0.0,
+        "physical_n_nonzero": 0,
+        "physical_mask_mismatch": 0
+      },
+      "2021-01-01": {
+        "status": "compared",
+        "physical_max_abs_diff": 0.0,
+        "physical_n_nonzero": 0,
+        "physical_mask_mismatch": 0
+      },
+      "2022-01-01": {
+        "status": "compared",
+        "physical_max_abs_diff": 0.0,
+        "physical_n_nonzero": 0,
+        "physical_mask_mismatch": 0
+      },
+      "2023-01-01": {
+        "status": "compared",
+        "physical_max_abs_diff": 0.0,
+        "physical_n_nonzero": 0,
+        "physical_mask_mismatch": 0
+      },
+      "2024-01-01": {
+        "status": "compared",
+        "physical_max_abs_diff": 0.0,
+        "physical_n_nonzero": 0,
+        "physical_mask_mismatch": 0
+      },
+      "2025-01-01": {
+        "status": "compared",
+        "physical_max_abs_diff": 0.0,
+        "physical_n_nonzero": 0,
+        "physical_mask_mismatch": 0
+      }
+    }
+  },
+  "activation": {
+    "off_disabled_hits": [],
+    "on_enabled_hits": [],
+    "off_termination": [
+      "(seq_mct_drv): ===============          SUCCESSFUL TERMINATION OF CPL7-e3sm ==============="
+    ],
+    "on_termination": [
+      "(seq_mct_drv): ===============          SUCCESSFUL TERMINATION OF CPL7-e3sm ==============="
+    ]
+  },
+  "format_off": {
+    "h0": [
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h0.2019-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h0.2021-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h0.2022-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h0.2023-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h0.2024-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h0.2025-01-01-00000.nc"
+    ],
+    "h1": [
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h1.2020-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h1.2021-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h1.2022-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h1.2023-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h1.2024-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.h1.2025-01-01-00000.nc"
+    ],
+    "calendar": "noleap",
+    "hist_nhtfrq": null,
+    "time_units": "days since 2019-01-01 00:00:00",
+    "h0_vars": [
+      "TOTSOMC",
+      "TOTLITC",
+      "LITR3C",
+      "HR"
+    ],
+    "h1_dims": {
+      "lndgrid": 1,
+      "gridcell": 1,
+      "topounit": 1,
+      "landunit": 4,
+      "column": 16,
+      "pft": 32,
+      "levgrnd": 15,
+      "levsoi": 10,
+      "levurb": 5,
+      "levlak": 10,
+      "numrad": 2,
+      "month": 12,
+      "levsno": 5,
+      "ltype": 9,
+      "nvegwcs": 4,
+      "natpft": 17,
+      "string_length": 16,
+      "levdcmp": 15,
+      "levtrc": 10,
+      "hist_interval": 2,
+      "time": 8760
+    },
+    "h1_units_sample": {
+      "K_LITR3": "1/s",
+      "TSOI": "K",
+      "H2OSOI": "mm3/mm3"
+    },
+    "restarts": [
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.r.2020-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.r.2021-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.r.2022-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.r.2023-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.r.2024-01-01-00000.nc",
+      "ABBY_efc_off_06b_I20TRCNPRDCTCBC.elm.r.2025-01-01-00000.nc"
+    ],
+    "noleap": true
+  },
+  "format_on": {
+    "h0": [
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2019-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2020-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2021-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2022-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2023-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2024-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2025-01-01-00000.nc"
+    ],
+    "h1": [
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2020-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2021-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2022-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2023-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2024-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2025-01-01-00000.nc"
+    ],
+    "calendar": "noleap",
+    "hist_nhtfrq": null,
+    "time_units": "days since 2019-01-01 00:00:00",
+    "h0_vars": [
+      "TOTSOMC",
+      "TOTLITC",
+      "LITR3C",
+      "HR"
+    ],
+    "h1_dims": {
+      "lndgrid": 1,
+      "gridcell": 1,
+      "topounit": 1,
+      "landunit": 4,
+      "column": 16,
+      "pft": 32,
+      "levgrnd": 15,
+      "levsoi": 10,
+      "levurb": 5,
+      "levlak": 10,
+      "numrad": 2,
+      "month": 12,
+      "levsno": 5,
+      "ltype": 9,
+      "nvegwcs": 4,
+      "natpft": 17,
+      "string_length": 16,
+      "levdcmp": 15,
+      "levtrc": 10,
+      "hist_interval": 2,
+      "time": 8760
+    },
+    "h1_units_sample": {
+      "K_LITR3": "1/s",
+      "TSOI": "K",
+      "H2OSOI": "mm3/mm3"
+    },
+    "restarts": [
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.r.2020-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.r.2021-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.r.2022-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.r.2023-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.r.2024-01-01-00000.nc",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.r.2025-01-01-00000.nc"
+    ],
+    "noleap": true
+  },
+  "logging_off": {
+    "e3sm_error_exists": true,
+    "e3sm_log_exists": false,
+    "component_logs": [
+      "atm.log.261129-024156",
+      "cpl.log.261129-024156",
+      "lnd.log.261129-024156",
+      "rof.log.261129-024156"
+    ],
+    "pio_warning_in_error": 0,
+    "e3sm_error_lines": 0
+  },
+  "logging_on": {
+    "e3sm_error_exists": true,
+    "e3sm_log_exists": false,
+    "component_logs": [
+      "atm.log.261129-024156",
+      "cpl.log.261129-024156",
+      "lnd.log.261129-024156",
+      "rof.log.261129-024156"
+    ],
+    "pio_warning_in_error": 0,
+    "e3sm_error_lines": 0
+  },
+  "issues": []
+}

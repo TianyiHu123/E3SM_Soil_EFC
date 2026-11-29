@@ -1,0 +1,46 @@
+{
+  "phase": "06B",
+  "purpose": "OLMT-generated ABBY historical EFC OFF/ON (2019-01-01 to 2025-01-01) vs accepted 04C OFF and 05 ON",
+  "campaign_plan_commit": "5dc5348f4a69a8d5b0e771e8f75b3cf85062eff1",
+  "olmt_worktree_head": "d25b76ae2610c88fb95118ab1ac8b4dec7ccce5b",
+  "olmt_sidecar_commit": "d501fcc12a9e5a3bed3d324f9f112297668b84a9",
+  "olmt_stopn_fix_commit": "d25b76ae2610c88fb95118ab1ac8b4dec7ccce5b",
+  "pinned_e3sm_revision": "c5c57db25b68d8bc87e28f1ff60e6e849939af67",
+  "executable_sha256": "0d4fad5a030be808790e8c8544c947f7a8d5de3e3632265f2c9f3ae540595f0d",
+  "finidat_sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+  "efc_file_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+  "off": {
+    "config": "configs/ABBY_efc_off_06b.cfg",
+    "caseroot": "case/ABBY/efc_off_06b/ABBY_efc_off_06b_I20TRCNPRDCTCBC",
+    "rundir": "ABBY/efc_off_06b/ABBY_efc_off_06b_I20TRCNPRDCTCBC/run",
+    "job_id": "62219342",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:04:09",
+    "e3sm_elapsed": "00:02:22",
+    "submit_start_end": ["2026-11-29T02:41:48", "2026-11-29T02:45:57"],
+    "reference": "ABBY/efc_off_04c/ABBY_efc_off_04c_I20TRCNPRDCTCBC/run"
+  },
+  "on": {
+    "config": "configs/ABBY_efc_on_06b.cfg",
+    "caseroot": "case/ABBY/efc_on_06b/ABBY_efc_on_06b_I20TRCNPRDCTCBC",
+    "rundir": "ABBY/efc_on_06b/ABBY_efc_on_06b_I20TRCNPRDCTCBC/run",
+    "job_id": "62219343",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:04:08",
+    "e3sm_elapsed": "00:02:52",
+    "submit_start_end": ["2026-11-29T02:41:49", "2026-11-29T02:45:57"],
+    "reference": "ABBY/efc_on_historical_05/ABBY_efc_on_historical_05_I20TRCNPRDCTCBC/run"
+  },
+  "validation": {
+    "script": "scripts/validate_olmt_06b.py",
+    "summary_json": "log/06b_comparison_summary.json",
+    "report": "log/06b_olmt_singlecase_validation.md",
+    "verdict": "PASS",
+    "hourly_coverage": 52560,
+    "off_vs_04c": "exact history + 2025 restart; 04C intermediate restarts absent by prior retention",
+    "on_vs_05": "exact history + annual restarts 2020-2025"
+  },
+  "not_started": "Phase 06C exporter/member mapping/ensemble external init/pilot"
+}
