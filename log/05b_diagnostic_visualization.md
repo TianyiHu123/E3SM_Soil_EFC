@@ -43,6 +43,17 @@ The previously reported 2022 maxima are **independent events**:
 | max \|ΔTSOI\| | 2022-11-06 22:00–23:00 | 1 (0.71 cm) | **−4.469 K** (ON 273.15, OFF 277.62) | 2 h, \|Δ\| ≥ 10% of peak at that layer (descriptive) |
 | max \|ΔH2OSOI\| | 2022-01-07 04:00–05:00 | 4 (11.9 cm) | **+0.065 m³ m⁻³** (ON 0.655, OFF 0.589) | 13 h, same 10% rule |
 
+**Temperature event**
+The figure shows ON reaching approximately 273.15 K one hourly sample before OFF. At the largest difference, OFF is about 277.62 K. In the next interval, the temperature difference changes sign as OFF reaches 273.15 K and ON has already risen again. The trajectories then rapidly reconverge.
+That supports a brief timing difference in a temperature transition near freezing. It does not resemble a persistent multi-kelvin divergence between the simulations. `figures/05b/fig06a_event_tsoi.png`
+
+**Soil-water event**
+The water figure shows ON reaching a high-water plateau before OFF. OFF subsequently catches up, after which the two curves closely overlap. The large instantaneous difference therefore reflects a temporary difference during the wetting transition. `figures/05b/fig06b_event_h2osoi.png`
+
+In both selected event layers, O_SCALAR remains 1 throughout the displayed windows. These particular excursions therefore do not provide evidence of an oxygen-limitation transition.
+
+The revised evidence supports a more precise conclusion about the offline experiment: typical hydrothermal differences are small, with identifiable short-lived excursions. That is substantially better supported than the earlier conclusion based primarily on signed annual means.
+
 They do not coincide in time or layer. Duration is descriptive only and is not an acceptance criterion for the offline approximation.
 
 ## 2. Figure index
