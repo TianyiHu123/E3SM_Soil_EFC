@@ -4,7 +4,7 @@
 **Initial site / reference case:** NEON ABBY / `ABBY_ctrlvertsoc`  
 **Computing platform:** NERSC Perlmutter CPU  
 **Campaign root:** `/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc`  
-**Document version:** 0.5 · 2026-11-27
+**Document version:** 0.6 · 2026-11-29
 
 > **Purpose and governance.** This document defines the campaign's scientific objectives, numerical contract, architectural decisions, reference assets, and enduring validation requirements. It is **not** a progress tracker, execution handoff, or authorization record. Detailed procedures, phase-specific acceptance checklists, job IDs, validation results, unresolved incidents, and implementation status belong in the corresponding `log/` reports and standalone Codex kickoff prompts. Revise this plan only when the scientific scope or a consequential campaign-level design decision changes.
 
@@ -19,9 +19,9 @@ The initial experiment is a controlled, **offline, one-way structural sensitivit
 - **Treatment:** **2019-01-01 through 2024-12-31**, driven by fixed daily EFC-lignin predictions for ten active decomposition layers.
 - **Intervention:** replace only the temperature–moisture multiplier of the lignin litter decomposition rate (`k_l3`, `i_litr3`); preserve all other pool kinetics, depth and oxygen factors, nutrient limitations, transfers, and bookkeeping.
 - **Controlled factors:** retain the reference parameter, forcing, surface, domain, CO₂, and relevant initialization configurations unless a difference is explicitly part of a documented experiment.
-- **Scope boundary:** no EFC retraining, online Python–Fortran exchange, additional-site generalization, ensemble parameter perturbation, or surrogate–MCMC calibration in the initial ABBY experiment. The workflow enhancements described below should nevertheless support those future activities.
+- **Scope boundary:** the initial ABBY experiment remains a single-site, single-case, offline one-way sensitivity test. No EFC retraining, online Python–Fortran exchange, additional-site generalization, or surrogate–MCMC calibration is part of that initial experiment. The campaign **extension** described in §4.8 and §6 applies the same lignin-only intervention to the existing NEON PPE2 ensemble, ending when the campaign produces **compatible ELM outputs**. Surrogate and MCMC development remain outside this campaign.
 
-**Interpretation limits.** The prescribed EFC series is inferred from existing control hydrothermal states and does not respond to feedbacks in the EFC-driven run. Option A applies a **per-layer min–max normalization over a defined reference period** (for ABBY, the full 2019–2024 control period); it is not a physically calibrated kinetic parameterization, removes absolute between-layer abundance information, can set a layer's minimum multiplier to zero, and has a range different from the original `t_scalar * w_scalar` multiplier. Results must be interpreted as retrospective structural sensitivity, not as a prospective or independently calibrated enzyme-kinetics prediction.
+**Interpretation limits.** The prescribed EFC series is inferred from existing control hydrothermal states and does not respond to feedbacks in the EFC-driven run. Option A applies a **per-layer min–max normalization over a defined reference period**; it is not a physically calibrated kinetic parameterization, removes absolute between-layer abundance information, can set a layer's minimum multiplier to zero, and has a range different from the original `t_scalar * w_scalar` multiplier. For the accepted ABBY default product that period is the full 2019–2024 control period. For the PPE2 ensemble, shared min–max bounds are calculated across the declared member population and reference dates independently for each site and layer, then frozen; per-member min–max remains an explicit reproducibility option and is not the production default. Results must be interpreted as retrospective structural sensitivity, not as a prospective or independently calibrated enzyme-kinetics prediction.
 
 **Reusable contract vs. concrete ABBY experiment.** This plan defines two things that must be kept distinct:
 
@@ -75,10 +75,10 @@ The actual Fortran implementation must follow ELM's existing timestep, index, in
 **Coverage vs. execution segment (containment, not equality).** At initialization the reader compares the forcing coverage with the dates required by the **current model execution segment**, obtained from the initialized ELM clock (§2.4). The requirement is **coverage containment**: every model date in the segment must be present in the forcing. The file may contain **additional records before or after** the requested segment. File length and run length need not be equal. For **continuation** runs, coverage need not extend back to the original simulation start — only the current segment must be covered. The implementation must **not** introduce duplicate manual model-start/model-end namelist settings to express the segment; the initialized clock is authoritative.
 
 **Normalization reference period vs. file coverage vs. execution period.** These three windows are distinct and must not be conflated:
-- the **normalization reference period** is the window over which Option A per-layer min–max normalization was computed (provenance of the scalar values; for ABBY, the 2019–2024 control period);
+- the **normalization reference period** is the window over which Option A per-layer min–max normalization was computed (provenance of the scalar values; for the accepted ABBY default product, the 2019–2024 control period; for the PPE2 ensemble, the declared shared-reference dates of the member population, §4.8);
 - the **forcing-file coverage** is the set of dates actually present in the product;
 - the **model execution period** is the segment the current run integrates.
-Normalization provenance is preserved from the source product; it is **not** inferred from an arbitrary export window. Option A normalization, the upstream normalization algorithm, and the supplied scalar values are preserved as-is: no subsetting workflow, no renormalization, and no new normalization option. The validator reports observed per-layer extrema; it does **not** require that every exported layer span the full `[0,1]` range or that values vary over the exported records. Known full-period ABBY extrema may remain **fixture-specific** regression assertions, not general requirements.
+Normalization provenance is preserved from the source product; it is **not** inferred from an arbitrary export window. Option A normalization, the upstream normalization algorithm, and the supplied scalar values are preserved as-is: no subsetting workflow, no renormalization, and no new normalization option in the campaign exporter. The **upstream** session produces the normalized products (including the frozen shared-reference bounds for the ensemble); the campaign exporter **copies those values exactly**. The validator reports observed per-layer extrema; it does **not** require that every exported layer span the full `[0,1]` range or that values vary over the exported records. Known full-period ABBY extrema may remain **fixture-specific** regression assertions, not general requirements. The frozen default ABBY EFC input (`efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc`) remains the single-case ON forcing and is **not** replaced by ensemble products.
 
 **Shared contract.** The exporter, validator, and standalone tests apply the **same** general date and dimension contract (dates/dimensions derived from source data), so a site is supported through data and configuration rather than code specialization.
 
@@ -135,9 +135,10 @@ The reader derives the execution segment's required dates from this clock at ini
 
 ### EFC source
 
-- **EFC model development:** `/pscratch/sd/t/tianyihu/efc-model-refactor`.
+- **EFC model development:** `/pscratch/sd/t/tianyihu/efc-model-refactor` (parallel Track A; lignin-only production capability, two-pass raw prediction, frozen shared-reference normalization, exporter-ready member products).
 - **EFC operational products:** `/pscratch/sd/t/tianyihu/efc-prediction/ABBY/ABBY_ctrlvertsoc/operational/attempt3/`.
 - **Option A source data:** `scalar_comparison/ABBY_ctrlvertsoc_lignin_vs_scalars.nc` beneath that operational directory.
+- **PPE2 source ensemble:** `/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/`. Original member identifiers and existing output conventions are preserved. Parameter design, scrambled Sobol matrix, and per-site case settings live under that root; they are not recreated here.
 
 ### Reusable site preparation (exporter, validator, configuration template)
 
@@ -186,11 +187,11 @@ The validated **production** initialization for the treatment and its matched ba
 
 Startup-from-`finidat` restores only the ELM land state, so it incurs a small, bounded **first-year startup transient** relative to a full continuation (surface soil temperature/moisture spin-up that damps within days and converges thereafter); this is accepted and quantified in the `efc_control` validation. The production workflow therefore does **not** require full coupler/DATM branch-restart staging. The distinction between **startup initialization** (production) and **full branch restart** (exact-continuation validation, §4.1) must remain explicit; the two are not interchangeable for bitwise-continuation claims.
 
-The OLMT `feature/pmcpu-efc` workflow provides the backward-compatible capabilities this depends on: **prepare-without-submission** (`--prepare-only`), **external startup `finidat` initialization** for the transient stage (independent of spinup execution), and the **corrected DATM forcing-year alignment** of §2.4. Preparation must fail safely on unexpected existing paths or build errors. The initial scope is a single site and single transient; parameter-specific ensemble restarts, parallel calibration, and surrogate–MCMC integration are **future work** requiring separate design (a shared 2019 checkpoint does not represent parameter-specific equilibrated spinup states).
+The OLMT `feature/pmcpu-efc` workflow provides the backward-compatible capabilities this depends on: **prepare-without-submission** (`--prepare-only`), **external startup `finidat` initialization** for the transient stage (independent of spinup execution), the **corrected DATM forcing-year alignment** of §2.4, and the **single-case EFC configuration and compact logging** of §4.9. Preparation must fail safely on unexpected existing paths or build errors. A shared 2019 checkpoint does not represent parameter-specific equilibrated spinup states; PPE2 members use **member-specific** control-history restarts and EFC products (§4.8). Surrogate–MCMC integration remains outside this campaign.
 
 ### 4.3 EFC reader, build integration, and case isolation
 
-The EFC module should have an explicit default-OFF enable control and a forcing-file path; configuration may use ELM's native namelist mechanism or a validated standalone namelist according to the source/build constraints. The implementation must preserve the existing three SourceMods files and correctly register any additional Fortran module in the E3SM build system. EFC-enabled cases require an independently compiled executable; neither the original executable nor the frozen control build should be overwritten.
+The EFC module has an explicit default-OFF enable control and a forcing-file path implemented as a **standalone** namelist (`efc_lignin.nml`, Fortran group `efc_lignin_inparm`) staged in the run directory. OLMT generates that sidecar from an explicit configuration section (§4.9); the settings are **not** forwarded as arbitrary native `user_nl_elm` entries. The implementation must preserve the existing three SourceMods files and correctly register any additional Fortran module in the E3SM build system. EFC-enabled cases require an independently compiled executable; neither the original executable nor the frozen control build should be overwritten. Normal configurations without EFC settings remain OFF.
 
 Case, build, run, data, and analysis outputs must occupy distinct campaign-owned directories. In particular, the annual control, branch-restart validation, OLMT-generated baseline, and EFC treatment must not share writable run/build directories. Default-OFF and treatment runs must be reproducibly configured from the same reference 2019 state.
 
@@ -210,7 +211,7 @@ EFC-ON must **not** be attributed by direct comparison against an initialization
 ### 4.5 Repository separation of responsibilities
 
 - **`E3SM_Hu`** — the accepted E3SM/ELM source revision; unchanged unless an explicitly approved build constraint requires otherwise.
-- **`elm-olmt`** (worktree `elm-olmt-efc`, branch `feature/pmcpu-efc`) — model case generation, external startup initialization, DATM forcing alignment, and ensemble infrastructure.
+- **`elm-olmt`** (worktree `elm-olmt-efc`, branch `feature/pmcpu-efc`) — model case generation, external startup initialization, DATM forcing alignment, single-case EFC sidecar generation, compact launch logging, and ensemble infrastructure. Ensemble **external** initialization remains unsupported until the joined ensemble phase (§4.8); normal OLMT parameter/member creation stays authoritative.
 - **`NEON_ctrlvertc_efc`** (this campaign repository) — campaign-specific SourceMods, forcing products, configuration snapshots, scripts, scientific documentation, and validation results.
 
 EFC scientific changes are implemented **through campaign-owned SourceMods** (`SourceMods/control-efc/src.elm/`), keeping `E3SM_Hu` unchanged. Any unavoidable native-build dependency on `E3SM_Hu` must be documented and approved rather than silently introduced.
@@ -228,15 +229,49 @@ The current scope targets the existing **CN/CTC** lignin implementation on **one
 - default-OFF behavior;
 - existing accelerated-spinup code and configuration behavior — **no EFC-plus-spinup rejection is added**. EFC spinup with climatological inputs will be addressed in a later phase.
 
+The PPE2 ensemble application of this same CN/CTC lignin intervention is **in scope as a campaign extension** (§4.8, §6). It does not change the accepted model implementation, the frozen default ABBY forcing, or the single-case OFF/ON scientific references.
+
 Explicitly deferred (out of scope for this contract):
 
 - CENTURY, BeTR, and FATES compatibility work or new decomposition-mode guards;
 - regional/global forcing and spatial mapping;
-- alternative calendars, online Python–Fortran coupling, GPU validation, and ensemble expansion;
+- alternative calendars, online Python–Fortran coupling, and GPU validation;
+- surrogate and MCMC development;
 - missing-value metadata handling, imputation, or related features (existing finite-value and `[0,1]` checks remain);
 - physical-depth comparison against ELM, vertical interpolation/remapping, and alternative-grid validation (§2.2).
 
 This plan does **not** claim support for alternative grids or decomposition models; such support would require a separate, approved scope extension.
+
+### 4.8 PPE2 ensemble EFC architecture
+
+The ensemble extension applies the **same accepted lignin-only model implementation** to the existing NEON PPE2 vertically resolved ensemble. It does not reopen the Fortran reader contract (§2), the production initialization method (§4.2), or the frozen default ABBY Option A file.
+
+**Scientific mapping.** Each PPE2 member uses EFC predicted from **its own control history**. Shared min–max bounds are calculated across the declared member population and reference dates independently for each site and layer, then **frozen**. Per-member min–max remains an explicit reproducibility option; it is not the production default. File coverage, the normalization reference period, and the model execution period remain separate (§2.3). The upstream Track A session generates the normalized member products and the frozen shared-reference metadata; the campaign exporter copies values exactly and does not renormalize.
+
+**Case identity and overrides.** Normal OLMT parameter/member creation remains authoritative. Later EFC overrides add only `member_id`, `finidat`, and `efc_lignin_file`. The shared parameter-design identity is recorded once. Original PPE2 member identifiers and existing output conventions are preserved. Configurations without an EFC section remain OFF.
+
+**Join condition.** Single-case OLMT EFC OFF/ON support and compact logging (§4.9) join with Track A's exporter-ready normalized member products and one frozen normalization reference. The joined phase then: passes exporter shared-reference metadata through and exports production member forcings; joins products and restart inventory by original `member_id`; uses the minimal `member_id` / `finidat` / `efc_lignin_file` mapping; extends OLMT ensemble external initialization while retaining normal parameter-file creation; and stages a small paired OFF/ON ensemble pilot before full production. Full ensemble production and output-format validation follow that pilot. The campaign ends with compatible ELM outputs.
+
+**PPE2 source.** `/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/`. Completed spinup C/N preprocessing is not redone. If a member 2019 ELM restart is not present as a native `finidat`, a native-bridge replay belongs to ensemble preparation; it does not affect the default-case single-site test.
+
+### 4.9 OLMT single-case EFC configuration and compact logging
+
+OLMT is the production generator of isolated single-site historical cases. Cloning an accepted case and writing `efc_lignin.nml` by hand is not a substitute for this interface.
+
+**Configuration.** An explicit `[efc]` section supplies `use_efc_lignin` (boolean) and `efc_lignin_file` (path). These are OLMT inputs that generate the standalone runtime file; they are not native `user_nl_elm` entries. Resolved settings live on the case object. After the actual run directory exists, OLMT stages `<RUNDIR>/efc_lignin.nml` with Fortran group `efc_lignin_inparm`. A durable copy in the case directory is restaged after later `preview_namelists` calls, including those in generated launch scripts.
+
+Required behaviour:
+
+- No `[efc]` section: default OFF; no forcing file is required.
+- Explicit OFF: no EFC NetCDF is required or opened; a stale ON sidecar from an earlier preparation must not remain.
+- Explicit ON: enable setting true and a resolved existing forcing path.
+- Existing initialization without the new options stays intact.
+- Configuration is reusable across sites; site paths and dates belong in the experiment config, not in OLMT code.
+- `srcmods` is the directory that **contains** `src.elm` (for this campaign, `SourceMods/control-efc/`), because OLMT copies that directory's contents into CIME `SourceMods`.
+
+Member manifests and removal of the ensemble external-initialization guard belong to the joined ensemble phase (§4.8), not to this single-case interface.
+
+**Compact logging.** Single-case generated launchers apply the same targeted policy already used for ensemble members: discard executable stdout, filter only the established PIO warning flood (`PIO: WARNING`) from stderr, and write the remainder to `e3sm_error.txt`. Component logs, scientific outputs, and actual model/`srun` failure status are retained. The single-case PID wait and skip-postprocessing-on-failure behaviour are preserved. This is a consistency change, not an ensemble scheduler redesign.
 
 ## 5. Scientific evaluation and durable quality requirements
 
@@ -253,7 +288,7 @@ The campaign's validation strategy is to establish a reference baseline before i
 
 ## 6. High-level workstreams
 
-The campaign is organized into the following logical workstreams, which define **dependencies and scope, not completion status**:
+The campaign is organized into the following logical workstreams, which define **dependencies and scope, not completion status**. Earlier ABBY single-case workstreams remain the scientific foundation. The campaign extension proceeds as parallel tracks that join before ensemble production:
 
 | Workstream | Enduring output or purpose |
 |---|---|
@@ -265,6 +300,13 @@ The campaign is organized into the following logical workstreams, which define *
 | EFC Fortran integration | Implement the opt-in reader and lignin-only decomposition substitution in campaign SourceMods |
 | Regression and pilot tests | Establish EFC-OFF equivalence to `efc_control`, then diagnose short EFC-ON runs |
 | Historical sensitivity analysis | Quantify 2019–2024 EFC effects relative to the paired control |
+| Parallel Track A (efc-model-refactor) | Ensemble handling, lignin-only production capability, two-pass raw prediction followed by frozen shared-reference normalization, independent diagnostics, and exporter-ready member products |
+| Phase 06A | Campaign-plan update (this document) and a focused PPE2 inventory |
+| Phase 06B | OLMT single-case EFC OFF/ON support, compact logging, and default-case reproduction of the accepted ABBY OFF/ON pair |
+| Joined Phase 06C | Exporter shared-reference metadata passthrough and member exports; minimal restart/EFC manifest; OLMT member-specific external initialization; small paired ensemble pilot |
+| Phase 06D | Full EFC ensemble production and output-format validation (compatibility with existing preprocessing) |
+
+The campaign ends with compatible ELM outputs. Surrogate and MCMC development are outside this campaign extension.
 
 Implementation status, approval gates, file-level coding instructions, and next actions are intentionally omitted from this document; consult the phase-specific kickoff and `log/` materials instead.
 
@@ -279,3 +321,4 @@ This history records **campaign-design changes only**, not execution milestones.
 | 0.3 | 2026-11-25 | Refactored the plan into a stable scientific/architecture reference; removed phase status and operational handoff content without changing experiment scope |
 | 0.4 | 2026-11-26 | Adopted the validated campaign architecture: retained the full CIME branch restart as the exact-continuation validation method (§4.1) while making startup-from-`finidat` via OLMT `--prepare-only` the production initialization (§4.2); added the DATM forcing-year alignment contract `yearAlign=yearFirst` for calendar-matched transients with pre-run mapping validation (§2.4); designated the Phase-03B-F4 `ABBY_efc_control_I20TRCNPRDCTCBC` as the operational EFC-OFF reference and required staged EFC-OFF equivalence before EFC-ON attribution (§4.4); documented `E3SM_Hu`/`elm-olmt`/campaign repository separation with EFC via campaign SourceMods (§4.5). Scientific contracts (lignin-only intervention, Option A forcing, ten active layers, daily no-leap forcing, C/N/P accounting, diagnostics) unchanged. |
 | 0.5 | 2026-11-27 | Separated the **reusable single-site EFC implementation contract** from the **concrete ABBY experiment** (§1). Generalized the forcing specification (§2.3) to accept arbitrary supported no-leap daily coverage (including partial years) with dates/records/dimensions derived from the file; removed fixed-year, six-complete-year, 2,190-record, January-1-origin, and zero-first-offset requirements; replaced run-length equality with **coverage containment** against the current model execution segment from the initialized clock, permitting extra records and continuation segments without coverage back to the original start, and without duplicate manual start/end namelist settings. Added the model-clock interpretation contract for startup/continuation/timestep-boundary record selection with tests exercising production clock-to-date logic (§2.5). Reframed soil-layer mapping as file-count = `nlevdecomp` with dims derived from input, ABBY ten layers as the concrete instance (§2.2). Distinguished normalization reference period, file coverage, and execution period; kept Option A and supplied values; dropped downstream "every layer spans [0,1] / must vary" requirements, keeping ABBY extrema as fixture-specific assertions (§2.3). Added reusable site-preparation contract for ABBY/JERC/other via data/config, source vs target case distinction, de-hardcoded identity/paths (§3). Added model scope and deferred work: CN/CTC single-site only, preserve default-OFF and existing spinup behavior with **no EFC-plus-spinup rejection**, defer CENTURY/BeTR/FATES, regional/global, alternative calendars/online/GPU/ensemble, and missing-value handling (§4.7). Documentation-only; lignin-only intervention and accepted architecture (§4.1–4.6) unchanged. |
+| 0.6 | 2026-11-29 | Extended the campaign to a PPE2 ensemble application of the **same** lignin-only intervention, ending at compatible ELM outputs; surrogate/MCMC remain out of scope (§1, §4.7, §6). Documented ensemble scientific mapping: member-specific EFC from own-control history; frozen shared min–max per site/layer with per-member min–max as a reproducibility option; upstream normalization with exact exporter copy; distinct file-coverage / normalization / execution windows; OLMT member creation remains authoritative with later overrides limited to `member_id` / `finidat` / `efc_lignin_file`; original PPE2 IDs preserved; configs without EFC stay OFF (§2.3, §4.8). Added OLMT single-case EFC sidecar contract and compact `e3sm_error.txt` logging (§4.3, §4.9). Replaced the previous “ensemble expansion is deferred” clause with the Track A / 06A–06D sequence and 06C join condition (§6). Frozen default ABBY forcing and accepted single-case architecture (§4.1–4.6) unchanged. |
