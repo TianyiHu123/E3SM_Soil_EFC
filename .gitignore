@@ -23,6 +23,9 @@
 !/configs/
 !/configs/**
 
+!/figures/
+!/figures/**
+
 # EFC test harness sources (small text). Exclude the generated _work/ (binaries,
 # synthetic NetCDF, object/module files) created when the harness runs.
 !/tests/

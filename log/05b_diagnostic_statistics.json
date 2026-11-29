@@ -1,0 +1,252 @@
+{
+  "phase": "05b",
+  "delta_definition": "ON \u2212 OFF",
+  "calendar": "noleap",
+  "validation_acceptance": "PASS",
+  "nlev": 10,
+  "nday": 2190,
+  "zsoi_m": [
+    0.0071006352081894875,
+    0.027924999594688416,
+    0.06225857511162758,
+    0.11886506527662277,
+    0.21219339966773987,
+    0.3660658001899719,
+    0.6197584867477417,
+    1.038027048110962,
+    1.7276352643966675,
+    2.864607095718384
+  ],
+  "annual_flux_response": {
+    "GPP": {
+      "annual_diff_gC_m2": {
+        "2019": 2.466644720388331,
+        "2020": 16.258377729889162,
+        "2021": 23.898979186062434,
+        "2022": 3.9309863328867323,
+        "2023": -1.6907654155204455,
+        "2024": -1.7432776272386263
+      },
+      "cumulative_diff_gC_m2": 43.12094492646759
+    },
+    "ER": {
+      "annual_diff_gC_m2": {
+        "2019": 1.204562718703528,
+        "2020": 8.194897895737085,
+        "2021": 10.243505622202065,
+        "2022": 1.5733261203422444,
+        "2023": -3.9424696275091264,
+        "2024": 1.3216509909398155
+      },
+      "cumulative_diff_gC_m2": 18.59547372041561
+    },
+    "HR": {
+      "annual_diff_gC_m2": {
+        "2019": -0.9579807872796664,
+        "2020": -0.5631862295558676,
+        "2021": 1.3711569691622572,
+        "2022": 0.9682451615390164,
+        "2023": -4.28917086464935,
+        "2024": 2.023387927147269
+      },
+      "cumulative_diff_gC_m2": -1.4475478236363415
+    },
+    "LITR3_HR": {
+      "annual_diff_gC_m2": {
+        "2019": -3.264711440962742,
+        "2020": -1.7897627161175933,
+        "2021": 2.242726691616781,
+        "2022": 0.6682190538754185,
+        "2023": 2.15575595119617,
+        "2024": 0.03071299372265912
+      },
+      "cumulative_diff_gC_m2": 0.04294053333069314
+    },
+    "NEE": {
+      "annual_diff_gC_m2": {
+        "2019": -1.2620817008148038,
+        "2020": -8.0634789466516,
+        "2021": -13.655473308918374,
+        "2022": -2.357662524913991,
+        "2023": -2.2517031856208547,
+        "2024": 3.0649288956184932
+      },
+      "cumulative_diff_gC_m2": -24.52547077130113
+    }
+  },
+  "annual_mean_stock_delta": {
+    "2019": {
+      "LITR3C": 3.9551239013671875,
+      "TOTLITC": 2.240814208984375,
+      "TOTSOMC": -2.029296875,
+      "TOTSOMN": -0.21142578125
+    },
+    "2020": {
+      "LITR3C": 15.894256591796875,
+      "TOTLITC": 11.82196044921875,
+      "TOTSOMC": -8.5830078125,
+      "TOTSOMN": -0.87353515625
+    },
+    "2021": {
+      "LITR3C": 14.557907104492188,
+      "TOTLITC": 13.289886474609375,
+      "TOTSOMC": -6.107421875,
+      "TOTSOMN": -0.6162109375
+    },
+    "2022": {
+      "LITR3C": 11.74786376953125,
+      "TOTLITC": 8.86199951171875,
+      "TOTSOMC": -1.46484375,
+      "TOTSOMN": -0.1693115234375
+    },
+    "2023": {
+      "LITR3C": 7.1141204833984375,
+      "TOTLITC": 9.52099609375,
+      "TOTSOMC": -0.443359375,
+      "TOTSOMN": -0.02685546875
+    },
+    "2024": {
+      "LITR3C": 0.760650634765625,
+      "TOTLITC": 8.63238525390625,
+      "TOTSOMC": 2.73828125,
+      "TOTSOMN": 0.2830810546875
+    }
+  },
+  "endpoint_stock_delta_h1": {
+    "2020-01-01": {
+      "LITR3C": 11.401641845703125,
+      "TOTLITC": 7.815185546875,
+      "TOTSOMC": -6.31640625,
+      "TOTSOMN": -0.6470947265625
+    },
+    "2021-01-01": {
+      "LITR3C": 18.355133056640625,
+      "TOTLITC": 14.045196533203125,
+      "TOTSOMC": -9.013671875,
+      "TOTSOMN": -0.9176025390625
+    },
+    "2022-01-01": {
+      "LITR3C": 11.717010498046875,
+      "TOTLITC": 10.272186279296875,
+      "TOTSOMC": -2.3955078125,
+      "TOTSOMN": -0.2611083984375
+    },
+    "2023-01-01": {
+      "LITR3C": 9.690216064453125,
+      "TOTLITC": 9.311126708984375,
+      "TOTSOMC": -1.2685546875,
+      "TOTSOMN": -0.1201171875
+    },
+    "2024-01-01": {
+      "LITR3C": 2.1173553466796875,
+      "TOTLITC": 11.09185791015625,
+      "TOTSOMC": 0.708984375,
+      "TOTSOMN": 0.114013671875
+    },
+    "2025-01-01": {
+      "LITR3C": 1.9508209228515625,
+      "TOTLITC": 6.0399169921875,
+      "TOTSOMC": 3.505859375,
+      "TOTSOMN": 0.3311767578125
+    }
+  },
+  "endpoint_stock_delta_restart": {
+    "2025-01-01": {
+      "TOTSOMC": 3.5053588999599015,
+      "TOTLITC": 6.039915271269024
+    }
+  },
+  "identified_events": {
+    "tsoi_2022_max_abs": {
+      "variable": "TSOI",
+      "abs": 4.4691162109375,
+      "signed": -4.4691162109375,
+      "begin": "2022-11-06 22:00:00",
+      "end": "2022-11-06 23:00:00",
+      "layer": 0,
+      "layer_1based": 1,
+      "depth_m": 0.0071006352081894875,
+      "on": 273.1499938964844,
+      "off": 277.6191101074219,
+      "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
+      "duration_hours": 2,
+      "duration_begin": "2022-11-06 22:00:00",
+      "duration_end": "2022-11-07 00:00:00",
+      "coincident_with_other": false
+    },
+    "h2osoi_2022_max_abs": {
+      "variable": "H2OSOI",
+      "abs": 0.06536304950714111,
+      "signed": 0.06536304950714111,
+      "begin": "2022-01-07 04:00:00",
+      "end": "2022-01-07 05:00:00",
+      "layer": 3,
+      "layer_1based": 4,
+      "depth_m": 0.11886506527662277,
+      "on": 0.6547110676765442,
+      "off": 0.5893480181694031,
+      "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
+      "duration_hours": 13,
+      "duration_begin": "2022-01-06 17:00:00",
+      "duration_end": "2022-01-07 06:00:00",
+      "coincident_with_other": false
+    }
+  },
+  "same_event": false,
+  "figure_index": {
+    "fig01_efc_vs_tw": "Ten-layer daily EFC lignin scalar vs OFF (and ON) T_SCALAR\u00d7W_SCALAR; Option A values, not renormalized.",
+    "fig02_klitr3_rate": "K_LITR3 ON/OFF and signed difference by active layer (s^-1); rate includes depth and oxygen.",
+    "fig02b_klitr12_feedback": "Daily-mean \u0394K_LITR1 and \u0394K_LITR2 from T/W/O feedback; native formulas retained.",
+    "fig03_carbon_fluxes": "Annual and cumulative duration-integrated \u0394GPP, \u0394ER, \u0394HR, \u0394LITR3_HR, \u0394NEE (g C m^-2). LITR3_HR not stacked with HR.",
+    "fig04_stocks": "LITR3C, TOTLITC, TOTSOMC, TOTSOMN: monthly means, annual means, and true endpoints.",
+    "fig05_hydro_heatmaps": "Daily-mean \u0394TSOI, \u0394H2OSOI, \u0394T_SCALAR, \u0394W_SCALAR, \u0394O_SCALAR with hourly-extremum strips.",
+    "fig05b_hydro_layer_stats": "Per-layer MAD and 95th-percentile |\u0394| by year for TSOI and H2OSOI.",
+    "fig06a_event_tsoi": "Hourly ON/OFF around 2022-11-06 22:00 TSOI maximum (layer 1, 0.71 cm).",
+    "fig06b_event_h2osoi": "Hourly ON/OFF around 2022-01-07 04:00 H2OSOI maximum (layer 4, 11.9 cm)."
+  },
+  "figure_files": {
+    "fig01": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig01_efc_vs_tw.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig01_efc_vs_tw.pdf"
+    ],
+    "fig02": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig02_klitr3_rate.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig02_klitr3_rate.pdf"
+    ],
+    "fig02b": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig02b_klitr12_feedback.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig02b_klitr12_feedback.pdf"
+    ],
+    "fig03": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig03_carbon_fluxes.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig03_carbon_fluxes.pdf"
+    ],
+    "fig04": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig04_stocks.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig04_stocks.pdf"
+    ],
+    "fig05": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig05_hydro_heatmaps.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig05_hydro_heatmaps.pdf"
+    ],
+    "fig05b": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig05b_hydro_layer_stats.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig05b_hydro_layer_stats.pdf"
+    ],
+    "fig06a": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig06a_event_tsoi.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig06a_event_tsoi.pdf"
+    ],
+    "fig06b": [
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig06b_event_h2osoi.png",
+      "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/fig06b_event_h2osoi.pdf"
+    ]
+  },
+  "tables_dir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/figures/05b/tables",
+  "nee_sign": "ELM NEE: negative = net C uptake",
+  "stock_sampling": {
+    "TOTSOMC_TOTLITC": "ELM restart column-0 diagnostics (totsomc, totlitc); instantaneous",
+    "LITR3C_TOTSOMN": "h1 last physical hour ending at the boundary (hourly mean of a slowly varying stock)",
+    "excluded": "unweighted sums of litr3c_vr / cwdc_vr are not used"
+  }
+}
