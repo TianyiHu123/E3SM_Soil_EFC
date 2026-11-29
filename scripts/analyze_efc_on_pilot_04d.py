@@ -45,8 +45,8 @@ def main():
     zsoi=on["zsoi"]; depth=L.depth_factor(zsoi)
     kl3s=L.ksec(L.K_L3); kl1s=L.ksec(L.K_L1); kl2s=L.ksec(L.K_L2)
 
-    on_phys,on_init,init_end=L.physical_records(on)
-    off_phys,_,_=L.physical_records(off)
+    on_phys,on_init,init_end=L.physical_records(on, start_ymd=(2019,1,1))
+    off_phys,_,_=L.physical_records(off, start_ymd=(2019,1,1))
     cov=L.coverage_check(on_phys,(2019,1,1),(2020,1,1),issues,"ON-pilot")
 
     summary={"on_case":ON[1],"off_case":OFF[1],

@@ -44,8 +44,9 @@
   "analysis": {
     "script": "scripts/analyze_efc_historical_05.py (uses scripts/efc_hist_lib.py)",
     "summary_json": "log/05_historical_summary.json",
-    "validation": "PASS: coverage 52560/52560 physical hours, 2190 EFC records, no Feb29, all month/year transitions; first-year EXACT vs pilot (max_abs_diff=0); rate application 525600 layer-hour checks max resid 7.4e-15 1/s (tol 1.6e-12) 0 missing dates 288 zero-EFC; non-lignin K_LITR1/2 native within tol",
-    "response_signed": "cumulative ON-OFF gC/m2: GPP +43.1, ER +18.6, HR -1.45, NEE -24.5, LITR3_HR +0.04; h0 endpoint stocks ON-OFF LITR3C peaks +15.9 (2021) -> +0.76 (2025), TOTLITC +8.6 (2025), TOTSOMC -8.6 (2021) -> +2.7 (2025), TOTSOMN +0.28 (2025); oxygen affected 0.23% layer-hours; TSOI year-mean -0.002..-0.020 K (peak 2021, relaxing); H2OSOI ~1e-4"
+    "validation": "PASS: complete (begin,end,1-h) coverage 52560/52560 ON and OFF, matching keys, required fields present; 2190 EFC records, no Feb29, all month/year transitions; first-year exact numerical equality vs pilot (8760 intervals x 17 vars = 148920 comparisons, max_abs_diff=0); rate application 525600 layer-hour checks max resid 7.4e-15 1/s (tol 1.6e-12) 0 missing dates 288 zero-EFC; non-lignin K_LITR1/2 native within tol",
+    "response_signed": "cumulative ON-OFF gC/m2: GPP +43.1, ER +18.6, HR -1.45, NEE -24.5, LITR3_HR +0.04. Annual-mean (h0) stocks 2024: LITR3C +0.76, TOTLITC +8.63, TOTSOMC +2.74, TOTSOMN +0.28. Endpoints 2025-01-01 (h1 last hour / restart col0): LITR3C +1.95, TOTLITC +6.04, TOTSOMC +3.51, TOTSOMN +0.33; LITR3C endpoint peak +18.36 at 2021-01-01. TSOI MAD 0.001-0.022 K; 2022 max |dTSOI| 4.469 K on 2022-11-06 22:00 layer 1 (not coincident with) 2022 max |dH2OSOI| 0.065 on 2022-01-07 04:00 layer 4; oxygen 0.23% layer-hours",
+    "phase_05b": "analysis-label corrections and diagnostic figures; no model rerun"
   },
   "deferrals_unchanged": "upstream source-layer labels (efc-model-refactor), physical-depth matching/remapping, Fortran parser hardening, missing-value handling, PPE/sites/spinup/online/GPU/ensembles/retraining"
 }

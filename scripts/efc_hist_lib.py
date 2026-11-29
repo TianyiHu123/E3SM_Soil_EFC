@@ -1,29 +1,34 @@
 #!/usr/bin/env python3
-"""Shared EFC analysis helpers (Phase 04D closeout + Phase 05 historical).
+"""Shared EFC analysis helpers (Phase 04D closeout + Phase 05 / 05b).
 
 Robust ELM history reading keyed by FULL decoded interval bounds (incl. seconds,
 noleap calendar) across ALL files for a stream, with explicit identification of
-the initialization-boundary record, duplicate/gap detection, and the daily/layer
-lignin-rate reconstruction. Used so coverage and rate-validation logic is not
-duplicated or truncated per year.
+the initialization-boundary record from the configured start time, duplicate/gap
+detection, complete (begin, end, duration) hourly coverage, and the daily/layer
+lignin-rate reconstruction.
 """
 from __future__ import annotations
+import datetime as dt
 import glob, os
 import numpy as np, cftime
 from netCDF4 import Dataset
 
 FILL = 1.0e36
 NLEV = 10
+DT = 3600.0                    # s (ATM_NCPL=24)
+CAL = "noleap"
 
 # effective decomposition parameters (clm_params_c211124.nc) + config
 K_L1 = 1.20397280432594
 K_L2 = 0.0725706928348355
 K_L3 = 0.0140989243795016
 DECOMP_DEPTH_EFOLDING = 0.33   # m
-DT = 3600.0                    # s (ATM_NCPL=24)
 
 LAYER_VARS  = {"K_LITR1","K_LITR2","K_LITR3","T_SCALAR","W_SCALAR","O_SCALAR","TSOI","H2OSOI"}
-COLUMN_VARS = {"LITR3C","LITR3_HR","HR","TOTSOMC","TOTSOMN","GPP","NPP","NEE","ER"}
+COLUMN_VARS = {"LITR3C","LITR3_HR","HR","TOTSOMC","TOTSOMN","TOTLITC","GPP","NPP","NEE","ER"}
+
+# Single-site vegetated column in these ELM restarts (remaining columns unused).
+RESTART_ACTIVE_COL = 0
 
 
 def ksec(k_cn):
@@ -39,8 +44,52 @@ def _decode_bounds(ds):
     return beg, end, c
 
 
-def ikey(dt):
-    return (dt.year,dt.month,dt.day,dt.hour,dt.minute,dt.second)
+def ikey(d):
+    return (d.year,d.month,d.day,d.hour,d.minute,d.second)
+
+
+def cf_dt(ymd, hour=0, calendar=CAL):
+    y,m,d = ymd
+    return cftime.datetime(y,m,d,hour,0,0,calendar=calendar)
+
+
+def interval_duration_s(rec):
+    return float((rec["end"] - rec["begin"]).total_seconds())
+
+
+def physical_year(begin, end):
+    """Assign an interval to the physical year of its begin bound (noleap).
+
+    The final historical hour 2024-12-31 23:00 → 2025-01-01 00:00 is year 2024.
+    """
+    return begin.year
+
+
+def averaging_year(begin, end, start_ymd, calendar=CAL):
+    """Physical year of an annual-mean history record, or None if init output.
+
+    Initialization output ends at the configured start instant. An annual-mean
+    record spanning Y-01-01 → (Y+1)-01-01 is labeled year Y (the year averaged),
+    not the upper bound (Y+1)-01-01.
+    """
+    start = cf_dt(start_ymd, calendar=calendar)
+    if ikey(end) == ikey(start):
+        return None
+    return begin.year
+
+
+def expected_hourly_keys(start_ymd, stop_ymd, calendar=CAL):
+    """Complete physical (begin, end) hourly schedule, start inclusive as first
+    interval begin, stop exclusive as last interval end. noleap."""
+    t0 = cf_dt(start_ymd, calendar=calendar)
+    t1 = cf_dt(stop_ymd, calendar=calendar)
+    keys = []
+    cur = t0
+    while cur < t1:
+        nxt = cur + dt.timedelta(hours=1)
+        keys.append((ikey(cur), ikey(nxt)))
+        cur = nxt
+    return keys
 
 
 def load_stream(run, case, stream, want_vars, issues, tag):
@@ -48,6 +97,8 @@ def load_stream(run, case, stream, want_vars, issues, tag):
 
     records[key] = {"begin":dt,"end":dt,"vars":{v: array(10,) or scalar}}
     Also returns calendar, dims, levgrnd/levdcmp, and flags duplicates.
+    Duplicate/conflicting intervals are recorded in `issues` and skipped after
+    the first occurrence (the first value is kept).
     """
     files = sorted(glob.glob(os.path.join(run, f"{case}.elm.{stream}.*.nc")))
     if not files:
@@ -79,51 +130,127 @@ def load_stream(run, case, stream, want_vars, issues, tag):
         d.close()
     if dups:
         issues.append(f"{tag}:{stream} {len(dups)} duplicate interval(s) e.g. {dups[0]}")
-    return {"files":files, "recs":recs, "calendar":cal, "dims":dims, "zsoi":zsoi}
+    return {"files":files, "recs":recs, "calendar":cal, "dims":dims, "zsoi":zsoi,
+            "n_duplicate_intervals": len(dups)}
 
 
-def physical_records(stream_obj):
-    """Split records into physical intervals and the init-boundary record(s).
+def physical_records(stream_obj, start_ymd=None, calendar=CAL):
+    """Split records into physical intervals and initialization-boundary output.
 
-    The init-boundary record is the one whose END equals the minimum END instant
-    (the model's first history write, interval ending at the run start)."""
+    When `start_ymd` is given, initialization output is the record whose END
+    equals the configured start instant. Otherwise (legacy) the earliest END
+    instant is treated as the init boundary.
+    """
     recs = stream_obj["recs"]
-    ends = sorted({k[1] for k in recs})
-    init_end = ends[0]
+    if start_ymd is not None:
+        init_end = ikey(cf_dt(start_ymd, calendar=calendar))
+    else:
+        ends = sorted({k[1] for k in recs})
+        init_end = ends[0]
     phys = {k:v for k,v in recs.items() if k[1] != init_end}
     init = {k:v for k,v in recs.items() if k[1] == init_end}
     return phys, init, init_end
 
 
-def coverage_check(phys, start_ymd, stop_ymd, issues, tag):
-    """Verify the physical hourly schedule: contiguous 1-h intervals from start
-    (exclusive of the init record, i.e. first physical end = start+1h) to stop.
-    noleap. Returns the expected count and reports gaps/duplicates/missing."""
-    # expected physical interval END instants: start+1h .. stop (inclusive), hourly
-    sy,sm,sd = start_ymd; ey,em,ed = stop_ymd
-    cal = "noleap"
-    t0 = cftime.datetime(sy,sm,sd,0,0,0,calendar=cal)
-    t1 = cftime.datetime(ey,em,ed,0,0,0,calendar=cal)
-    hours = int(round((t1 - t0).total_seconds()/3600.0))
-    expected_ends = set()
-    cur = t0
-    for _ in range(hours):
-        cur = cur + __import__("datetime").timedelta(hours=1) if not hasattr(cur,"calendar") else cur
-        # cftime supports + timedelta
-        break
-    # build with cftime arithmetic
-    import datetime as _dt
-    ends=set(); e=t0
-    for _ in range(hours):
-        e = e + _dt.timedelta(hours=1)
-        ends.add(ikey(e))
-    got_ends = {k[1] for k in phys}
-    missing = sorted(ends - got_ends); extra = sorted(got_ends - ends)
-    if missing: issues.append(f"{tag} coverage MISSING {len(missing)} hourly intervals e.g. {missing[0]}")
-    if extra:   issues.append(f"{tag} coverage EXTRA {len(extra)} intervals e.g. {extra[0]}")
-    return {"expected_physical_hours":hours,"got_physical":len(phys),
-            "n_missing":len(missing),"n_extra":len(extra),
-            "complete": (len(missing)==0 and len(extra)==0)}
+def coverage_check(phys, start_ymd, stop_ymd, issues, tag, dt_s=DT):
+    """Require the complete expected (begin, end) hourly schedule and duration.
+
+    Physical intervals must match the noleap hourly keys from start to stop and
+    each retained record must have duration `dt_s` seconds.
+    """
+    expected = expected_hourly_keys(start_ymd, stop_ymd)
+    exp_set = set(expected)
+    got = set(phys)
+    missing = sorted(exp_set - got)
+    extra = sorted(got - exp_set)
+    bad_dur = []
+    for k, rec in phys.items():
+        dur = interval_duration_s(rec)
+        if abs(dur - dt_s) > 1e-6:
+            bad_dur.append((k, dur))
+    if missing:
+        issues.append(f"{tag} coverage MISSING {len(missing)} hourly intervals e.g. {missing[0]}")
+    if extra:
+        issues.append(f"{tag} coverage EXTRA {len(extra)} intervals e.g. {extra[0]}")
+    if bad_dur:
+        issues.append(f"{tag} coverage BAD_DURATION {len(bad_dur)} intervals e.g. {bad_dur[0]}")
+    complete = (len(missing)==0 and len(extra)==0 and len(bad_dur)==0)
+    return {"expected_physical_hours": len(expected),
+            "got_physical": len(phys),
+            "n_missing": len(missing),
+            "n_extra": len(extra),
+            "n_bad_duration": len(bad_dur),
+            "complete": complete}
+
+
+def matched_coverage(phys_a, phys_b, issues, tag="ON/OFF"):
+    """Require identical physical (begin, end) keys for the compared runs."""
+    only_a = sorted(set(phys_a) - set(phys_b))
+    only_b = sorted(set(phys_b) - set(phys_a))
+    if only_a:
+        issues.append(f"{tag} only in first run: {len(only_a)} e.g. {only_a[0]}")
+    if only_b:
+        issues.append(f"{tag} only in second run: {len(only_b)} e.g. {only_b[0]}")
+    return {"n_shared": len(set(phys_a) & set(phys_b)),
+            "n_only_first": len(only_a), "n_only_second": len(only_b),
+            "complete": not only_a and not only_b}
+
+
+def missing_required_vars(phys, want_vars, issues, tag):
+    """Fail if any physical record lacks a required scientific variable."""
+    missing = {}
+    for k, rec in phys.items():
+        for v in want_vars:
+            if v not in rec["vars"]:
+                missing.setdefault(v, 0)
+                missing[v] += 1
+    if missing:
+        issues.append(f"{tag} missing required fields: {missing}")
+    return missing
+
+
+def exact_array_compare(phys_a, phys_b, keys, want_vars, issues, tag):
+    """Exact numerical equality of compared arrays over required keys/fields.
+
+    Missing keys or missing required fields fail (do not silently skip).
+    Returns comparison counts plus max abs diff / n_diff.
+    """
+    n_intervals = 0
+    n_field_comparisons = 0
+    n_diff = 0
+    maxd = 0.0
+    missing_keys = []
+    missing_fields = 0
+    for k in keys:
+        if k not in phys_a or k not in phys_b:
+            missing_keys.append(k)
+            continue
+        n_intervals += 1
+        va, vb = phys_a[k]["vars"], phys_b[k]["vars"]
+        for v in want_vars:
+            a, b = va.get(v), vb.get(v)
+            if a is None or b is None:
+                missing_fields += 1
+                continue
+            d = np.abs(np.atleast_1d(a) - np.atleast_1d(b))
+            maxd = max(maxd, float(d.max()) if d.size else 0.0)
+            n_diff += int((d != 0).sum())
+            n_field_comparisons += 1
+    if missing_keys:
+        issues.append(f"{tag} missing {len(missing_keys)} required comparison intervals e.g. {missing_keys[0]}")
+    if missing_fields:
+        issues.append(f"{tag} missing {missing_fields} required field values in comparison")
+    return {"n_intervals_compared": n_intervals,
+            "n_expected_intervals": len(keys),
+            "n_variables": len(want_vars),
+            "n_field_comparisons": n_field_comparisons,
+            "n_missing_intervals": len(missing_keys),
+            "n_missing_fields": missing_fields,
+            "n_diff": n_diff,
+            "max_abs_diff": maxd,
+            "exact": (n_diff == 0 and not missing_keys and missing_fields == 0
+                      and n_intervals == len(keys)
+                      and n_field_comparisons == len(keys) * len(want_vars))}
 
 
 def load_forcing(path):
@@ -136,3 +263,72 @@ def load_forcing(path):
 
 def depth_factor(zsoi):
     return np.exp(-np.asarray(zsoi)[:NLEV] / DECOMP_DEPTH_EFOLDING)
+
+
+def restart_column_value(path, var, col=RESTART_ACTIVE_COL, fill=FILL):
+    """Scalar column diagnostic from an ELM restart (active column only).
+
+    Does not sum vertically resolved (`*_vr`) arrays.
+    """
+    if not os.path.isfile(path):
+        return None
+    d = Dataset(path)
+    if var not in d.variables:
+        d.close(); return None
+    x = np.asarray(d.variables[var][:], float)
+    d.close()
+    if x.ndim == 0:
+        val = float(x)
+    elif x.ndim == 1:
+        val = float(x[col])
+    else:
+        raise ValueError(f"{var} in {path} has ndim={x.ndim}; column diagnostics must be 0- or 1-D")
+    if not np.isfinite(val) or abs(val) >= 0.9 * fill:
+        return None
+    return val
+
+
+def locate_max_abs_diff(on_phys, off_phys, var, zsoi, year=None):
+    """Independent location of the maximum |ON−OFF| for one field."""
+    best = None
+    for k, rec in on_phys.items():
+        if k not in off_phys:
+            continue
+        if year is not None and physical_year(rec["begin"], rec["end"]) != year:
+            continue
+        a = np.atleast_1d(rec["vars"][var])
+        b = np.atleast_1d(off_phys[k]["vars"][var])
+        d = a - b
+        j = int(np.argmax(np.abs(d)))
+        mag = float(np.abs(d[j]))
+        if best is None or mag > best["abs"]:
+            best = {"abs": mag, "signed": float(d[j]),
+                    "begin": rec["begin"], "end": rec["end"],
+                    "key": k, "layer": j, "layer_1based": j + 1,
+                    "depth_m": float(np.asarray(zsoi)[j]),
+                    "on": float(a[j]), "off": float(b[j])}
+    return best
+
+
+def event_hours_at_layer(on_phys, off_phys, var, layer, peak_key, peak_abs,
+                         frac=0.10):
+    """Contiguous hours at `layer` with |Δ| ≥ frac × peak |Δ|, containing peak.
+
+    Descriptive duration only; not an acceptance criterion.
+    """
+    recs = sorted(on_phys, key=lambda k: k[1])
+    if peak_key not in recs:
+        return []
+    ip = recs.index(peak_key)
+    def mag(k):
+        if k not in off_phys:
+            return 0.0
+        return abs(float(np.atleast_1d(on_phys[k]["vars"][var])[layer]
+                         - np.atleast_1d(off_phys[k]["vars"][var])[layer]))
+    lo = ip
+    while lo > 0 and mag(recs[lo - 1]) >= frac * peak_abs:
+        lo -= 1
+    hi = ip
+    while hi + 1 < len(recs) and mag(recs[hi + 1]) >= frac * peak_abs:
+        hi += 1
+    return recs[lo:hi + 1]
