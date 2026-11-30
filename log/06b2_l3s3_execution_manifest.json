@@ -1,0 +1,91 @@
+{
+  "phase": "06B2",
+  "title": "LITR3+SOIL3 EFC transient experiment (ABBY 2019-2024)",
+  "host": "login26.perlmutter.nersc.gov",
+  "scheduler": "Slurm pm-cpu",
+  "python": "/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/bin/python",
+  "revisions": {
+    "campaign_plan_v0.7": "3acc580a012ddaf200960ee4e2b07a5c3015be66",
+    "campaign_srcmods_configs": "f06ec9de5a02899f9b4f236cbac3f79113d16af4",
+    "olmt": "d25b76ae2610c88fb95118ab1ac8b4dec7ccce5b",
+    "e3sm": "c5c57db25b68d8bc87e28f1ff60e6e849939af67"
+  },
+  "commands": [
+    "sbatch scripts/prepare_abby_efc_l3s3_off_06b2.slurm  # job 62282972, qos=regular_1 after shared Priority wait",
+    "sbatch scripts/run_abby_efc_l3s3_off_06b2.slurm      # job 62283934",
+    "sbatch scripts/prepare_abby_efc_l3s3_on_06b2.slurm   # job 62283935",
+    "sbatch scripts/validate_abby_efc_l3s3_06b2.slurm off # job 62284659",
+    "sbatch scripts/run_abby_efc_l3s3_on_06b2.slurm       # job 62284746 after OFF PASS",
+    "sbatch scripts/analyze_abby_efc_l3s3_06b2.slurm      # job 62284927"
+  ],
+  "jobs": {
+    "off_prepare_build": {
+      "jobid": 62282972, "qos": "regular_1", "state": "COMPLETED",
+      "elapsed": "00:18:07",
+      "note": "Empty exeroot; OLMT compiled isolated bld. First shared submit 62282403 cancelled (Priority)."
+    },
+    "off_run": {
+      "jobid": 62283934, "qos": "shared", "state": "COMPLETED",
+      "elapsed": "00:04:07", "e3sm_elapsed": "00:02:43", "exit": "0:0"
+    },
+    "on_prepare": {
+      "jobid": 62283935, "qos": "shared", "state": "COMPLETED",
+      "elapsed": "00:03:02", "note": "reused isolated OFF bld; no compile"
+    },
+    "off_validate": {
+      "jobid": 62284659, "qos": "shared", "state": "COMPLETED",
+      "elapsed": "00:00:52", "verdict": "PASS"
+    },
+    "on_run": {
+      "jobid": 62284746, "qos": "shared", "state": "COMPLETED",
+      "elapsed": "00:04:11", "e3sm_elapsed": "00:02:50", "exit": "0:0"
+    },
+    "diagnostics": {
+      "jobid": 62284927, "qos": "shared", "state": "COMPLETED",
+      "elapsed": "00:03:18"
+    }
+  },
+  "identities": {
+    "exe_l3s3_sha256": "e163e451fa73f010fc6667a42bac296ba0ae5aed24c995dfa15264f86b5391bb",
+    "exe_l3s3_path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/bld/e3sm.exe",
+    "exe_l3only_sha256": "0d4fad5a030be808790e8c8544c947f7a8d5de3e3632265f2c9f3ae540595f0d",
+    "exe_l3s3_is_l3only": false,
+    "decomp_l3s3_sha256": "9ef66d5c7f1d0c20668f24dc87760c1a371ffbd0fb5131d12c20924a2e30a0dc",
+    "decomp_l3only_sha256": "ec094a5c46ec278ecefa87d5cb7a5e2078a74e1b6859eb612622a84b0a86c13e",
+    "finidat_sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+    "efc_forcing_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+    "toolchain": {
+      "compiler": "intel", "mpilib": "mpich", "mach": "pm-cpu",
+      "ftn": "/opt/cray/pe/craype/2.7.35/bin/ftn",
+      "flags": "-O2 -debug minimal -fp-model source -fp-model=consistent CPRINTEL",
+      "mkl": "/opt/intel/oneapi/mkl/2025.3"
+    }
+  },
+  "launchers": {
+    "off": "scripts/run_abby_efc_l3s3_off_06b2.slurm",
+    "on": "scripts/run_abby_efc_l3s3_on_06b2.slurm",
+    "off_exe_line": "srun -n 1 -c 1 .../efc_l3s3_off_06b2/.../bld/e3sm.exe",
+    "on_exe_line": "srun -n 1 -c 1 .../efc_l3s3_off_06b2/.../bld/e3sm.exe",
+    "logging": "stdout discarded; stderr PIO: WARNING filtered to e3sm_error.txt"
+  },
+  "effective": {
+    "compset": "I20TRCNPRDCTCBC",
+    "RUN_TYPE": "startup",
+    "CONTINUE_RUN": "FALSE",
+    "RUN_STARTDATE": "2019-01-01",
+    "STOP_OPTION": "nyears",
+    "STOP_N": 6,
+    "REST_N": 1,
+    "RESUBMIT": 0,
+    "ATM_NCPL": 24,
+    "dtime_s": 3600,
+    "calendar": "noleap",
+    "DATM_CLM1PT": "yearAlign=2018 yearFirst=2018 yearLast=2024",
+    "use_vertsoilc": true,
+    "use_nofire": true,
+    "spinup_state": 0,
+    "hist_nhtfrq": "-8760,-1",
+    "hist_mfilt": "1,8760"
+  },
+  "not_started": ["ensemble", "surrogate", "MCMC", "AD_spinup", "final_spinup", "Phase_06C"]
+}

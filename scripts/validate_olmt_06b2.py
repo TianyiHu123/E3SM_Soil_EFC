@@ -207,6 +207,8 @@ def pair_compare(new_run, new_case, ref_run, ref_case, issues):
 
 def parse_elm_in(rundir):
     p = Path(rundir) / "elm_in"
+    if not p.is_file():
+        p = Path(rundir) / "lnd_in"
     text = p.read_text() if p.is_file() else ""
     keys = ["dtime", "decomp_depth_efolding", "use_vertsoilc", "use_nofire",
             "hist_fincl1", "hist_fincl2", "hist_nhtfrq", "hist_mfilt",
