@@ -22,7 +22,13 @@ CAL = "noleap"
 K_L1 = 1.20397280432594
 K_L2 = 0.0725706928348355
 K_L3 = 0.0140989243795016
+# k_s3 from the same clm_params_c211124.nc file as K_L*; verified by
+# read_cn_decomp_params. Do not use as a substitute for k_l3.
+K_S3 = 0.0014009809156281
 DECOMP_DEPTH_EFOLDING = 0.33   # m
+DEFAULT_PARAMFILE = (
+    "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc"
+)
 
 LAYER_VARS  = {"K_LITR1","K_LITR2","K_LITR3","T_SCALAR","W_SCALAR","O_SCALAR","TSOI","H2OSOI"}
 COLUMN_VARS = {"LITR3C","LITR3_HR","HR","TOTSOMC","TOTSOMN","TOTLITC","GPP","NPP","NEE","ER"}
@@ -31,9 +37,37 @@ COLUMN_VARS = {"LITR3C","LITR3_HR","HR","TOTSOMC","TOTSOMN","TOTLITC","GPP","NPP
 RESTART_ACTIVE_COL = 0
 
 
-def ksec(k_cn):
+def ksec(k_cn, dt_s=DT):
     """Per-second base-rate factor exactly as the model computes it."""
-    return (1.0 - np.exp(-k_cn * DT / 86400.0)) / DT
+    return (1.0 - np.exp(-k_cn * dt_s / 86400.0)) / dt_s
+
+
+def read_cn_decomp_params(path=None):
+    """Read CN/CTC base rates from the effective parameter NetCDF."""
+    path = path or DEFAULT_PARAMFILE
+    d = Dataset(path)
+    out = {}
+    for name in ("k_l1", "k_l2", "k_l3", "k_s1", "k_s2", "k_s3", "k_s4"):
+        if name not in d.variables:
+            raise KeyError(f"{name} missing from {path}")
+        out[name] = float(np.asarray(d.variables[name][:]).ravel()[0])
+    d.close()
+    return out
+
+
+def verify_hist_lib_k_params(path=None, rtol=1.0e-12):
+    """Confirm library constants match the effective parameter file."""
+    p = read_cn_decomp_params(path)
+    checks = {
+        "k_l1": (K_L1, p["k_l1"]),
+        "k_l2": (K_L2, p["k_l2"]),
+        "k_l3": (K_L3, p["k_l3"]),
+        "k_s3": (K_S3, p["k_s3"]),
+    }
+    mismatch = {k: v for k, v in checks.items()
+                if abs(v[0] - v[1]) > rtol * max(1.0, abs(v[1]))}
+    return {"path": path or DEFAULT_PARAMFILE, "params": p,
+            "ok": not mismatch, "mismatch": mismatch}
 
 
 def _decode_bounds(ds):

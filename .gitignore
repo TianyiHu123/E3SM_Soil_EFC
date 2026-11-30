@@ -39,6 +39,8 @@
 !/SourceMods/control-baseline/**
 !/SourceMods/control-efc/
 !/SourceMods/control-efc/**
+!/SourceMods/control-efc-l3s3/
+!/SourceMods/control-efc-l3s3/**
 
 # Small, validated EFC forcing product (the only NetCDF we track here).
 !/efc-prediction/
