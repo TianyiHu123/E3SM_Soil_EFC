@@ -4,7 +4,7 @@
 **Initial site / reference case:** NEON ABBY / `ABBY_ctrlvertsoc`  
 **Computing platform:** NERSC Perlmutter CPU  
 **Campaign root:** `/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc`  
-**Document version:** 0.6 · 2026-11-29
+**Document version:** 0.7 · 2026-11-30
 
 > **Purpose and governance.** This document defines the campaign's scientific objectives, numerical contract, architectural decisions, reference assets, and enduring validation requirements. It is **not** a progress tracker, execution handoff, or authorization record. Detailed procedures, phase-specific acceptance checklists, job IDs, validation results, unresolved incidents, and implementation status belong in the corresponding `log/` reports and standalone Codex kickoff prompts. Revise this plan only when the scientific scope or a consequential campaign-level design decision changes.
 
@@ -17,9 +17,10 @@ The initial experiment is a controlled, **offline, one-way structural sensitivit
 - **Reference:** ABBY `I20TRCNPRDCTCBC`, with CNP nutrients, RD nutrient competition, CTC soil decomposition, and vertically resolved soil carbon (`use_vertsoilc=.true.`).
 - **Control:** a scientifically equivalent historical simulation covering **2018-01-01 through 2024-12-31**, retaining full-component restart checkpoints at annual boundaries. The 2019-01-01 control state supplies the common initial condition for the treatment.
 - **Treatment:** **2019-01-01 through 2024-12-31**, driven by fixed daily EFC-lignin predictions for ten active decomposition layers.
-- **Intervention:** replace only the temperature–moisture multiplier of the lignin litter decomposition rate (`k_l3`, `i_litr3`); preserve all other pool kinetics, depth and oxygen factors, nutrient limitations, transfers, and bookkeeping.
+- **Intervention (accepted LITR3-only profile):** replace only the temperature–moisture multiplier of the lignin litter decomposition rate (`k_l3`, `i_litr3`); preserve all other pool kinetics, depth and oxygen factors, nutrient limitations, transfers, and bookkeeping.
+- **Additional sensitivity (LITR3+SOIL3 profile):** the same prescribed EFC scalar also replaces the temperature–moisture multiplier of the soil-3 decomposition rate (`k_s3`, `i_soil3`), using that pool's independent native base rate. This is a separate named experiment with its own SourceMods and executable (§2.1, §4.10). The ensemble implementation choice remains pending review of that experiment.
 - **Controlled factors:** retain the reference parameter, forcing, surface, domain, CO₂, and relevant initialization configurations unless a difference is explicitly part of a documented experiment.
-- **Scope boundary:** the initial ABBY experiment remains a single-site, single-case, offline one-way sensitivity test. No EFC retraining, online Python–Fortran exchange, additional-site generalization, or surrogate–MCMC calibration is part of that initial experiment. The campaign **extension** described in §4.8 and §6 applies the same lignin-only intervention to the existing NEON PPE2 ensemble, ending when the campaign produces **compatible ELM outputs**. Surrogate and MCMC development remain outside this campaign.
+- **Scope boundary:** the initial ABBY experiment remains a single-site, single-case, offline one-way sensitivity test. No EFC retraining, online Python–Fortran exchange, additional-site generalization, or surrogate–MCMC calibration is part of that initial experiment. The campaign **extension** described in §4.8 and §6 applies a reviewed CN/CTC EFC profile to the existing NEON PPE2 ensemble, ending when the campaign produces **compatible ELM outputs**. Surrogate and MCMC development remain outside this campaign.
 
 **Interpretation limits.** The prescribed EFC series is inferred from existing control hydrothermal states and does not respond to feedbacks in the EFC-driven run. Option A applies a **per-layer min–max normalization over a defined reference period**; it is not a physically calibrated kinetic parameterization, removes absolute between-layer abundance information, can set a layer's minimum multiplier to zero, and has a range different from the original `t_scalar * w_scalar` multiplier. For the accepted ABBY default product that period is the full 2019–2024 control period. For the PPE2 ensemble, shared min–max bounds are calculated across the declared member population and reference dates independently for each site and layer, then frozen; per-member min–max remains an explicit reproducibility option and is not the production default. Results must be interpreted as retrospective structural sensitivity, not as a prospective or independently calibrated enzyme-kinetics prediction.
 
@@ -34,19 +35,33 @@ ABBY's dates, ten active layers, and control-case names remain valid **reference
 
 ### 2.1 Decomposition-rate intervention
 
-In the ELM vertically resolved decomposition pathway, the conceptual change is restricted to the lignin litter rate:
+Two named **profiles** share the same reader, forcing file, clock/date matching, and default-OFF namelist. They differ only in which pool rates replace `t_scalar*w_scalar` with the prescribed EFC scalar. Each profile has a distinct campaign SourceMods tree and must be compiled to a distinct executable. The control (EFC OFF) arithmetic of a profile is identical to native CN/CTC for every pool that profile can modify.
+
+**LITR3-only (accepted).** The original experiment replaces only the lignin litter rate:
 
 ```fortran
 ! Reference (schematic; actual source controls rate conversion)
 decomp_k(c,j,i_litr3) = k_l3 * t_scalar(c,j) * w_scalar(c,j) &
                          * depth_scalar(c,j) * o_scalar(c,j) / dt
 
-! EFC treatment when explicitly enabled
+! EFC treatment when explicitly enabled (LITR3-only profile)
 decomp_k(c,j,i_litr3) = k_l3 * efc_lignin_scalar(c,j) &
                          * depth_scalar(c,j) * o_scalar(c,j) / dt
 ```
 
-The actual Fortran implementation must follow ELM's existing timestep, index, initialization, and transition conventions; this schematic is not a drop-in code patch. The control formula remains the **default (EFC OFF)**, including any other `t_scalar` and `w_scalar` diagnostic calculations. Do not alter non-lignin decomposition rates, the non-vertical branch, or C/N/P and mass-conservation pathways.
+**LITR3+SOIL3 (additional sensitivity).** The same scalar and the same depth, oxygen, and timestep conversion are applied to both `i_litr3` and `i_soil3`, each with its **independent native base rate** (`k_l3` and `k_s3`). Transfer fractions and C/N/P accounting are unchanged. `is_lignin(i_soil3)` remains `.false.`; EFC is not multiplied by native `t_scalar*w_scalar`.
+
+```fortran
+! EFC treatment when explicitly enabled (LITR3+SOIL3 profile)
+decomp_k(c,j,i_litr3) = k_l3 * efc_lignin_scalar(c,j) &
+                         * depth_scalar(c,j) * o_scalar(c,j) / dt
+decomp_k(c,j,i_soil3) = k_s3 * efc_lignin_scalar(c,j) &
+                         * depth_scalar(c,j) * o_scalar(c,j) / dt
+```
+
+**Whole-SOIL3 interpretation.** SOIL3 receives carbon from both LITR3 and SOIL2 and transfers to SOIL4. The dual-pool intervention regulates turnover of the **entire** SOIL3 pool. It does not distinguish lignin-derived carbon from other carbon within SOIL3. Scientific contrasts for this experiment are (1) dual-pool ON minus matched dual-pool OFF and (2) dual-pool ON minus the accepted LITR3-only ON.
+
+The actual Fortran implementation must follow ELM's existing timestep, index, initialization, and transition conventions; these schematics are not drop-in code patches. The control formula remains the **default (EFC OFF)** for both profiles, including any other `t_scalar` and `w_scalar` diagnostic calculations. Do not alter pools outside a profile's named targets, the non-vertical branch, or C/N/P and mass-conservation pathways. Which profile is used for the PPE2 ensemble remains a review decision after the dual-pool experiment.
 
 ### 2.2 Soil-layer mapping
 
@@ -157,7 +172,8 @@ The exporter, validator, and a generic configuration template must support ABBY,
 - **Accepted EFC-OFF operational control (`efc_control`):** `case/ABBY/efc_control/ABBY_efc_control_I20TRCNPRDCTCBC` (run `ABBY/efc_control/ABBY_efc_control_I20TRCNPRDCTCBC/run`). The designated EFC-OFF scientific reference (see §4.4).
 - **Validated EFC forcing:** `efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc`.
 - **Baseline SourceMods:** `SourceMods/control-baseline/src.elm/` (frozen).
-- **Reserved EFC SourceMods workspace:** `SourceMods/control-efc/src.elm/` (preserve existing contents until deliberately revised).
+- **LITR3-only EFC SourceMods (accepted):** `SourceMods/control-efc/src.elm/` (frozen for this additional experiment; do not modify in place).
+- **LITR3+SOIL3 EFC SourceMods (additional sensitivity):** `SourceMods/control-efc-l3s3/src.elm/` (separate tree and executable; §4.10).
 - **Curated OLMT configuration snapshots:** `configs/`.
 
 Two accepted scientific references coexist:
@@ -191,7 +207,7 @@ The OLMT `feature/pmcpu-efc` workflow provides the backward-compatible capabilit
 
 ### 4.3 EFC reader, build integration, and case isolation
 
-The EFC module has an explicit default-OFF enable control and a forcing-file path implemented as a **standalone** namelist (`efc_lignin.nml`, Fortran group `efc_lignin_inparm`) staged in the run directory. OLMT generates that sidecar from an explicit configuration section (§4.9); the settings are **not** forwarded as arbitrary native `user_nl_elm` entries. The implementation must preserve the existing three SourceMods files and correctly register any additional Fortran module in the E3SM build system. EFC-enabled cases require an independently compiled executable; neither the original executable nor the frozen control build should be overwritten. Normal configurations without EFC settings remain OFF.
+The EFC module has an explicit default-OFF enable control and a forcing-file path implemented as a **standalone** namelist (`efc_lignin.nml`, Fortran group `efc_lignin_inparm`) staged in the run directory. OLMT generates that sidecar from an explicit configuration section (§4.9); the settings are **not** forwarded as arbitrary native `user_nl_elm` entries. The implementation must preserve the existing three SourceMods files and correctly register any additional Fortran module in the E3SM build system. Named EFC profiles occupy separate SourceMods trees and independently compiled executables (§4.10); neither the original executable, the frozen control build, nor the accepted LITR3-only binary should be overwritten by another profile. Normal configurations without EFC settings remain OFF.
 
 Case, build, run, data, and analysis outputs must occupy distinct campaign-owned directories. In particular, the annual control, branch-restart validation, OLMT-generated baseline, and EFC treatment must not share writable run/build directories. Default-OFF and treatment runs must be reproducibly configured from the same reference 2019 state.
 
@@ -224,12 +240,13 @@ The Perlmutter/CIME machine environment may produce module-unload warnings from 
 
 The current scope targets the existing **CN/CTC** lignin implementation on **one site / one grid cell** with the validated soil-layer configuration. The following are preserved as-is:
 
-- lignin-only replacement of `t_scalar*w_scalar` through `k_l3` / `i_litr3`;
-- existing depth, oxygen, timestep conversion, non-lignin rates, diagnostics, and C/N/P accounting;
+- existing depth, oxygen, timestep conversion, diagnostics, and C/N/P accounting;
 - default-OFF behavior;
 - existing accelerated-spinup code and configuration behavior — **no EFC-plus-spinup rejection is added**. EFC spinup with climatological inputs will be addressed in a later phase.
 
-The PPE2 ensemble application of this same CN/CTC lignin intervention is **in scope as a campaign extension** (§4.8, §6). It does not change the accepted model implementation, the frozen default ABBY forcing, or the single-case OFF/ON scientific references.
+Named profiles (§2.1, §4.10) select which pools replace `t_scalar*w_scalar`. The accepted LITR3-only implementation remains available. The additional LITR3+SOIL3 sensitivity is a separate SourceMods/executable identity and is **not** a silent in-place change to the accepted profile.
+
+The PPE2 ensemble application of a **reviewed** CN/CTC EFC profile is **in scope as a campaign extension** (§4.8, §6). Profile choice for that ensemble remains pending review of the dual-pool experiment. The frozen default ABBY forcing and the accepted LITR3-only single-case OFF/ON references are unchanged.
 
 Explicitly deferred (out of scope for this contract):
 
@@ -244,7 +261,7 @@ This plan does **not** claim support for alternative grids or decomposition mode
 
 ### 4.8 PPE2 ensemble EFC architecture
 
-The ensemble extension applies the **same accepted lignin-only model implementation** to the existing NEON PPE2 vertically resolved ensemble. It does not reopen the Fortran reader contract (§2), the production initialization method (§4.2), or the frozen default ABBY Option A file.
+The ensemble extension applies a **reviewed** CN/CTC EFC profile (§2.1) to the existing NEON PPE2 vertically resolved ensemble. It does not reopen the Fortran reader contract (§2), the production initialization method (§4.2), or the frozen default ABBY Option A file. The choice between LITR3-only and LITR3+SOIL3 for production members is a review decision after Phase 06B2; it is not made here.
 
 **Scientific mapping.** Each PPE2 member uses EFC predicted from **its own control history**. Shared min–max bounds are calculated across the declared member population and reference dates independently for each site and layer, then **frozen**. Per-member min–max remains an explicit reproducibility option; it is not the production default. File coverage, the normalization reference period, and the model execution period remain separate (§2.3). The upstream Track A session generates the normalized member products and the frozen shared-reference metadata; the campaign exporter copies values exactly and does not renormalize.
 
@@ -267,7 +284,20 @@ Required behaviour:
 - Explicit ON: enable setting true and a resolved existing forcing path.
 - Existing initialization without the new options stays intact.
 - Configuration is reusable across sites; site paths and dates belong in the experiment config, not in OLMT code.
-- `srcmods` is the directory that **contains** `src.elm` (for this campaign, `SourceMods/control-efc/`), because OLMT copies that directory's contents into CIME `SourceMods`.
+- `srcmods` is the directory that **contains** `src.elm` (LITR3-only: `SourceMods/control-efc/`; LITR3+SOIL3: `SourceMods/control-efc-l3s3/`), because OLMT copies that directory's contents into CIME `SourceMods`.
+
+### 4.10 Named EFC SourceMods profiles and executables
+
+Campaign SourceMods are the sole scientific-code path. Two profiles must not share a writable build or run directory:
+
+| Profile | SourceMods | Role |
+|---|---|---|
+| LITR3-only (accepted) | `SourceMods/control-efc/` | Original lignin-litter intervention; frozen for the dual-pool experiment |
+| LITR3+SOIL3 (sensitivity) | `SourceMods/control-efc-l3s3/` | Additional experiment: same scalar on `i_litr3` and `i_soil3` |
+
+The dual-pool tree is a complete copy of the accepted profile with the rate-assignment change confined to the vertical `use_vertsoilc` loop in `DecompCascadeCNMod.F90`. Each target is assigned exactly once along the selected ON/OFF path. The reader, namelist, forcing file, and OLMT `[efc]` interface are reused; no new runtime pool-selection namelist is added. A nonempty OLMT `exeroot` **reuses** an existing binary and does not compile, so a new profile must be built with an empty `exeroot` into an isolated `<runroot>/<casename>/bld`.
+
+Required scientific contrasts for the dual-pool experiment: dual-pool ON − matched dual-pool OFF, and dual-pool ON − accepted LITR3-only ON. EFC-OFF of the new executable must first reproduce the accepted LITR3-only OFF run.
 
 Member manifests and removal of the ensemble external-initialization guard belong to the joined ensemble phase (§4.8), not to this single-case interface.
 
@@ -281,9 +311,9 @@ The campaign's validation strategy is to establish a reference baseline before i
 - **Temporal integrity:** compare decoded `noleap` timestamps and complete record coverage; examine first/last model steps, year changes, and the 2020/2024 February transitions without a leap day.
 - **Restart integrity:** verify complete component restart sets and pointer files, demonstrate independent full-state continuation, and compare end-of-year scientific restart states rather than requiring binary NetCDF-file identity.
 - **Control regression (EFC-OFF equivalence):** with EFC OFF, the EFC-capable build must reproduce the accepted `efc_control` from the same 2019 restart, forcing, corrected DATM alignment, and startup initialization; prefer elementwise (bitwise) equality where the binary and configuration permit it, otherwise quantify and justify deviations. This precedes any EFC-ON interpretation (§4.4).
-- **Intervention specificity:** EFC ON must change only the intended `i_litr3` multiplier. Verify the applied layer/day scalar, `K_LITR3`, unchanged `K_LITR1/2` and original `T_SCALAR/W_SCALAR` diagnostics, with appropriate tolerance for downstream state feedback.
+- **Intervention specificity:** EFC ON must change only the pools named by the active profile (`i_litr3` for LITR3-only; `i_litr3` and `i_soil3` for LITR3+SOIL3). Verify the applied layer/day scalar and the corresponding `K_*` fields, with native formulas for unmodified diagnosed pools. Downstream hydrothermal or native-pool-rate differences can arise through feedback and are not themselves proof of an unintended code change.
 - **Biogeochemical integrity:** check carbon/nitrogen consistency, transfer accounting, decomposition fluxes, missing values, and unexpected pool changes; preserve oxygen and depth effects.
-- **Response interpretation:** evaluate `LITR3C`, `LITR3_HR`, `HR`/soil respiration, `TOTSOMC`, `TOTSOMN`, `TSOI`, `H2OSOI`, and other available relevant pools/fluxes. Distinguish direct rate changes from accumulated pool feedback and the limitations of offline, retrospectively normalized forcing.
+- **Response interpretation:** evaluate `LITR3C`, `LITR3_HR`, `HR`/soil respiration, `TOTSOMC`, `TOTSOMN`, `TSOI`, `H2OSOI`, and, for the dual-pool experiment, `SOIL3C`, `SOIL3_HR`, `K_SOIL3`, and the recorded SOIL3 cascade transfers where available. Distinguish direct rate changes from accumulated pool feedback and the limitations of offline, retrospectively normalized forcing. Label potential coefficients separately from realized respiration/transfer fluxes. Do not treat `LITR3_HR` and `SOIL3_HR` as additive with `HR` (they are components of it).
 - **Reproducible execution:** keep scripts, config snapshots, job and validation evidence in `scripts/` and `log/`; run simulations through the scheduler; do not modify accepted controls or delete intermediate restart files.
 
 ## 6. High-level workstreams
@@ -297,12 +327,13 @@ The campaign is organized into the following logical workstreams, which define *
 | Annual-control reproduction | Preserve a scientifically equivalent 2018–2024 control and annual full-component restart sets |
 | Restart and OLMT workflow validation | Retain full 2019 branch restart as the exact-continuation reference; provide OLMT prepare-only/external startup-`finidat` initialization with corrected DATM alignment; validate a fresh OLMT baseline build |
 | EFC-OFF operational control | Produce and preserve the accepted startup-initialized `efc_control` (2019–2024) as the EFC-OFF reference |
-| EFC Fortran integration | Implement the opt-in reader and lignin-only decomposition substitution in campaign SourceMods |
+| EFC Fortran integration | Implement the opt-in reader and named-profile decomposition substitutions in campaign SourceMods |
 | Regression and pilot tests | Establish EFC-OFF equivalence to `efc_control`, then diagnose short EFC-ON runs |
 | Historical sensitivity analysis | Quantify 2019–2024 EFC effects relative to the paired control |
 | Parallel Track A (efc-model-refactor) | Ensemble handling, lignin-only production capability, two-pass raw prediction followed by frozen shared-reference normalization, independent diagnostics, and exporter-ready member products |
 | Phase 06A | Campaign-plan update (this document) and a focused PPE2 inventory |
-| Phase 06B | OLMT single-case EFC OFF/ON support, compact logging, and default-case reproduction of the accepted ABBY OFF/ON pair |
+| Phase 06B | OLMT single-case EFC OFF/ON support, compact logging, and default-case reproduction of the accepted ABBY LITR3-only OFF/ON pair |
+| Phase 06B2 | Additional LITR3+SOIL3 EFC sensitivity: isolated SourceMods/executable, matched OFF/ON historical pair, dual-pool formula checks, and contrasts versus OFF and versus LITR3-only. Ensemble profile choice remains pending review of these results. |
 | Joined Phase 06C | Exporter shared-reference metadata passthrough and member exports; minimal restart/EFC manifest; OLMT member-specific external initialization; small paired ensemble pilot |
 | Phase 06D | Full EFC ensemble production and output-format validation (compatibility with existing preprocessing) |
 
@@ -322,3 +353,4 @@ This history records **campaign-design changes only**, not execution milestones.
 | 0.4 | 2026-11-26 | Adopted the validated campaign architecture: retained the full CIME branch restart as the exact-continuation validation method (§4.1) while making startup-from-`finidat` via OLMT `--prepare-only` the production initialization (§4.2); added the DATM forcing-year alignment contract `yearAlign=yearFirst` for calendar-matched transients with pre-run mapping validation (§2.4); designated the Phase-03B-F4 `ABBY_efc_control_I20TRCNPRDCTCBC` as the operational EFC-OFF reference and required staged EFC-OFF equivalence before EFC-ON attribution (§4.4); documented `E3SM_Hu`/`elm-olmt`/campaign repository separation with EFC via campaign SourceMods (§4.5). Scientific contracts (lignin-only intervention, Option A forcing, ten active layers, daily no-leap forcing, C/N/P accounting, diagnostics) unchanged. |
 | 0.5 | 2026-11-27 | Separated the **reusable single-site EFC implementation contract** from the **concrete ABBY experiment** (§1). Generalized the forcing specification (§2.3) to accept arbitrary supported no-leap daily coverage (including partial years) with dates/records/dimensions derived from the file; removed fixed-year, six-complete-year, 2,190-record, January-1-origin, and zero-first-offset requirements; replaced run-length equality with **coverage containment** against the current model execution segment from the initialized clock, permitting extra records and continuation segments without coverage back to the original start, and without duplicate manual start/end namelist settings. Added the model-clock interpretation contract for startup/continuation/timestep-boundary record selection with tests exercising production clock-to-date logic (§2.5). Reframed soil-layer mapping as file-count = `nlevdecomp` with dims derived from input, ABBY ten layers as the concrete instance (§2.2). Distinguished normalization reference period, file coverage, and execution period; kept Option A and supplied values; dropped downstream "every layer spans [0,1] / must vary" requirements, keeping ABBY extrema as fixture-specific assertions (§2.3). Added reusable site-preparation contract for ABBY/JERC/other via data/config, source vs target case distinction, de-hardcoded identity/paths (§3). Added model scope and deferred work: CN/CTC single-site only, preserve default-OFF and existing spinup behavior with **no EFC-plus-spinup rejection**, defer CENTURY/BeTR/FATES, regional/global, alternative calendars/online/GPU/ensemble, and missing-value handling (§4.7). Documentation-only; lignin-only intervention and accepted architecture (§4.1–4.6) unchanged. |
 | 0.6 | 2026-11-29 | Extended the campaign to a PPE2 ensemble application of the **same** lignin-only intervention, ending at compatible ELM outputs; surrogate/MCMC remain out of scope (§1, §4.7, §6). Documented ensemble scientific mapping: member-specific EFC from own-control history; frozen shared min–max per site/layer with per-member min–max as a reproducibility option; upstream normalization with exact exporter copy; distinct file-coverage / normalization / execution windows; OLMT member creation remains authoritative with later overrides limited to `member_id` / `finidat` / `efc_lignin_file`; original PPE2 IDs preserved; configs without EFC stay OFF (§2.3, §4.8). Added OLMT single-case EFC sidecar contract and compact `e3sm_error.txt` logging (§4.3, §4.9). Replaced the previous “ensemble expansion is deferred” clause with the Track A / 06A–06D sequence and 06C join condition (§6). Frozen default ABBY forcing and accepted single-case architecture (§4.1–4.6) unchanged. |
+| 0.7 | 2026-11-30 | Named two EFC profiles (§2.1, §4.10): accepted **LITR3-only** and additional **LITR3+SOIL3** sensitivity using the same scalar and independent native base rates, with whole-SOIL3 interpretation (turnover of the entire SOIL3 pool; no lignin-derived vs other-C split). Required separate SourceMods/executables; inserted Phase 06B2 between 06B and 06C without renumbering 06C/06D (§6). Ensemble profile choice is pending review of 06B2. Frozen default ABBY forcing, reader contract, and accepted LITR3-only assets unchanged. |
