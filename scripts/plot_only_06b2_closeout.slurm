@@ -1,41 +1,19 @@
 #!/bin/bash
-#SBATCH --time=00:35:00
+#SBATCH --time=00:40:00
 #SBATCH --constraint=cpu
-#SBATCH --qos=regular
+#SBATCH --qos=shared
 #SBATCH --account=m4803
 #SBATCH --nodes=1
-#SBATCH --job-name=l3s3_06b2_plot
+#SBATCH --ntasks=4
+#SBATCH --job-name=l3s3_06b2_fig09
 #SBATCH --output=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/log/slurm_06b2_plot_%j.out
 #SBATCH --error=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/log/slurm_06b2_plot_%j.err
 
 set -euo pipefail
 export MPLBACKEND=Agg
 PY=/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/bin/python
-CAMP=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc
-cd "$CAMP"
+cd /pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc
 
-L3S3_ON_RUN=$CAMP/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run
-L3S3_ON_CASE=ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC
-L3S3_OFF_RUN=$CAMP/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run
-L3S3_OFF_CASE=ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC
-L3_ON_RUN=$CAMP/ABBY/efc_on_06b/ABBY_efc_on_06b_I20TRCNPRDCTCBC/run
-L3_ON_CASE=ABBY_efc_on_06b_I20TRCNPRDCTCBC
-
-$PY scripts/plot_efc_diagnostics_06b2.py \
-  --treatment-run "$L3S3_ON_RUN" --treatment-case "$L3S3_ON_CASE" \
-  --reference-run "$L3S3_OFF_RUN" --reference-case "$L3S3_OFF_CASE" \
-  --treatment-label "LITR3+SOIL3 ON" --reference-label "matched OFF" \
-  --summary log/06b2_l3s3_vs_off_summary.json \
-  --outdir figures/06b2_l3s3/vs_off \
-  --stats-out log/06b2_l3s3_diagnostic_statistics.json \
-  --three-case-table
-
-$PY scripts/plot_efc_diagnostics_06b2.py \
-  --treatment-run "$L3S3_ON_RUN" --treatment-case "$L3S3_ON_CASE" \
-  --reference-run "$L3_ON_RUN" --reference-case "$L3_ON_CASE" \
-  --treatment-label "LITR3+SOIL3 ON" --reference-label "LITR3-only ON" \
-  --summary log/06b2_l3s3_vs_l3only_summary.json \
-  --outdir figures/06b2_l3s3/vs_l3only \
-  --stats-out log/06b2_l3s3_vs_l3only_diagnostic_statistics.json
-
+$PY tests/efc/test_06b2_closeout.py
+$PY scripts/plot_fig09_cadence_06b2.py
 echo "PLOT_DONE"

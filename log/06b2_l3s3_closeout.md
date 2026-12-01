@@ -70,8 +70,29 @@ Products under `figures/06b2_l3s3/`:
 
 - `vs_off/fig08a_daily_flux_abs.{png,pdf}` and `fig08b_daily_flux_diff.{png,pdf}`
 - `vs_l3only/fig08a_…`, `fig08b_…`
-- `fig09_three_case_monthly_flux.{png,pdf}` — common hourly variables only (SOIL3_HR omitted here because it is absent from LITR3-only hourly history)
-- CSV daily/monthly series, pairwise diffs, rolling means, and `flux_variable_provenance.json`
+- Fig09 three-case cadence family (common h1 variables only):
+  - `fig09_three_case_monthly_flux.{png,pdf}` — monthly mean of daily totals
+  - `fig09b_three_case_daily_flux.{png,pdf}` — daily totals from h1
+  - `fig09c_three_case_hourly_flux.{png,pdf}` — native h1 hourly integrals
+- CSV daily/monthly/hourly series, pairwise diffs, rolling means, and `flux_variable_provenance.json`
+
+## Fig09 cadence addendum (hourly and daily)
+
+h1 is **hourly** (`hist_nhtfrq=-1`, 52,560 physical hours). It is not a daily history stream. The three Fig09 panels use the same cases (OFF, LITR3-only ON, LITR3+SOIL3 ON), the same variable list, and the same interval rules (noleap, beginning-of-interval, init-boundary excluded, missing records omitted not zero-filled).
+
+| Figure | Native source | What is plotted | Units |
+|---|---|---|---|
+| fig09c | h1 hourly mean rate | hour integral = rate × 3600 s | g C m⁻² h⁻¹ |
+| fig09b | sum of those 24 hour integrals | daily total on complete days | g C m⁻² day⁻¹ |
+| fig09 | monthly integral / n complete days | mean daily flux in the month | g C m⁻² day⁻¹ |
+
+Hourly sums match daily totals on all 2,190 noleap days for every plotted variable and case (`max_abs=0`). Job **62347819** COMPLETED 00:01:04 (`qos=debug`).
+
+**On all three h1 streams:** SR, HR, GPP, NEE, ER, LITR3_HR, LITR1_HR, LITR2_HR, CWDC_HR.
+
+**Not on h1 (no hourly/daily Fig09 series):** AR, NPP, SOIL1_HR, SOIL2_HR, SOIL4_HR (annual h0 only). SOIL3_HR and the SOIL3 cascade transfers are on 06B2 h1 but **absent from LITR3-only h1**, so they are omitted from the three-case overlay (not filled from annual means).
+
+The 2019–2024 seasonal envelope in fig09c/09b matches fig09. Hourly GPP/NEE show the expected diurnal band; daily and monthly traces remove that band. Treatment–reference offsets remain largest in 2023–2024 heterotrophic fluxes. No causal mechanism is claimed.
 
 ELM NEE sign convention is preserved (negative = net uptake). Nested respiration components are not summed as independent fluxes.
 

@@ -100,7 +100,7 @@ Three-case annual h0 means: `figures/06b2_l3s3/tables/three_case_annual_h0.csv`.
 
 ## Figures
 
-`figures/06b2_l3s3/vs_off/` and `figures/06b2_l3s3/vs_l3only/`. Event titles/dates/layers are taken from each pair. `K_SOIL3` vs LITR3-only uses a dashed reconstructed native T×W reference.
+`figures/06b2_l3s3/vs_off/` and `figures/06b2_l3s3/vs_l3only/`. Event titles/dates/layers are taken from each pair. `K_SOIL3` vs LITR3-only uses a dashed reconstructed native T×W reference. Three-case flux cadence: monthly `fig09`, daily `fig09b`, native h1 hourly `fig09c` (see closeout).
 
 Closeout (effective inputs, simplified ON rate scope, flux time series Fig08/09, figure/metadata fixes): `log/06b2_l3s3_closeout.md`.
 

@@ -8,7 +8,7 @@
 - **Phase 06A:** `Implementation_Plan.md` v0.6 and `log/06a_plan_update.md`. Campaign commit `5dc5348f4a69a8d5b0e771e8f75b3cf85062eff1`.
 - **Phase 06B:** OLMT single-case EFC sidecar + compact `e3sm_error.txt` logging; two fresh ABBY historical cases through OLMT; exact OFF/ON reproduction. OLMT commits `d501fcc` (interface) and `d25b76a` (trans-only `STOP_N`). Campaign evidence: `log/06b_olmt_singlecase_validation.md`.
 - **Phase 06B2:** additional LITR3+SOIL3 EFC profile and matched ABBY 2019–2024 OFF/ON. Plan v0.7 `3acc580`; SourceMods/configs `f06ec9d`; run evidence in `log/06b2_l3s3_transient_validation.md`. Isolated executable SHA `e163e451…` (not the LITR3-only `0d4fad5a…`). OFF exact vs 06B OFF including restarts 2020–2025. Dual-pool ON formulas verified. Diagnostics in `figures/06b2_l3s3/{vs_off,vs_l3only}/`.
-- **Phase 06B2 closeout:** bounded validation/provenance and flux-series diagnostics on the existing runs (`log/06b2_l3s3_closeout.md`). Effective `lnd_in` + staged paramfile; `decomp_depth_efolding=0.33` m from ParamsShareInst pathway. ON acceptance is recorded K_LITR3/K_SOIL3 only. Fig08/09 daily–monthly fluxes including SR. Closeout acceptance **PASS**. No new ELM jobs.
+- **Phase 06B2 closeout:** bounded validation/provenance and flux-series diagnostics on the existing runs (`log/06b2_l3s3_closeout.md`). Effective `lnd_in` + staged paramfile; `decomp_depth_efolding=0.33` m from ParamsShareInst pathway. ON acceptance is recorded K_LITR3/K_SOIL3 only. Fig08/09 daily–monthly fluxes including SR; Fig09b/09c add three-case daily and native-h1 hourly series. Closeout acceptance **PASS**. No new ELM jobs.
 
 ## Join condition for Phase 06C (not started)
 

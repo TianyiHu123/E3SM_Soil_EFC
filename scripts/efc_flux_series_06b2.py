@@ -22,6 +22,7 @@ YEARS = [2019, 2020, 2021, 2022, 2023, 2024]
 MD = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 NDAY = 2190
 HOURS_PER_DAY = 24
+NHOUR = NDAY * HOURS_PER_DAY  # 52560 physical hours, 2019-01-01 through 2024-12-31
 ROLL_WINDOW = 30
 # Centered even window: 14 days before, the day, 15 days after (pandas-like).
 ROLL_LEFT = ROLL_WINDOW // 2 - 1   # 14
@@ -57,6 +58,20 @@ def index_ymd(i):
 
 def noleap_days_in_month(y, m):
     return MD[m]
+
+
+def hour_index(y, m, d, h):
+    return ymd_index(y, m, d) * HOURS_PER_DAY + int(h)
+
+
+def index_hour(i):
+    di, h = divmod(int(i), HOURS_PER_DAY)
+    y, m, d = index_ymd(di)
+    return y, m, d, h
+
+
+def hour_axis():
+    return [index_hour(i) for i in range(NHOUR)]
 
 
 def _norm_units(units):
@@ -167,6 +182,78 @@ def daily_from_phys(phys, var, units, start=START, stop=STOP):
         "assignment": "beginning_of_interval",
         "calendar": "noleap",
         "reason": None if present else f"{var} absent from hourly records",
+    }
+
+
+def hourly_from_phys(phys, var, units, start=START, stop=STOP):
+    """One value per physical hour: recorded mean rate × interval duration.
+
+    Units out are g C m^-2 h^-1 (the hour integral). Missing hours are NaN,
+    not zero. Init-boundary records are already excluded from `phys`.
+    """
+    n = NHOUR
+    values = np.full(n, np.nan)
+    present = np.zeros(n, dtype=bool)
+    if not is_gc_m2_s(units):
+        return {
+            "var": var, "available": False,
+            "reason": f"units {units!r} are not verified gC/m^2/s",
+            "values": values, "present": present,
+            "units_out": "g C m^-2 h^-1",
+            "source": "hourly_duration_integral",
+        }
+    expected = L.expected_hourly_keys(start, stop)
+    n_got = 0
+    for k in expected:
+        if k not in phys or var not in phys[k]["vars"]:
+            continue
+        rec = phys[k]
+        b = rec["begin"]
+        hi = hour_index(b.year, b.month, b.day, b.hour)
+        if hi < 0 or hi >= n:
+            continue
+        dur = (rec["end"] - rec["begin"]).total_seconds()
+        values[hi] = float(np.atleast_1d(rec["vars"][var]).ravel()[0]) * dur
+        present[hi] = True
+        n_got += 1
+    return {
+        "var": var, "available": n_got > 0,
+        "values": values, "present": present, "n_hours": n_got,
+        "n_expected": len(expected),
+        "units_out": "g C m^-2 h^-1",
+        "units_in": units,
+        "source": "hourly_duration_integral",
+        "assignment": "beginning_of_interval",
+        "calendar": "noleap",
+        "reason": None if n_got else f"{var} absent from hourly records",
+    }
+
+
+def hourly_sums_match_daily(hourly, daily, rtol=INTEGRAL_RTOL, atol=INTEGRAL_ATOL):
+    """Sum of 24 hourly integrals equals the daily total on complete days."""
+    hv = np.asarray(hourly["values"], float)
+    dv = np.asarray(daily["values"], float)
+    ok_days = 0
+    bad = 0
+    max_abs = 0.0
+    for di in range(NDAY):
+        if not daily["complete"][di] or not np.isfinite(dv[di]):
+            continue
+        sl = hv[di * HOURS_PER_DAY:(di + 1) * HOURS_PER_DAY]
+        if sl.size != HOURS_PER_DAY or not np.isfinite(sl).all():
+            bad += 1
+            continue
+        ad = abs(float(sl.sum()) - float(dv[di]))
+        max_abs = max(max_abs, ad)
+        if ad > atol + rtol * abs(dv[di]):
+            bad += 1
+        else:
+            ok_days += 1
+    return {
+        "ok": bad == 0 and ok_days > 0,
+        "n_complete_days_checked": ok_days + bad,
+        "n_mismatch": bad, "n_match": ok_days, "max_abs_gC_m2": max_abs,
+        "rtol": rtol, "atol": atol,
     }
 
 
@@ -442,6 +529,25 @@ def write_monthly_csv(path, monthly_by_case):
 
 def date_axis():
     return [index_ymd(i) for i in range(NDAY)]
+
+
+def write_hourly_csv(path, hours, series_by_case):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    cases = list(series_by_case)
+    header = ["datetime", "year", "month", "day", "hour", "present"]
+    for c in cases:
+        header.append(f"{c}_gC_m2_h")
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        for i, (y, m, d, h) in enumerate(hours):
+            present = all(series_by_case[c]["present"][i] for c in cases)
+            row = [f"{y:04d}-{m:02d}-{d:02d}T{h:02d}:00:00", y, m, d, h, int(present)]
+            for c in cases:
+                val = series_by_case[c]["values"][i]
+                row.append("" if not np.isfinite(val) else f"{val:.10g}")
+            w.writerow(row)
+    return path
 
 
 def sr_definition(inventory_h1):

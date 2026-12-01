@@ -572,6 +572,75 @@ def fig09_three_case_monthly(monthly_by_case, vars_, outdir):
     return P.save_both(fig, outdir, "fig09_three_case_monthly_flux")
 
 
+def _three_case_lines(ax, xs, series_by_lab, getter):
+    ymin, ymax = None, None
+    for lab, color in (("OFF", OFF_C), ("LITR3-only ON", L3_C),
+                       ("LITR3+SOIL3 ON", L3S3_C)):
+        ys = getter(series_by_lab[lab])
+        ax.plot(xs, ys, color=color, lw=0.55, label=lab, rasterized=True)
+        finite = ys[np.isfinite(ys)]
+        if finite.size:
+            lo, hi = float(finite.min()), float(finite.max())
+            ymin = lo if ymin is None else min(ymin, lo)
+            ymax = hi if ymax is None else max(ymax, hi)
+    return ymin, ymax
+
+
+def fig09_three_case_daily(daily_by_case, vars_, outdir):
+    """Three-case daily totals from hourly h1 integrals."""
+    n = len(vars_)
+    x = np.arange(NDAY, dtype=float)
+    fig, axes = plt.subplots(n, 1, figsize=(9.6, 1.72 * n + 1.4), sharex=True,
+                             gridspec_kw={"hspace": 0.16})
+    if n == 1:
+        axes = [axes]
+    xt, xl = P.year_ticks()
+    for ax, v in zip(axes, vars_):
+        ymin, ymax = _three_case_lines(
+            ax, x, daily_by_case, lambda rec: np.asarray(rec[v]["values"], float))
+        ax.set_ylabel(v)
+        ax.set_xlim(0, NDAY)
+        if ymin is not None:
+            pad = 0.08 * (ymax - ymin if ymax > ymin else abs(ymax) + 1.0)
+            ax.set_ylim(ymin - pad, ymax + pad)
+        if v == vars_[0]:
+            ax.legend(loc="upper right", ncol=3, frameon=False)
+            ax.set_title("Daily flux totals (g C m$^{-2}$ day$^{-1}$) from h1 hourly "
+                         "integrals; incomplete days omitted. ELM NEE sign convention.")
+    axes[-1].set_xticks(xt); axes[-1].set_xticklabels(xl)
+    axes[-1].set_xlabel("Year (noleap)")
+    return P.save_both(fig, outdir, "fig09b_three_case_daily_flux")
+
+
+def fig09_three_case_hourly(hourly_by_case, vars_, outdir):
+    """Three-case native h1 hourly integrals (g C m^-2 h^-1)."""
+    n = len(vars_)
+    nh = F.NHOUR
+    x = np.arange(nh, dtype=float) / 24.0  # same year-day axis as daily/monthly
+    fig, axes = plt.subplots(n, 1, figsize=(9.6, 1.72 * n + 1.4), sharex=True,
+                             gridspec_kw={"hspace": 0.16})
+    if n == 1:
+        axes = [axes]
+    xt, xl = P.year_ticks()
+    for ax, v in zip(axes, vars_):
+        ymin, ymax = _three_case_lines(
+            ax, x, hourly_by_case,
+            lambda rec: np.asarray(rec[v]["values"], float))
+        ax.set_ylabel(v)
+        ax.set_xlim(0, NDAY)
+        if ymin is not None:
+            pad = 0.08 * (ymax - ymin if ymax > ymin else abs(ymax) + 1.0)
+            ax.set_ylim(ymin - pad, ymax + pad)
+        if v == vars_[0]:
+            ax.legend(loc="upper right", ncol=3, frameon=False)
+            ax.set_title("Hourly flux from h1 (g C m$^{-2}$ h$^{-1}$): recorded "
+                         "mean rate × interval duration. Missing hours omitted, "
+                         "not zero-filled. ELM NEE sign convention.")
+    axes[-1].set_xticks(xt); axes[-1].set_xticklabels(xl)
+    axes[-1].set_xlabel("Year (noleap)")
+    return P.save_both(fig, outdir, "fig09c_three_case_hourly_flux")
+
+
 def _fig09_from_cases(parent, phys_by_label=None):
     """Build Fig09 plus three-case daily/monthly CSV from existing history."""
     issues = []
@@ -607,6 +676,21 @@ def _fig09_from_cases(parent, phys_by_label=None):
         F.write_monthly_csv(
             os.path.join(tdir, f"three_case_monthly_flux_{v}.csv"),
             {lab: monthly_by_case[lab][v] for lab, *_ in CASES_3})
+    hourly = {}
+    hourly_vs_daily = {}
+    for lab, *_ in CASES_3:
+        hourly[lab] = {}
+        hourly_vs_daily[lab] = {}
+        for v in plot_vars:
+            units = ((inventories[lab].get("variables") or {}).get(v) or {}).get("units")
+            hourly[lab][v] = F.hourly_from_phys(phys[lab], v, units)
+            hourly_vs_daily[lab][v] = F.hourly_sums_match_daily(
+                hourly[lab][v], series[lab][v])
+    hours = F.hour_axis()
+    for v in plot_vars:
+        F.write_hourly_csv(
+            os.path.join(tdir, f"three_case_hourly_flux_{v}.csv"), hours,
+            {lab: hourly[lab][v] for lab, *_ in CASES_3})
     import json
     json.dump({
         "hourly_plot_vars": plot_vars,
@@ -615,19 +699,26 @@ def _fig09_from_cases(parent, phys_by_label=None):
         "sr": {lab: F.sr_definition(inventories[lab]) for lab, *_ in CASES_3},
         "crosscheck": {lab: {v: series[lab][v]["crosscheck"] for v in plot_vars}
                        for lab, *_ in CASES_3},
+        "hourly_vs_daily": hourly_vs_daily,
         "load_issues": issues,
         "aggregation": {
-            "daily": "hourly rate × interval duration; complete 24 h days only",
-            "monthly": "monthly integral / n complete physical days",
+            "hourly": "h1 mean rate × interval duration; g C m^-2 h^-1; missing hours omitted",
+            "daily": "sum of 24 hourly integrals on complete days; g C m^-2 day^-1",
+            "monthly": "monthly integral / n complete physical days; g C m^-2 day^-1",
             "calendar": "noleap",
             "assignment": "beginning_of_interval",
             "init_boundary": "excluded",
+            "h1_native": "hourly (hist_nhtfrq=-1), not daily",
         },
     }, open(os.path.join(tdir, "three_case_flux_provenance.json"), "w"),
         indent=2, default=str)
     if not plot_vars:
         return None
-    return fig09_three_case_monthly(monthly_by_case, plot_vars, parent)
+    return {
+        "fig09": fig09_three_case_monthly(monthly_by_case, plot_vars, parent),
+        "fig09b": fig09_three_case_daily(series, plot_vars, parent),
+        "fig09c": fig09_three_case_hourly(hourly, plot_vars, parent),
+    }
 
 
 def _export_flux_products(outdir, treat_lab, ref_lab, series_t, series_r,
@@ -859,7 +950,7 @@ def main():
             parent,
             phys_by_label={"LITR3+SOIL3 ON": on_phys, "OFF": off_phys})
         if fig09:
-            files["fig09"] = fig09
+            files.update(fig09)
     stats = {
         "phase": "06B2",
         "pair_name": summary.get("pair_name"),

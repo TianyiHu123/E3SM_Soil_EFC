@@ -291,6 +291,17 @@ def test_flux_aggregation():
     check("crosscheck_daily_matches_hourly",
           y2019["match_daily"] and y2019["match_monthly"],
           str(y2019))
+    hr = F.hourly_from_phys(phys_year, "SR", "gC/m^2/s",
+                            start=(2019, 1, 1), stop=(2019, 1, 2))
+    check("hourly_first_day_24h",
+          hr["n_hours"] == 24 and abs(hr["values"][0] - 3600.0) < 1e-6,
+          str(hr["n_hours"]))
+    h2d = F.hourly_sums_match_daily(hr, daily_y)
+    check("hourly_sum_equals_daily",
+          h2d["ok"] and h2d["n_match"] == 1, str(h2d))
+    check("hour_index_year_boundary",
+          F.hour_index(2020, 1, 1, 0) == 365 * 24
+          and F.hour_index(2024, 12, 31, 23) == F.NHOUR - 1)
 
     # unknown units are not converted
     bad = F.daily_from_phys(phys_phys, "SR", "gC/m^2/yr")

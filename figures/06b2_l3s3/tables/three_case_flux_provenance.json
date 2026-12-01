@@ -3259,12 +3259,265 @@
       }
     }
   },
+  "hourly_vs_daily": {
+    "OFF": {
+      "SR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "GPP": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "NEE": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "ER": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR3_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR1_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR2_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "CWDC_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      }
+    },
+    "LITR3-only ON": {
+      "SR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "GPP": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "NEE": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "ER": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR3_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR1_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR2_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "CWDC_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      }
+    },
+    "LITR3+SOIL3 ON": {
+      "SR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "GPP": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "NEE": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "ER": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR3_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR1_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "LITR2_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      },
+      "CWDC_HR": {
+        "ok": true,
+        "n_complete_days_checked": 2190,
+        "n_mismatch": 0,
+        "n_match": 2190,
+        "max_abs_gC_m2": 0.0,
+        "rtol": 1e-08,
+        "atol": 1e-06
+      }
+    }
+  },
   "load_issues": [],
   "aggregation": {
-    "daily": "hourly rate \u00d7 interval duration; complete 24 h days only",
-    "monthly": "monthly integral / n complete physical days",
+    "hourly": "h1 mean rate \u00d7 interval duration; g C m^-2 h^-1; missing hours omitted",
+    "daily": "sum of 24 hourly integrals on complete days; g C m^-2 day^-1",
+    "monthly": "monthly integral / n complete physical days; g C m^-2 day^-1",
     "calendar": "noleap",
     "assignment": "beginning_of_interval",
-    "init_boundary": "excluded"
+    "init_boundary": "excluded",
+    "h1_native": "hourly (hist_nhtfrq=-1), not daily"
   }
 }
