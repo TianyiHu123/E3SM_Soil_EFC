@@ -1,227 +1,198 @@
 {
   "phase": "06B2",
-  "pairs": {
-    "vs_off": {
-      "phase": "06B2",
-      "pair_name": "vs_off",
-      "delta_definition": "LITR3+SOIL3 ON minus matched OFF",
-      "treatment_label": "LITR3+SOIL3 ON",
-      "reference_label": "matched OFF",
-      "k_soil3_provenance": {
-        "treatment": {
-          "n_recorded": 52560,
-          "n_reconstructed": 0,
-          "label": "recorded"
-        },
-        "reference": {
-          "n_recorded": 52560,
-          "n_reconstructed": 0,
-          "label": "recorded"
-        }
-      },
-      "validation_acceptance": "PASS",
-      "identified_events": {
-        "tsoi_max_abs": {
-          "variable": "TSOI",
-          "abs": 5.411834716796875,
-          "signed": 5.411834716796875,
-          "begin": "2022-04-13 22:00:00",
-          "end": "2022-04-13 23:00:00",
-          "layer": 0,
-          "layer_1based": 1,
-          "depth_m": 0.0071006352081894875,
-          "on": 278.66650390625,
-          "off": 273.2546691894531,
-          "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
-          "duration_hours": 4,
-          "duration_begin": "2022-04-13 21:00:00",
-          "duration_end": "2022-04-14 01:00:00",
-          "search_window": "full analysis period 2019-2024",
-          "coincident_with_other": false
-        },
-        "h2osoi_max_abs": {
-          "variable": "H2OSOI",
-          "abs": 0.06018054485321045,
-          "signed": 0.06018054485321045,
-          "begin": "2022-01-07 04:00:00",
-          "end": "2022-01-07 05:00:00",
-          "layer": 3,
-          "layer_1based": 4,
-          "depth_m": 0.11886506527662277,
-          "on": 0.6495285630226135,
-          "off": 0.5893480181694031,
-          "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
-          "duration_hours": 9,
-          "duration_begin": "2022-01-06 21:00:00",
-          "duration_end": "2022-01-07 06:00:00",
-          "search_window": "full analysis period 2019-2024",
-          "coincident_with_other": false
-        }
-      },
-      "unavailable_hourly_flux_contrasts": [],
-      "figure_files": {
-        "fig01": [
-          "figures/06b2_l3s3/vs_off/fig01_efc_vs_tw.png",
-          "figures/06b2_l3s3/vs_off/fig01_efc_vs_tw.pdf"
-        ],
-        "fig02": [
-          "figures/06b2_l3s3/vs_off/fig02_klitr3_rate.png",
-          "figures/06b2_l3s3/vs_off/fig02_klitr3_rate.pdf"
-        ],
-        "fig02s": [
-          "figures/06b2_l3s3/vs_off/fig02c_ksoil3_rate.png",
-          "figures/06b2_l3s3/vs_off/fig02c_ksoil3_rate.pdf"
-        ],
-        "fig02b": [
-          "figures/06b2_l3s3/vs_off/fig02b_klitr12_feedback.png",
-          "figures/06b2_l3s3/vs_off/fig02b_klitr12_feedback.pdf"
-        ],
-        "fig03": [
-          "figures/06b2_l3s3/vs_off/fig03_carbon_fluxes.png",
-          "figures/06b2_l3s3/vs_off/fig03_carbon_fluxes.pdf"
-        ],
-        "fig03b": [
-          "figures/06b2_l3s3/vs_off/fig03b_soil3_transfers.png",
-          "figures/06b2_l3s3/vs_off/fig03b_soil3_transfers.pdf"
-        ],
-        "fig04": [
-          "figures/06b2_l3s3/vs_off/fig04_stocks.png",
-          "figures/06b2_l3s3/vs_off/fig04_stocks.pdf"
-        ],
-        "fig05": [
-          "figures/06b2_l3s3/vs_off/fig05_hydro_heatmaps.png",
-          "figures/06b2_l3s3/vs_off/fig05_hydro_heatmaps.pdf"
-        ],
-        "fig05b": [
-          "figures/06b2_l3s3/vs_off/fig05b_hydro_layer_stats.png",
-          "figures/06b2_l3s3/vs_off/fig05b_hydro_layer_stats.pdf"
-        ],
-        "fig06a": [
-          "figures/06b2_l3s3/vs_off/fig06a_event_tsoi.png",
-          "figures/06b2_l3s3/vs_off/fig06a_event_tsoi.pdf"
-        ],
-        "fig06b": [
-          "figures/06b2_l3s3/vs_off/fig06b_event_h2osoi.png",
-          "figures/06b2_l3s3/vs_off/fig06b_event_h2osoi.pdf"
-        ]
-      },
-      "tables_dir": "figures/06b2_l3s3/vs_off/tables",
-      "three_case_table": "figures/06b2_l3s3/tables/three_case_annual_h0.csv",
-      "note": "Potential coefficients (K_*) are labeled separately from realized HR/transfer fluxes."
+  "pair_name": "vs_off",
+  "delta_definition": "LITR3+SOIL3 ON minus matched OFF",
+  "treatment_label": "LITR3+SOIL3 ON",
+  "reference_label": "matched OFF",
+  "k_soil3_provenance": {
+    "treatment": {
+      "n_recorded": 52560,
+      "n_missing_recorded": 0,
+      "n_reconstructed": 0,
+      "allow_reconstruct": false,
+      "label": "recorded",
+      "role": "recorded",
+      "independent_validation": true
     },
-    "vs_l3only": {
-      "phase": "06B2",
-      "pair_name": "vs_l3only",
-      "delta_definition": "LITR3+SOIL3 ON minus LITR3-only ON",
-      "treatment_label": "LITR3+SOIL3 ON",
-      "reference_label": "LITR3-only ON",
-      "k_soil3_provenance": {
-        "treatment": {
-          "n_recorded": 52560,
-          "n_reconstructed": 0,
-          "label": "recorded"
-        },
-        "reference": {
-          "n_recorded": 0,
-          "n_reconstructed": 52560,
-          "label": "reconstructed_native_TxW"
-        }
-      },
-      "validation_acceptance": "PASS",
-      "identified_events": {
-        "tsoi_max_abs": {
-          "variable": "TSOI",
-          "abs": 5.516510009765625,
-          "signed": 5.516510009765625,
-          "begin": "2022-04-13 22:00:00",
-          "end": "2022-04-13 23:00:00",
-          "layer": 0,
-          "layer_1based": 1,
-          "depth_m": 0.0071006352081894875,
-          "on": 278.66650390625,
-          "off": 273.1499938964844,
-          "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
-          "duration_hours": 4,
-          "duration_begin": "2022-04-13 21:00:00",
-          "duration_end": "2022-04-14 01:00:00",
-          "search_window": "full analysis period 2019-2024",
-          "coincident_with_other": false
-        },
-        "h2osoi_max_abs": {
-          "variable": "H2OSOI",
-          "abs": 0.057460129261016846,
-          "signed": 0.057460129261016846,
-          "begin": "2022-02-21 22:00:00",
-          "end": "2022-02-21 23:00:00",
-          "layer": 0,
-          "layer_1based": 1,
-          "depth_m": 0.0071006352081894875,
-          "on": 0.48492875695228577,
-          "off": 0.4274686276912689,
-          "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
-          "duration_hours": 4,
-          "duration_begin": "2022-02-21 22:00:00",
-          "duration_end": "2022-02-22 02:00:00",
-          "search_window": "full analysis period 2019-2024",
-          "coincident_with_other": false
-        }
-      },
-      "unavailable_hourly_flux_contrasts": [
-        "hourly_SOIL3_HR",
-        "hourly_LITR3C_TO_SOIL3C",
-        "hourly_SOIL2C_TO_SOIL3C",
-        "hourly_SOIL3C_TO_SOIL4C"
-      ],
-      "figure_files": {
-        "fig01": [
-          "figures/06b2_l3s3/vs_l3only/fig01_efc_vs_tw.png",
-          "figures/06b2_l3s3/vs_l3only/fig01_efc_vs_tw.pdf"
-        ],
-        "fig02": [
-          "figures/06b2_l3s3/vs_l3only/fig02_klitr3_rate.png",
-          "figures/06b2_l3s3/vs_l3only/fig02_klitr3_rate.pdf"
-        ],
-        "fig02s": [
-          "figures/06b2_l3s3/vs_l3only/fig02c_ksoil3_rate.png",
-          "figures/06b2_l3s3/vs_l3only/fig02c_ksoil3_rate.pdf"
-        ],
-        "fig02b": [
-          "figures/06b2_l3s3/vs_l3only/fig02b_klitr12_feedback.png",
-          "figures/06b2_l3s3/vs_l3only/fig02b_klitr12_feedback.pdf"
-        ],
-        "fig03": [
-          "figures/06b2_l3s3/vs_l3only/fig03_carbon_fluxes.png",
-          "figures/06b2_l3s3/vs_l3only/fig03_carbon_fluxes.pdf"
-        ],
-        "fig03b": [
-          "figures/06b2_l3s3/vs_l3only/fig03b_soil3_transfers.png",
-          "figures/06b2_l3s3/vs_l3only/fig03b_soil3_transfers.pdf"
-        ],
-        "fig04": [
-          "figures/06b2_l3s3/vs_l3only/fig04_stocks.png",
-          "figures/06b2_l3s3/vs_l3only/fig04_stocks.pdf"
-        ],
-        "fig05": [
-          "figures/06b2_l3s3/vs_l3only/fig05_hydro_heatmaps.png",
-          "figures/06b2_l3s3/vs_l3only/fig05_hydro_heatmaps.pdf"
-        ],
-        "fig05b": [
-          "figures/06b2_l3s3/vs_l3only/fig05b_hydro_layer_stats.png",
-          "figures/06b2_l3s3/vs_l3only/fig05b_hydro_layer_stats.pdf"
-        ],
-        "fig06a": [
-          "figures/06b2_l3s3/vs_l3only/fig06a_event_tsoi.png",
-          "figures/06b2_l3s3/vs_l3only/fig06a_event_tsoi.pdf"
-        ],
-        "fig06b": [
-          "figures/06b2_l3s3/vs_l3only/fig06b_event_h2osoi.png",
-          "figures/06b2_l3s3/vs_l3only/fig06b_event_h2osoi.pdf"
-        ]
-      },
-      "tables_dir": "figures/06b2_l3s3/vs_l3only/tables",
-      "three_case_table": null,
-      "note": "Potential coefficients (K_*) are labeled separately from realized HR/transfer fluxes."
+    "reference": {
+      "n_recorded": 52560,
+      "n_missing_recorded": 0,
+      "n_reconstructed": 0,
+      "allow_reconstruct": true,
+      "label": "recorded",
+      "role": "recorded",
+      "independent_validation": true
     }
   },
-  "note": "Potential coefficients (K_*) are labeled separately from realized HR/transfer fluxes. vs_l3only K_SOIL3 reference is reconstructed native T\u00d7W."
+  "validation_acceptance": "PASS",
+  "identified_events": {
+    "tsoi_max_abs": {
+      "variable": "TSOI",
+      "abs": 5.411834716796875,
+      "signed": 5.411834716796875,
+      "begin": "2022-04-13 22:00:00",
+      "end": "2022-04-13 23:00:00",
+      "layer": 0,
+      "layer_1based": 1,
+      "depth_m": 0.0071006352081894875,
+      "on": 278.66650390625,
+      "off": 273.2546691894531,
+      "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
+      "duration_hours": 4,
+      "duration_begin": "2022-04-13 21:00:00",
+      "duration_end": "2022-04-14 01:00:00",
+      "search_window": "full analysis period 2019-2024",
+      "coincident_with_other": false
+    },
+    "h2osoi_max_abs": {
+      "variable": "H2OSOI",
+      "abs": 0.06018054485321045,
+      "signed": 0.06018054485321045,
+      "begin": "2022-01-07 04:00:00",
+      "end": "2022-01-07 05:00:00",
+      "layer": 3,
+      "layer_1based": 4,
+      "depth_m": 0.11886506527662277,
+      "on": 0.6495285630226135,
+      "off": 0.5893480181694031,
+      "duration_definition": "contiguous hours at the peak layer with |\u0394| >= 0.10 \u00d7 peak |\u0394|; descriptive only, not an acceptance criterion",
+      "duration_hours": 9,
+      "duration_begin": "2022-01-06 21:00:00",
+      "duration_end": "2022-01-07 06:00:00",
+      "search_window": "full analysis period 2019-2024",
+      "coincident_with_other": false
+    }
+  },
+  "unavailable_hourly_flux_contrasts": [],
+  "flux_time_series": {
+    "hourly_plot_vars": [
+      "SR",
+      "HR",
+      "GPP",
+      "NEE",
+      "ER",
+      "LITR3_HR",
+      "SOIL3_HR",
+      "LITR1_HR",
+      "LITR2_HR",
+      "CWDC_HR",
+      "LITR3C_TO_SOIL3C",
+      "SOIL2C_TO_SOIL3C",
+      "SOIL3C_TO_SOIL4C"
+    ],
+    "hourly_unavailable": {
+      "AR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "NPP": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL1_HR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL2_HR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL4_HR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC": "absent_h1"
+      }
+    },
+    "sr": {
+      "present_hourly": true,
+      "units": "gC/m^2/s",
+      "long_name": "total soil respiration (HR + root resp)",
+      "cell_methods": "time: mean",
+      "note": "SR is total soil respiration (HR + root respiration) when that long_name is recorded. HR is not substituted for SR."
+    }
+  },
+  "endpoint_sampling": {
+    "TOTSOMC_TOTLITC_restart": "ELM restart column-0 diagnostics (totsomc, totlitc); instantaneous state at the restart instant",
+    "h1_last_hour": "h1 last physical hour ending at the boundary (cell_methods=time: mean over that hour), not an instantaneous state",
+    "h0_annual_mean": "h0 averaging-period mean; not a state at a time and not used as an endpoint here (see annual_mean_stocks)",
+    "excluded": "unweighted sums of litr3c_vr / cwdc_vr are not used"
+  },
+  "restart_dates_available": {
+    "on": [
+      "2020-01-01",
+      "2021-01-01",
+      "2022-01-01",
+      "2023-01-01",
+      "2024-01-01",
+      "2025-01-01"
+    ],
+    "off": [
+      "2020-01-01",
+      "2021-01-01",
+      "2022-01-01",
+      "2023-01-01",
+      "2024-01-01",
+      "2025-01-01"
+    ]
+  },
+  "figure_files": {
+    "fig01": [
+      "figures/06b2_l3s3/vs_off/fig01_efc_vs_tw.png",
+      "figures/06b2_l3s3/vs_off/fig01_efc_vs_tw.pdf"
+    ],
+    "fig02": [
+      "figures/06b2_l3s3/vs_off/fig02_klitr3_rate.png",
+      "figures/06b2_l3s3/vs_off/fig02_klitr3_rate.pdf"
+    ],
+    "fig02s": [
+      "figures/06b2_l3s3/vs_off/fig02c_ksoil3_rate.png",
+      "figures/06b2_l3s3/vs_off/fig02c_ksoil3_rate.pdf"
+    ],
+    "fig02b": [
+      "figures/06b2_l3s3/vs_off/fig02b_klitr12_feedback.png",
+      "figures/06b2_l3s3/vs_off/fig02b_klitr12_feedback.pdf"
+    ],
+    "fig03": [
+      "figures/06b2_l3s3/vs_off/fig03_carbon_fluxes.png",
+      "figures/06b2_l3s3/vs_off/fig03_carbon_fluxes.pdf"
+    ],
+    "fig03b": [
+      "figures/06b2_l3s3/vs_off/fig03b_soil3_transfers.png",
+      "figures/06b2_l3s3/vs_off/fig03b_soil3_transfers.pdf"
+    ],
+    "fig04": [
+      "figures/06b2_l3s3/vs_off/fig04_stocks.png",
+      "figures/06b2_l3s3/vs_off/fig04_stocks.pdf"
+    ],
+    "fig05": [
+      "figures/06b2_l3s3/vs_off/fig05_hydro_heatmaps.png",
+      "figures/06b2_l3s3/vs_off/fig05_hydro_heatmaps.pdf"
+    ],
+    "fig05b": [
+      "figures/06b2_l3s3/vs_off/fig05b_hydro_layer_stats.png",
+      "figures/06b2_l3s3/vs_off/fig05b_hydro_layer_stats.pdf"
+    ],
+    "fig06a": [
+      "figures/06b2_l3s3/vs_off/fig06a_event_tsoi.png",
+      "figures/06b2_l3s3/vs_off/fig06a_event_tsoi.pdf"
+    ],
+    "fig06b": [
+      "figures/06b2_l3s3/vs_off/fig06b_event_h2osoi.png",
+      "figures/06b2_l3s3/vs_off/fig06b_event_h2osoi.pdf"
+    ],
+    "fig08a": [
+      "figures/06b2_l3s3/vs_off/fig08a_daily_flux_abs.png",
+      "figures/06b2_l3s3/vs_off/fig08a_daily_flux_abs.pdf"
+    ],
+    "fig08b": [
+      "figures/06b2_l3s3/vs_off/fig08b_daily_flux_diff.png",
+      "figures/06b2_l3s3/vs_off/fig08b_daily_flux_diff.pdf"
+    ],
+    "fig09": [
+      "figures/06b2_l3s3/fig09_three_case_monthly_flux.png",
+      "figures/06b2_l3s3/fig09_three_case_monthly_flux.pdf"
+    ]
+  },
+  "tables_dir": "figures/06b2_l3s3/vs_off/tables",
+  "three_case_table": "figures/06b2_l3s3/tables/three_case_annual_h0.csv",
+  "note": "Potential coefficients (K_*) are labeled separately from realized HR/transfer fluxes."
 }

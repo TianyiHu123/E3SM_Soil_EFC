@@ -43,7 +43,7 @@ OLMT empty `exeroot` compiled into
 
 Effective setup matches accepted 06B: `I20TRCNPRDCTCBC`, startup, 2019-01-01 → 2025-01-01 exclusive, `STOP_N=6`, `REST_N=1`, `RESUBMIT=0`, `ATM_NCPL=24`, `dtime=3600`, DATM CLM1PT `2018 2018 2024`, `hist_mfilt=1,8760` `hist_nhtfrq=-8760,-1`, `use_vertsoilc=.true.`, `use_nofire=.true.`, `spinup_state=0`, same 2019 finidat and `clm_params_c211124.nc`. Hourly `hist_fincl2` adds `K_SOIL3`, `SOIL3_HR`, `LITR3C_TO_SOIL3C`, `SOIL2C_TO_SOIL3C`, `SOIL3C_TO_SOIL4C`, `SOIL3C_vr`.
 
-`decomp_depth_efolding` is not present in staged `lnd_in`; the native-rate reconstruction on OFF accepts the library default 0.33 m. `k_l3` / `k_s3` were read from `clm_params_c211124.nc` (`k_s3=0.0014009809156281` day⁻¹). For this historical run, `ksec(p)=[1-exp(-k_p·dt/86400)]/dt`.
+`decomp_depth_efolding` is not present in staged `lnd_in`. Closeout established 0.33 m from the staged `clm_params.nc` via the ParamsShareInst read path (see `log/06b2_l3s3_closeout.md`). `k_l3` / `k_s3` were read from that staged file and match `clm_params_c211124.nc` (`k_s3=0.0014009809156281` day⁻¹). For this historical run, `ksec(p)=[1-exp(-k_p·dt/86400)]/dt`.
 
 ## OFF regression (required before ON)
 
@@ -56,7 +56,7 @@ Both recorded potential coefficients match:
 `K_LITR3 = ksec(l3) × EFC(day,j) × depth(j) × O`  
 `K_SOIL3 = ksec(s3) × EFC(day,j) × depth(j) × O`
 
-using beginning-of-interval dates. Zero-valued EFC layers (288 layer-hours) were not used as divisors. Unchanged `K_LITR1`/`K_LITR2` remain native T×W on the treatment; residuals there are hydrothermal feedback, not an implementation failure.
+using beginning-of-interval dates. Zero-valued EFC layers (288 layer-hours) were not used as divisors. Unchanged `K_LITR1`/`K_LITR2` remain native T×W on the treatment. Same-run native-formula reconstruction of those pools is outside the targeted EFC acceptance scope (closeout); hydrothermal feedback does not invalidate a same-run reconstruction. Treatment-minus-reference LITR1/LITR2 diagnostics are retained.
 
 Native reconstruction of `K_SOIL3` from T×W on the new OFF run matches the recorded field (max resid \(1.6\times10^{-15}\) s⁻¹). That same reconstruction is used for 06B LITR3-only ON, which did not save `K_SOIL3`; those curves are labeled reconstructed.
 
@@ -101,6 +101,8 @@ Three-case annual h0 means: `figures/06b2_l3s3/tables/three_case_annual_h0.csv`.
 ## Figures
 
 `figures/06b2_l3s3/vs_off/` and `figures/06b2_l3s3/vs_l3only/`. Event titles/dates/layers are taken from each pair. `K_SOIL3` vs LITR3-only uses a dashed reconstructed native T×W reference.
+
+Closeout (effective inputs, simplified ON rate scope, flux time series Fig08/09, figure/metadata fixes): `log/06b2_l3s3_closeout.md`.
 
 ## Remaining decision
 

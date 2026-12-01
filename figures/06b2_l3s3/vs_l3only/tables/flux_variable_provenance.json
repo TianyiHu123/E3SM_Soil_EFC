@@ -1,0 +1,1571 @@
+{
+  "treatment_h1": {
+    "rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run",
+    "case": "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC",
+    "stream": "h1",
+    "n_files": 7,
+    "variables": {
+      "SR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total soil respiration (HR + root resp)",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "GPP": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "gross primary production",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "NEE": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "ER": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total ecosystem respiration, autotrophic + heterotrophic",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "AR": {
+        "present": false
+      },
+      "NPP": {
+        "present": false
+      },
+      "LITR3_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 3",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL3_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 3",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR1_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 1",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR2_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 2",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "CWDC_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "coarse woody debris C heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL1_HR": {
+        "present": false
+      },
+      "SOIL2_HR": {
+        "present": false
+      },
+      "SOIL4_HR": {
+        "present": false
+      },
+      "LITR3C_TO_SOIL3C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of litter 3 C to soil 3 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL2C_TO_SOIL3C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of soil 2 C to soil 3 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL3C_TO_SOIL4C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of soil 3 C to soil 4 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      }
+    },
+    "available": true,
+    "calendar": "noleap",
+    "time_units": "days since 2019-01-01 00:00:00",
+    "dims": {
+      "lndgrid": 1,
+      "gridcell": 1,
+      "topounit": 1,
+      "landunit": 4,
+      "column": 16,
+      "pft": 32,
+      "levgrnd": 15,
+      "levsoi": 10,
+      "levurb": 5,
+      "levlak": 10,
+      "numrad": 2,
+      "month": 12,
+      "levsno": 5,
+      "ltype": 9,
+      "nvegwcs": 4,
+      "natpft": 17,
+      "string_length": 16,
+      "levdcmp": 15,
+      "levtrc": 10,
+      "hist_interval": 2,
+      "time": 8760
+    },
+    "first_file": "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+    "last_file": "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.h1.2025-01-01-00000.nc"
+  },
+  "reference_h1": {
+    "rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_on_06b/ABBY_efc_on_06b_I20TRCNPRDCTCBC/run",
+    "case": "ABBY_efc_on_06b_I20TRCNPRDCTCBC",
+    "stream": "h1",
+    "n_files": 7,
+    "variables": {
+      "SR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total soil respiration (HR + root resp)",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "GPP": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "gross primary production",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "NEE": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "ER": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total ecosystem respiration, autotrophic + heterotrophic",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "AR": {
+        "present": false
+      },
+      "NPP": {
+        "present": false
+      },
+      "LITR3_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 3",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL3_HR": {
+        "present": false
+      },
+      "LITR1_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 1",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR2_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 2",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "CWDC_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "coarse woody debris C heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL1_HR": {
+        "present": false
+      },
+      "SOIL2_HR": {
+        "present": false
+      },
+      "SOIL4_HR": {
+        "present": false
+      },
+      "LITR3C_TO_SOIL3C": {
+        "present": false
+      },
+      "SOIL2C_TO_SOIL3C": {
+        "present": false
+      },
+      "SOIL3C_TO_SOIL4C": {
+        "present": false
+      }
+    },
+    "available": true,
+    "calendar": "noleap",
+    "time_units": "days since 2019-01-01 00:00:00",
+    "dims": {
+      "lndgrid": 1,
+      "gridcell": 1,
+      "topounit": 1,
+      "landunit": 4,
+      "column": 16,
+      "pft": 32,
+      "levgrnd": 15,
+      "levsoi": 10,
+      "levurb": 5,
+      "levlak": 10,
+      "numrad": 2,
+      "month": 12,
+      "levsno": 5,
+      "ltype": 9,
+      "nvegwcs": 4,
+      "natpft": 17,
+      "string_length": 16,
+      "levdcmp": 15,
+      "levtrc": 10,
+      "hist_interval": 2,
+      "time": 8760
+    },
+    "first_file": "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2019-01-01-00000.nc",
+    "last_file": "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h1.2025-01-01-00000.nc"
+  },
+  "treatment_h0": {
+    "rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run",
+    "case": "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC",
+    "stream": "h0",
+    "n_files": 7,
+    "variables": {
+      "SR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total soil respiration (HR + root resp)",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "GPP": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "gross primary production",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "NEE": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "ER": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total ecosystem respiration, autotrophic + heterotrophic",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "AR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "autotrophic respiration (MR + GR)",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "NPP": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "net primary production",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR3_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 3",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL3_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 3",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR1_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 1",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR2_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 2",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "CWDC_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "coarse woody debris C heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL1_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 1",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL2_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 2",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL4_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 4",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR3C_TO_SOIL3C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of litter 3 C to soil 3 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL2C_TO_SOIL3C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of soil 2 C to soil 3 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL3C_TO_SOIL4C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of soil 3 C to soil 4 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      }
+    },
+    "available": true,
+    "calendar": "noleap",
+    "time_units": "days since 2019-01-01 00:00:00",
+    "dims": {
+      "lndgrid": 1,
+      "gridcell": 1,
+      "topounit": 1,
+      "landunit": 4,
+      "column": 16,
+      "pft": 32,
+      "levgrnd": 15,
+      "levsoi": 10,
+      "levurb": 5,
+      "levlak": 10,
+      "numrad": 2,
+      "month": 12,
+      "levsno": 5,
+      "ltype": 9,
+      "nvegwcs": 4,
+      "natpft": 17,
+      "string_length": 16,
+      "levdcmp": 15,
+      "levtrc": 10,
+      "hist_interval": 2,
+      "time": 1
+    },
+    "first_file": "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.h0.2019-01-01-00000.nc",
+    "last_file": "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.h0.2025-01-01-00000.nc"
+  },
+  "reference_h0": {
+    "rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_on_06b/ABBY_efc_on_06b_I20TRCNPRDCTCBC/run",
+    "case": "ABBY_efc_on_06b_I20TRCNPRDCTCBC",
+    "stream": "h0",
+    "n_files": 7,
+    "variables": {
+      "SR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total soil respiration (HR + root resp)",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "GPP": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "gross primary production",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "NEE": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "ER": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "total ecosystem respiration, autotrophic + heterotrophic",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "AR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "autotrophic respiration (MR + GR)",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "NPP": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "net primary production",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR3_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 3",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL3_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 3",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR1_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 1",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR2_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from litter 2",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "CWDC_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "coarse woody debris C heterotrophic respiration",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL1_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 1",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL2_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 2",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL4_HR": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "Het. Resp. from soil 4",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "LITR3C_TO_SOIL3C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of litter 3 C to soil 3 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL2C_TO_SOIL3C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of soil 2 C to soil 3 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      },
+      "SOIL3C_TO_SOIL4C": {
+        "present": true,
+        "units": "gC/m^2/s",
+        "long_name": "decomp. of soil 3 C to soil 4 C",
+        "cell_methods": "time: mean",
+        "dimensions": [
+          "time",
+          "lndgrid"
+        ],
+        "ndim": 2,
+        "is_gc_m2_s": true
+      }
+    },
+    "available": true,
+    "calendar": "noleap",
+    "time_units": "days since 2019-01-01 00:00:00",
+    "dims": {
+      "lndgrid": 1,
+      "gridcell": 1,
+      "topounit": 1,
+      "landunit": 4,
+      "column": 16,
+      "pft": 32,
+      "levgrnd": 15,
+      "levsoi": 10,
+      "levurb": 5,
+      "levlak": 10,
+      "numrad": 2,
+      "month": 12,
+      "levsno": 5,
+      "ltype": 9,
+      "nvegwcs": 4,
+      "natpft": 17,
+      "string_length": 16,
+      "levdcmp": 15,
+      "levtrc": 10,
+      "hist_interval": 2,
+      "time": 1
+    },
+    "first_file": "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2019-01-01-00000.nc",
+    "last_file": "ABBY_efc_on_06b_I20TRCNPRDCTCBC.elm.h0.2025-01-01-00000.nc"
+  },
+  "sr_treatment": {
+    "present_hourly": true,
+    "units": "gC/m^2/s",
+    "long_name": "total soil respiration (HR + root resp)",
+    "cell_methods": "time: mean",
+    "note": "SR is total soil respiration (HR + root respiration) when that long_name is recorded. HR is not substituted for SR."
+  },
+  "sr_reference": {
+    "present_hourly": true,
+    "units": "gC/m^2/s",
+    "long_name": "total soil respiration (HR + root resp)",
+    "cell_methods": "time: mean",
+    "note": "SR is total soil respiration (HR + root respiration) when that long_name is recorded. HR is not substituted for SR."
+  },
+  "hourly_plot_vars": [
+    "SR",
+    "HR",
+    "GPP",
+    "NEE",
+    "ER",
+    "LITR3_HR",
+    "LITR1_HR",
+    "LITR2_HR",
+    "CWDC_HR"
+  ],
+  "hourly_unavailable": {
+    "AR": {
+      "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "NPP": {
+      "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "SOIL3_HR": {
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "SOIL1_HR": {
+      "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "SOIL2_HR": {
+      "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "SOIL4_HR": {
+      "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "LITR3C_TO_SOIL3C": {
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "SOIL2C_TO_SOIL3C": {
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    },
+    "SOIL3C_TO_SOIL4C": {
+      "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+    }
+  },
+  "rolling_mean": {
+    "window_days": 30,
+    "centered": true,
+    "left_days": 14,
+    "right_days": 15,
+    "incomplete_edges": "missing",
+    "nan_in_window": "missing"
+  },
+  "assignment": "beginning_of_interval",
+  "calendar": "noleap",
+  "init_boundary": "excluded",
+  "units": "g C m^-2 day^-1 from verified gC/m^2/s \u00d7 interval duration",
+  "nee_sign": "ELM convention (negative = net C uptake)",
+  "crosscheck": {
+    "SR": {
+      "var": "SR",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 438.5573720021057,
+          "monthly_sum_gC_m2": 438.5573720021057,
+          "hourly_annual_gC_m2": 438.5573720021057,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 412.62199432349007,
+          "monthly_sum_gC_m2": 412.62199432349007,
+          "hourly_annual_gC_m2": 412.62199432349007,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 440.9867958567702,
+          "monthly_sum_gC_m2": 440.9867958567702,
+          "hourly_annual_gC_m2": 440.9867958567702,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 450.072641960287,
+          "monthly_sum_gC_m2": 450.072641960287,
+          "hourly_annual_gC_m2": 450.072641960287,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 481.5627558360575,
+          "monthly_sum_gC_m2": 481.5627558360575,
+          "hourly_annual_gC_m2": 481.5627558360575,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 482.96197985600884,
+          "monthly_sum_gC_m2": 482.96197985600884,
+          "hourly_annual_gC_m2": 482.96197985600884,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "HR": {
+      "var": "HR",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 255.75501474340854,
+          "monthly_sum_gC_m2": 255.75501474340854,
+          "hourly_annual_gC_m2": 255.75501474340854,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 251.09709793587172,
+          "monthly_sum_gC_m2": 251.09709793587172,
+          "hourly_annual_gC_m2": 251.09709793587172,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 255.56180836865678,
+          "monthly_sum_gC_m2": 255.56180836865678,
+          "hourly_annual_gC_m2": 255.56180836865678,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 247.36964640142105,
+          "monthly_sum_gC_m2": 247.36964640142105,
+          "hourly_annual_gC_m2": 247.36964640142105,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 281.35045886938315,
+          "monthly_sum_gC_m2": 281.35045886938315,
+          "hourly_annual_gC_m2": 281.35045886938315,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 279.4127984931947,
+          "monthly_sum_gC_m2": 279.4127984931947,
+          "hourly_annual_gC_m2": 279.4127984931947,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "GPP": {
+      "var": "GPP",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 1022.9004850598045,
+          "monthly_sum_gC_m2": 1022.9004850598045,
+          "hourly_annual_gC_m2": 1022.9004850598045,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 892.5024508588251,
+          "monthly_sum_gC_m2": 892.5024508588251,
+          "hourly_annual_gC_m2": 892.5024508588251,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 941.3030625946902,
+          "monthly_sum_gC_m2": 941.3030625946902,
+          "hourly_annual_gC_m2": 941.3030625946902,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 991.1461736902766,
+          "monthly_sum_gC_m2": 991.1461736902766,
+          "hourly_annual_gC_m2": 991.1461736902766,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 978.3953140517326,
+          "monthly_sum_gC_m2": 978.3953140517326,
+          "hourly_annual_gC_m2": 978.3953140517326,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 1029.0576708210124,
+          "monthly_sum_gC_m2": 1029.0576708210124,
+          "hourly_annual_gC_m2": 1029.0576708210124,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "NEE": {
+      "var": "NEE",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": -180.33797232415435,
+          "monthly_sum_gC_m2": -180.33797232415435,
+          "hourly_annual_gC_m2": -180.3379723241544,
+          "abs_daily_minus_hourly": 5.684341886080802e-14,
+          "abs_monthly_minus_hourly": 5.684341886080802e-14,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": -52.49298135175522,
+          "monthly_sum_gC_m2": -52.49298135175522,
+          "hourly_annual_gC_m2": -52.49298135175522,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": -41.83089179232465,
+          "monthly_sum_gC_m2": -41.83089179232465,
+          "hourly_annual_gC_m2": -41.83089179232465,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": -72.80015939848032,
+          "monthly_sum_gC_m2": -72.80015939848032,
+          "hourly_annual_gC_m2": -72.80015939848033,
+          "abs_daily_minus_hourly": 1.4210854715202004e-14,
+          "abs_monthly_minus_hourly": 1.4210854715202004e-14,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": -29.94905390295807,
+          "monthly_sum_gC_m2": -29.949053902958063,
+          "hourly_annual_gC_m2": -29.949053902958063,
+          "abs_daily_minus_hourly": 7.105427357601002e-15,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": -69.62946730624103,
+          "monthly_sum_gC_m2": -69.62946730624103,
+          "hourly_annual_gC_m2": -69.62946730624103,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "ER": {
+      "var": "ER",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 842.5625115978619,
+          "monthly_sum_gC_m2": 842.5625115978619,
+          "hourly_annual_gC_m2": 842.5625115978619,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 840.0094697441091,
+          "monthly_sum_gC_m2": 840.0094697441091,
+          "hourly_annual_gC_m2": 840.0094697441091,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 899.4721712606406,
+          "monthly_sum_gC_m2": 899.4721712606406,
+          "hourly_annual_gC_m2": 899.4721712606406,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 918.3460144060518,
+          "monthly_sum_gC_m2": 918.3460144060518,
+          "hourly_annual_gC_m2": 918.3460144060518,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 948.4462616925157,
+          "monthly_sum_gC_m2": 948.4462616925157,
+          "hourly_annual_gC_m2": 948.4462616925157,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 959.4282037214725,
+          "monthly_sum_gC_m2": 959.4282037214725,
+          "hourly_annual_gC_m2": 959.4282037214725,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "LITR3_HR": {
+      "var": "LITR3_HR",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 14.92121986109396,
+          "monthly_sum_gC_m2": 14.92121986109396,
+          "hourly_annual_gC_m2": 14.92121986109396,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 15.492404983103825,
+          "monthly_sum_gC_m2": 15.492404983103825,
+          "hourly_annual_gC_m2": 15.492404983103825,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 18.625562133712492,
+          "monthly_sum_gC_m2": 18.625562133712492,
+          "hourly_annual_gC_m2": 18.625562133712492,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 16.418839963418463,
+          "monthly_sum_gC_m2": 16.418839963418463,
+          "hourly_annual_gC_m2": 16.418839963418463,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 23.398759332536656,
+          "monthly_sum_gC_m2": 23.398759332536656,
+          "hourly_annual_gC_m2": 23.398759332536656,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 19.50042030970849,
+          "monthly_sum_gC_m2": 19.50042030970849,
+          "hourly_annual_gC_m2": 19.50042030970849,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "LITR1_HR": {
+      "var": "LITR1_HR",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 23.652418656456575,
+          "monthly_sum_gC_m2": 23.652418656456575,
+          "hourly_annual_gC_m2": 23.652418656456575,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 22.272850972558444,
+          "monthly_sum_gC_m2": 22.272850972558444,
+          "hourly_annual_gC_m2": 22.272850972558444,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 22.851391323109738,
+          "monthly_sum_gC_m2": 22.851391323109738,
+          "hourly_annual_gC_m2": 22.851391323109738,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 24.629855581378024,
+          "monthly_sum_gC_m2": 24.629855581378024,
+          "hourly_annual_gC_m2": 24.629855581378024,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 25.55464601650783,
+          "monthly_sum_gC_m2": 25.55464601650783,
+          "hourly_annual_gC_m2": 25.55464601650783,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 25.55854429422766,
+          "monthly_sum_gC_m2": 25.55854429422766,
+          "hourly_annual_gC_m2": 25.55854429422766,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "LITR2_HR": {
+      "var": "LITR2_HR",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 83.91383420598686,
+          "monthly_sum_gC_m2": 83.91383420598686,
+          "hourly_annual_gC_m2": 83.91383420598686,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 78.82520596306222,
+          "monthly_sum_gC_m2": 78.82520596306222,
+          "hourly_annual_gC_m2": 78.82520596306222,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 71.97878754176372,
+          "monthly_sum_gC_m2": 71.97878754176372,
+          "hourly_annual_gC_m2": 71.97878754176372,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 70.70380368382985,
+          "monthly_sum_gC_m2": 70.70380368382985,
+          "hourly_annual_gC_m2": 70.70380368382985,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 79.1159307039834,
+          "monthly_sum_gC_m2": 79.1159307039834,
+          "hourly_annual_gC_m2": 79.1159307039834,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 81.05847944354991,
+          "monthly_sum_gC_m2": 81.05847944354991,
+          "hourly_annual_gC_m2": 81.05847944354991,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    },
+    "CWDC_HR": {
+      "var": "CWDC_HR",
+      "ok": true,
+      "rtol": 1e-08,
+      "atol": 1e-06,
+      "years": [
+        {
+          "year": 2019,
+          "daily_total_gC_m2": 0.0,
+          "monthly_sum_gC_m2": 0.0,
+          "hourly_annual_gC_m2": 0.0,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2020,
+          "daily_total_gC_m2": 0.0,
+          "monthly_sum_gC_m2": 0.0,
+          "hourly_annual_gC_m2": 0.0,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2021,
+          "daily_total_gC_m2": 0.0,
+          "monthly_sum_gC_m2": 0.0,
+          "hourly_annual_gC_m2": 0.0,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2022,
+          "daily_total_gC_m2": 0.0,
+          "monthly_sum_gC_m2": 0.0,
+          "hourly_annual_gC_m2": 0.0,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2023,
+          "daily_total_gC_m2": 0.0,
+          "monthly_sum_gC_m2": 0.0,
+          "hourly_annual_gC_m2": 0.0,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        },
+        {
+          "year": 2024,
+          "daily_total_gC_m2": 0.0,
+          "monthly_sum_gC_m2": 0.0,
+          "hourly_annual_gC_m2": 0.0,
+          "abs_daily_minus_hourly": 0.0,
+          "abs_monthly_minus_hourly": 0.0,
+          "match_daily": true,
+          "match_monthly": true
+        }
+      ]
+    }
+  },
+  "note": "Hourly-derived daily/monthly products only. Annual h0 mean \u00d7 duration is not expanded into daily values. Nested HR components are not summed as independent fluxes."
+}

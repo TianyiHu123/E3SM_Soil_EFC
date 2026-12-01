@@ -7,13 +7,22 @@
   "k_soil3_provenance": {
     "treatment": {
       "n_recorded": 52560,
+      "n_missing_recorded": 0,
       "n_reconstructed": 0,
-      "label": "recorded"
+      "allow_reconstruct": false,
+      "label": "recorded",
+      "role": "recorded",
+      "independent_validation": true
     },
     "reference": {
       "n_recorded": 0,
+      "n_missing_recorded": 52560,
       "n_reconstructed": 52560,
-      "label": "reconstructed_native_TxW"
+      "allow_reconstruct": true,
+      "label": "reconstructed_native_TxW",
+      "role": "diagnostic_only_not_independent_validation",
+      "independent_validation": false,
+      "note": "Native T\u00d7W reconstruction of a missing recorded K_SOIL3 is a labeled diagnostic. Agreement with the construction formula is not independent validation of the reference SOIL3 rate."
     }
   },
   "validation_acceptance": "PASS",
@@ -61,6 +70,84 @@
     "hourly_SOIL2C_TO_SOIL3C",
     "hourly_SOIL3C_TO_SOIL4C"
   ],
+  "flux_time_series": {
+    "hourly_plot_vars": [
+      "SR",
+      "HR",
+      "GPP",
+      "NEE",
+      "ER",
+      "LITR3_HR",
+      "LITR1_HR",
+      "LITR2_HR",
+      "CWDC_HR"
+    ],
+    "hourly_unavailable": {
+      "AR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "NPP": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL3_HR": {
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL1_HR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL2_HR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL4_HR": {
+        "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC": "absent_h1",
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "LITR3C_TO_SOIL3C": {
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL2C_TO_SOIL3C": {
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      },
+      "SOIL3C_TO_SOIL4C": {
+        "ABBY_efc_on_06b_I20TRCNPRDCTCBC": "absent_h1"
+      }
+    },
+    "sr": {
+      "present_hourly": true,
+      "units": "gC/m^2/s",
+      "long_name": "total soil respiration (HR + root resp)",
+      "cell_methods": "time: mean",
+      "note": "SR is total soil respiration (HR + root respiration) when that long_name is recorded. HR is not substituted for SR."
+    }
+  },
+  "endpoint_sampling": {
+    "TOTSOMC_TOTLITC_restart": "ELM restart column-0 diagnostics (totsomc, totlitc); instantaneous state at the restart instant",
+    "h1_last_hour": "h1 last physical hour ending at the boundary (cell_methods=time: mean over that hour), not an instantaneous state",
+    "h0_annual_mean": "h0 averaging-period mean; not a state at a time and not used as an endpoint here (see annual_mean_stocks)",
+    "excluded": "unweighted sums of litr3c_vr / cwdc_vr are not used"
+  },
+  "restart_dates_available": {
+    "on": [
+      "2020-01-01",
+      "2021-01-01",
+      "2022-01-01",
+      "2023-01-01",
+      "2024-01-01",
+      "2025-01-01"
+    ],
+    "off": [
+      "2020-01-01",
+      "2021-01-01",
+      "2022-01-01",
+      "2023-01-01",
+      "2024-01-01",
+      "2025-01-01"
+    ]
+  },
   "figure_files": {
     "fig01": [
       "figures/06b2_l3s3/vs_l3only/fig01_efc_vs_tw.png",
@@ -105,6 +192,14 @@
     "fig06b": [
       "figures/06b2_l3s3/vs_l3only/fig06b_event_h2osoi.png",
       "figures/06b2_l3s3/vs_l3only/fig06b_event_h2osoi.pdf"
+    ],
+    "fig08a": [
+      "figures/06b2_l3s3/vs_l3only/fig08a_daily_flux_abs.png",
+      "figures/06b2_l3s3/vs_l3only/fig08a_daily_flux_abs.pdf"
+    ],
+    "fig08b": [
+      "figures/06b2_l3s3/vs_l3only/fig08b_daily_flux_diff.png",
+      "figures/06b2_l3s3/vs_l3only/fig08b_daily_flux_diff.pdf"
     ]
   },
   "tables_dir": "figures/06b2_l3s3/vs_l3only/tables",

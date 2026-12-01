@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --time=00:40:00
+#SBATCH --time=01:20:00
 #SBATCH --constraint=cpu
 #SBATCH --qos=shared
 #SBATCH --account=m4803
@@ -10,9 +10,13 @@
 #SBATCH --error=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/log/slurm_06b2_diag_%j.err
 
 set -euo pipefail
+export MPLBACKEND=Agg
 PY=/global/common/software/m4803/conda/envs/OLMT_pm_TianyiPY311/bin/python
 CAMP=/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc
 cd "$CAMP"
+
+$PY tests/efc/test_hist_lib.py
+$PY tests/efc/test_06b2_closeout.py
 
 $PY scripts/validate_olmt_06b2.py --stage all --out log/06b2_l3s3_validation_summary.json
 

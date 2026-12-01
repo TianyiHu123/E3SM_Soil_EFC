@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import efc_hist_lib as L
+import efc_flux_series_06b2 as F
 import plot_efc_diagnostics_05b as P
 
 CAMP = P.CAMP
@@ -25,7 +26,9 @@ OFF_C = P.OFF_C
 ZERO_C = P.ZERO_C
 CMAP = P.CMAP
 
-FLUX_PREF = ["GPP", "ER", "HR", "LITR3_HR", "SOIL3_HR", "NEE"]
+FLUX_PREF = ["SR", "GPP", "ER", "HR", "LITR3_HR", "SOIL3_HR", "NEE"]
+L3_C = "#fdae6b"
+L3S3_C = ON_C
 STOCK = ["LITR3C", "SOIL3C", "TOTLITC", "TOTSOMC", "TOTSOMN"]
 STOCK_LAB = {
     "LITR3C": r"LITR3C (g C m$^{-2}$)",
@@ -37,8 +40,27 @@ STOCK_LAB = {
 XFER = ["LITR3C_TO_SOIL3C", "SOIL2C_TO_SOIL3C", "SOIL3C_TO_SOIL4C"]
 WANT = ["K_LITR1", "K_LITR2", "K_LITR3", "K_SOIL3",
         "T_SCALAR", "W_SCALAR", "O_SCALAR", "TSOI", "H2OSOI",
-        "LITR3C", "SOIL3C", "LITR3_HR", "SOIL3_HR", "HR",
-        "TOTSOMC", "TOTSOMN", "TOTLITC", "GPP", "NEE", "ER"] + XFER
+        "LITR3C", "SOIL3C", "LITR3_HR", "SOIL3_HR", "HR", "SR",
+        "TOTSOMC", "TOTSOMN", "TOTLITC", "GPP", "NEE", "ER",
+        "LITR1_HR", "LITR2_HR", "CWDC_HR", "NPP", "AR"] + XFER
+
+CASES_3 = [
+    ("OFF", CAMP + "/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run",
+     "ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC", OFF_C),
+    ("LITR3-only ON", CAMP + "/ABBY/efc_on_06b/ABBY_efc_on_06b_I20TRCNPRDCTCBC/run",
+     "ABBY_efc_on_06b_I20TRCNPRDCTCBC", L3_C),
+    ("LITR3+SOIL3 ON", CAMP + "/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run",
+     "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC", L3S3_C),
+]
+
+
+def _case_color(label):
+    s = (label or "").lower()
+    if "off" in s:
+        return OFF_C
+    if "litr3-only" in s or "l3-only" in s or "l3only" in s:
+        return L3_C
+    return L3S3_C
 
 
 def _yr(block, y):
@@ -187,11 +209,11 @@ def fig_fluxes(summary, outdir, treat_lab, ref_lab):
     fr = summary["annual_flux_response"]
     years = YEARS
     x = np.arange(len(years))
-    fig, axes = plt.subplots(2, 1, figsize=(8.8, 6.6),
-                             gridspec_kw={"height_ratios": [1.35, 1], "hspace": 0.32})
+    fig, axes = plt.subplots(2, 1, figsize=(9.2, 7.2),
+                             gridspec_kw={"height_ratios": [1.35, 1], "hspace": 0.38})
     ax = axes[0]
     width = 0.13
-    colors = {"GPP": "#1b9e77", "ER": "#d95f02", "HR": "#7570b3",
+    colors = {"SR": "#6a3d9a", "GPP": "#1b9e77", "ER": "#d95f02", "HR": "#7570b3",
               "LITR3_HR": "#e7298a", "SOIL3_HR": "#a6761d", "NEE": "#000000"}
     plotted = []
     for i, v in enumerate(FLUX_PREF):
@@ -213,10 +235,8 @@ def fig_fluxes(summary, outdir, treat_lab, ref_lab):
     ax.set_ylabel(r"Annual $\Delta$ (g C m$^{-2}$)")
     ax.set_title(f"Annual signed flux difference ({treat_lab} − {ref_lab}); "
                  "duration-integrated hourly where both streams record the field")
-    ax.legend(loc="upper right", ncol=6, frameon=False)
-    note = ("LITR3_HR and SOIL3_HR are components of HR; not stacked with HR. "
-            "Missing hourly contrasts are omitted (see annual h0 table).")
-    ax.text(0.01, 0.98, note, transform=ax.transAxes, va="top", ha="left", fontsize=7.5)
+    ax.margins(y=0.18)
+    handles, labels = ax.get_legend_handles_labels()
 
     ax = axes[1]
     for v in plotted:
@@ -226,8 +246,16 @@ def fig_fluxes(summary, outdir, treat_lab, ref_lab):
     ax.set_ylabel(r"Cumulative $\Delta$ (g C m$^{-2}$)")
     ax.set_xlabel("Year (noleap)")
     ax.set_xticks(years)
-    ax.legend(loc="best", ncol=6, frameon=False)
     ax.set_title("Cumulative treatment−reference (end of each year)")
+    if handles:
+        fig.legend(handles, labels, loc="upper center", ncol=min(7, max(1, len(plotted))),
+                   frameon=False, bbox_to_anchor=(0.5, 1.02), fontsize=8)
+    fig.text(0.5, 0.01,
+             "LITR3_HR and SOIL3_HR are components of HR and are not stacked with HR. "
+             "SR is total soil respiration (HR + root respiration), not a substitute for HR. "
+             "Missing hourly contrasts are omitted (see annual h0 table).",
+             ha="center", va="bottom", fontsize=7.5)
+    fig.subplots_adjust(bottom=0.12, top=0.88)
     return P.save_both(fig, outdir, "fig03_carbon_fluxes")
 
 
@@ -276,8 +304,9 @@ def fig_stocks(summary, monthly, outdir, treat_lab, ref_lab):
     for ax in axes[-1]:
         ax.set_xticks(xt); ax.set_xticklabels(xl)
         ax.set_xlabel("Year (noleap)")
-    fig.suptitle("Stocks: monthly means vs annual means (circles) and "
-                 "boundary-hour means (squares). Restart states are instantaneous endpoints.",
+    fig.suptitle("Stocks: monthly means vs h0 annual means (circles) and "
+                 "h1 last-hour means (squares). Restart TOTSOMC/TOTLITC are instantaneous "
+                 "states (see endpoint tables); an averaging period is not a state at a time.",
                  fontsize=9, y=0.995)
     return P.save_both(fig, outdir, "fig04_stocks")
 
@@ -374,7 +403,7 @@ def fig_hydro(daily, events, outdir):
 
 
 def fig6_event(on_phys, off_phys, zsoi, event, title, fname, outdir,
-               treat_lab, ref_lab, pad_hours=36):
+               treat_lab, ref_lab, pad_hours=36, ref_ksoil3_recon=False):
     peak = P._parse_ts(event["begin"])
     lo = peak - __import__("datetime").timedelta(hours=pad_hours)
     hi = peak + __import__("datetime").timedelta(hours=pad_hours)
@@ -415,15 +444,23 @@ def fig6_event(on_phys, off_phys, zsoi, event, title, fname, outdir,
     dur_lo = idx_of(P._parse_ts(event["duration_begin"]))
     dur_hi = idx_of(P._parse_ts(event["duration_end"]))
     for ax, v in zip(axes, vars_):
-        ax.plot(x, series[v]["off"], color=OFF_C, lw=1.1, label=ref_lab)
-        ax.plot(x, series[v]["on"], color=ON_C, lw=1.1, label=treat_lab)
+        off_lab = ref_lab
+        off_ls = "-"
+        if v == "K_SOIL3" and ref_ksoil3_recon:
+            off_lab = f"{ref_lab} (reconstructed native T×W)"
+            off_ls = "--"
+        ax.plot(x, series[v]["off"], color=_case_color(ref_lab), lw=1.1,
+                ls=off_ls, label=off_lab)
+        ax.plot(x, series[v]["on"], color=_case_color(treat_lab), lw=1.1,
+                label=treat_lab)
         ax.axvline(t0, color="k", lw=0.7, ls="--")
         ax.axvspan(dur_lo, dur_hi, color="#f0e442", alpha=0.25, lw=0)
         ax.set_ylabel(f"{v}\n({units[v]})")
         if v in ("K_LITR3", "K_SOIL3"):
             ax.ticklabel_format(axis="y", style="sci", scilimits=(-4, 4))
-        if v == vars_[0]:
-            ax.legend(loc="upper right", ncol=2, frameon=False)
+        if v == vars_[0] or (v == "K_SOIL3" and ref_ksoil3_recon):
+            ax.legend(loc="upper right", ncol=1 if v == "K_SOIL3" else 2,
+                      frameon=False, fontsize=7)
     step = 12
     tick_i = list(range(0, max(len(begins), 1), step)) or [0]
     if begins and tick_i[-1] != len(begins) - 1:
@@ -442,6 +479,174 @@ def fig6_event(on_phys, off_phys, zsoi, event, title, fname, outdir,
     axes[-1].set_xlabel("Local noleap date (MM-DD) and hour")
     fig.subplots_adjust(top=0.88)
     return P.save_both(fig, outdir, fname)
+
+
+def fig08a_daily_abs(series_t, series_r, vars_, outdir, treat_lab, ref_lab):
+    """Daily absolute flux time series, one panel per available variable."""
+    x = np.arange(NDAY, dtype=float)
+    xt, xl = P.year_ticks()
+    n = len(vars_)
+    fig, axes = plt.subplots(n, 1, figsize=(9.6, 1.72 * n + 1.4), sharex=True,
+                             gridspec_kw={"hspace": 0.16})
+    if n == 1:
+        axes = [axes]
+    ct, cr = _case_color(treat_lab), _case_color(ref_lab)
+    for ax, v in zip(axes, vars_):
+        ax.plot(x, series_r[v]["values"], color=cr, lw=0.7, label=ref_lab)
+        ax.plot(x, series_t[v]["values"], color=ct, lw=0.7, label=treat_lab)
+        ax.set_ylabel(v, fontsize=8)
+        ax.set_xlim(0, NDAY)
+        if v == vars_[0]:
+            ax.legend(loc="upper right", ncol=2, frameon=False)
+            ax.set_title("Daily flux totals (g C m$^{-2}$ day$^{-1}$); "
+                         "ELM NEE sign convention (negative = net uptake). "
+                         "Incomplete days omitted, not zero-filled.")
+    axes[-1].set_xticks(xt); axes[-1].set_xticklabels(xl)
+    axes[-1].set_xlabel("Year (noleap)")
+    return P.save_both(fig, outdir, "fig08a_daily_flux_abs")
+
+
+def fig08b_daily_diff(diffs, vars_, outdir, treat_lab, ref_lab):
+    x = np.arange(NDAY, dtype=float)
+    xt, xl = P.year_ticks()
+    n = len(vars_)
+    fig, axes = plt.subplots(n, 1, figsize=(9.6, 1.72 * n + 1.4), sharex=True,
+                             gridspec_kw={"hspace": 0.16})
+    if n == 1:
+        axes = [axes]
+    for ax, v in zip(axes, vars_):
+        ax.plot(x, diffs[v]["values"], color="#6a3d9a", lw=0.45, alpha=0.85,
+                label="daily difference")
+        ax.plot(x, diffs[v]["rolling30"], color="#e6550d", lw=1.1,
+                label="30-day centered rolling mean")
+        ax.axhline(0, color=ZERO_C, lw=0.6)
+        ax.set_ylabel(v)
+        ax.set_xlim(0, NDAY)
+        if v == vars_[0]:
+            ax.legend(loc="upper right", ncol=2, frameon=False)
+            ax.set_title(f"Daily flux difference ({treat_lab} − {ref_lab}); "
+                         "30-day centered full-window mean "
+                         "(14 d before + day + 15 d after); incomplete edges omitted.")
+    axes[-1].set_xticks(xt); axes[-1].set_xticklabels(xl)
+    axes[-1].set_xlabel("Year (noleap)")
+    return P.save_both(fig, outdir, "fig08b_daily_flux_diff")
+
+
+def fig09_three_case_monthly(monthly_by_case, vars_, outdir):
+    """Consolidated monthly mean daily flux for OFF, LITR3-only, LITR3+SOIL3."""
+    n = len(vars_)
+    fig, axes = plt.subplots(n, 1, figsize=(9.4, 1.6 * n + 1.3), sharex=True,
+                             gridspec_kw={"hspace": 0.14})
+    if n == 1:
+        axes = [axes]
+    xt, xl = P.year_ticks()
+    for ax, v in zip(axes, vars_):
+        ymin, ymax = None, None
+        for lab, color in (("OFF", OFF_C), ("LITR3-only ON", L3_C),
+                           ("LITR3+SOIL3 ON", L3S3_C)):
+            months = monthly_by_case[lab][v]["months"]
+            xs, ys = [], []
+            for m in months:
+                if not m.get("available") or m.get("mean_daily_gC_m2_d") is None:
+                    continue
+                xs.append(P.ymd_index(m["year"], m["month"], 15) + 0.5)
+                ys.append(m["mean_daily_gC_m2_d"])
+            if not xs:
+                continue
+            ax.plot(xs, ys, color=color, lw=1.05, label=lab)
+            lo, hi = float(np.min(ys)), float(np.max(ys))
+            ymin = lo if ymin is None else min(ymin, lo)
+            ymax = hi if ymax is None else max(ymax, hi)
+        ax.set_ylabel(v)
+        ax.set_xlim(0, NDAY)
+        if ymin is not None:
+            pad = 0.08 * (ymax - ymin if ymax > ymin else abs(ymax) + 1.0)
+            ax.set_ylim(ymin - pad, ymax + pad)
+        if v == vars_[0]:
+            ax.legend(loc="upper right", ncol=3, frameon=False)
+            ax.set_title("Monthly mean daily flux (g C m$^{-2}$ day$^{-1}$): "
+                         "monthly integral / n complete physical days. "
+                         "ELM NEE sign convention.")
+    axes[-1].set_xticks(xt); axes[-1].set_xticklabels(xl)
+    axes[-1].set_xlabel("Year (noleap)")
+    return P.save_both(fig, outdir, "fig09_three_case_monthly_flux")
+
+
+def _fig09_from_cases(parent, phys_by_label=None):
+    """Build Fig09 plus three-case daily/monthly CSV from existing history."""
+    issues = []
+    phys_by_label = dict(phys_by_label or {})
+    inventories = {}
+    phys = {}
+    for lab, run, case, _c in CASES_3:
+        inventories[lab] = F.inventory_history(run, case, "h1")
+        inventories[lab]["h0"] = F.inventory_history(run, case, "h0")
+        if lab in phys_by_label:
+            phys[lab] = phys_by_label[lab]
+        else:
+            s = L.load_stream(run, case, "h1", WANT, issues, lab)
+            if s is None:
+                print("fig09 load failed", lab, issues)
+                return None
+            p, _, _ = L.physical_records(s, start_ymd=START)
+            phys[lab] = p
+    plot_vars, unavail = F.choose_plot_vars(*[inventories[lab] for lab, *_ in CASES_3])
+    core_first = [v for v in F.PREFERRED if v in plot_vars]
+    plot_vars = core_first + [v for v in plot_vars if v not in core_first]
+    series = {lab: {v: F.series_for_case(phys[lab], inventories[lab], v)
+                    for v in plot_vars} for lab, *_ in CASES_3}
+    monthly_by_case = {lab: {v: series[lab][v]["monthly"] for v in plot_vars}
+                       for lab, *_ in CASES_3}
+    tdir = os.path.join(parent, "tables")
+    os.makedirs(tdir, exist_ok=True)
+    dates = F.date_axis()
+    for v in plot_vars:
+        F.write_daily_csv(
+            os.path.join(tdir, f"three_case_daily_flux_{v}.csv"), dates,
+            {lab: series[lab][v] for lab, *_ in CASES_3})
+        F.write_monthly_csv(
+            os.path.join(tdir, f"three_case_monthly_flux_{v}.csv"),
+            {lab: monthly_by_case[lab][v] for lab, *_ in CASES_3})
+    import json
+    json.dump({
+        "hourly_plot_vars": plot_vars,
+        "hourly_unavailable": unavail,
+        "inventories": inventories,
+        "sr": {lab: F.sr_definition(inventories[lab]) for lab, *_ in CASES_3},
+        "crosscheck": {lab: {v: series[lab][v]["crosscheck"] for v in plot_vars}
+                       for lab, *_ in CASES_3},
+        "load_issues": issues,
+        "aggregation": {
+            "daily": "hourly rate × interval duration; complete 24 h days only",
+            "monthly": "monthly integral / n complete physical days",
+            "calendar": "noleap",
+            "assignment": "beginning_of_interval",
+            "init_boundary": "excluded",
+        },
+    }, open(os.path.join(tdir, "three_case_flux_provenance.json"), "w"),
+        indent=2, default=str)
+    if not plot_vars:
+        return None
+    return fig09_three_case_monthly(monthly_by_case, plot_vars, parent)
+
+
+def _export_flux_products(outdir, treat_lab, ref_lab, series_t, series_r,
+                          diffs, vars_, provenance):
+    tdir = os.path.join(outdir, "tables")
+    os.makedirs(tdir, exist_ok=True)
+    dates = F.date_axis()
+    paths = {}
+    for v in vars_:
+        paths[f"daily_{v}"] = F.write_daily_csv(
+            os.path.join(tdir, f"daily_flux_{v}.csv"), dates,
+            {treat_lab: series_t[v], ref_lab: series_r[v]}, diffs[v])
+        F.write_monthly_csv(
+            os.path.join(tdir, f"monthly_flux_{v}.csv"),
+            {treat_lab: series_t[v]["monthly"], ref_lab: series_r[v]["monthly"]})
+    import json
+    json.dump(provenance, open(os.path.join(tdir, "flux_variable_provenance.json"), "w"),
+              indent=2, default=str)
+    return paths
 
 
 def tables(summary, outdir):
@@ -502,7 +707,7 @@ def three_case_table(outdir):
         ("LITR3+SOIL3", CAMP + "/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run",
          "ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC"),
     ]
-    vars_ = ["GPP", "NEE", "ER", "HR", "LITR3_HR", "SOIL3_HR",
+    vars_ = ["SR", "AR", "NPP", "GPP", "NEE", "ER", "HR", "LITR3_HR", "SOIL3_HR",
              "LITR3C", "SOIL3C", "TOTLITC", "TOTSOMC", "TOTSOMN"]
     from netCDF4 import Dataset
     import glob, cftime
@@ -560,13 +765,19 @@ def main():
         return 1
     fkey, efc = L.load_forcing(a.forcing)
     zsoi = np.asarray(on["zsoi"][:NLEV], float)
-    depth = L.depth_factor(zsoi)
+    efold = ((summary.get("params") or {}).get("decomp_depth_efolding_treatment")
+             or L.DECOMP_DEPTH_EFOLDING)
+    depth = L.depth_factor(zsoi, efolding=efold)
     ks3 = L.ksec(L.K_S3)
     on_phys, _, _ = L.physical_records(on, start_ymd=START)
     off_phys, _, _ = L.physical_records(off, start_ymd=START)
     from analyze_efc_historical_06b2 import ensure_k_soil3
-    ensure_k_soil3(on_phys, ks3, depth, {})
-    ensure_k_soil3(off_phys, ks3, depth, {})
+    kprov = summary.get("k_soil3_provenance") or {}
+    # Never reconstruct a missing required treatment rate.
+    ref_allow = bool((kprov.get("reference") or {}).get("allow_reconstruct"))
+    if not ref_allow:
+        ref_allow = any("K_SOIL3" not in rec["vars"] for rec in off_phys.values())
+    ensure_k_soil3(off_phys, ks3, depth, {}, allow_reconstruct=ref_allow)
     daily, monthly = aggregate(on_phys, off_phys, fkey, efc, zsoi, ks3, depth)
 
     files = {}
@@ -585,14 +796,70 @@ def main():
     ev = summary["identified_events"]
     tlab = f"Focused event: TSOI maximum |Δ| ({ev['tsoi_max_abs']['begin']})"
     hlab = f"Focused event: H2OSOI maximum |Δ| ({ev['h2osoi_max_abs']['begin']})"
+    ref_ksoil3_recon = not daily["k_soil3_off_recorded"]
     files["fig06a"] = fig6_event(on_phys, off_phys, zsoi, ev["tsoi_max_abs"],
                                  tlab, "fig06a_event_tsoi", a.outdir,
-                                 a.treatment_label, a.reference_label)
+                                 a.treatment_label, a.reference_label,
+                                 ref_ksoil3_recon=ref_ksoil3_recon)
     files["fig06b"] = fig6_event(on_phys, off_phys, zsoi, ev["h2osoi_max_abs"],
                                  hlab, "fig06b_event_h2osoi", a.outdir,
-                                 a.treatment_label, a.reference_label)
+                                 a.treatment_label, a.reference_label,
+                                 ref_ksoil3_recon=ref_ksoil3_recon)
+
+    inv_t = F.inventory_history(a.treatment_run, a.treatment_case, "h1")
+    inv_r = F.inventory_history(a.reference_run, a.reference_case, "h1")
+    inv_t_h0 = F.inventory_history(a.treatment_run, a.treatment_case, "h0")
+    inv_r_h0 = F.inventory_history(a.reference_run, a.reference_case, "h0")
+    plot_vars, unavail = F.choose_plot_vars(inv_t, inv_r)
+    # Keep CORE first, then extras that both streams record hourly.
+    core_first = [v for v in F.PREFERRED if v in plot_vars]
+    extras = [v for v in plot_vars if v not in core_first]
+    plot_vars = core_first + extras
+    series_t = {v: F.series_for_case(on_phys, inv_t, v) for v in plot_vars}
+    series_r = {v: F.series_for_case(off_phys, inv_r, v) for v in plot_vars}
+    diffs = {v: F.pair_diff(series_t[v], series_r[v]) for v in plot_vars}
+    flux_prov = {
+        "treatment_h1": inv_t, "reference_h1": inv_r,
+        "treatment_h0": inv_t_h0, "reference_h0": inv_r_h0,
+        "sr_treatment": F.sr_definition(inv_t),
+        "sr_reference": F.sr_definition(inv_r),
+        "hourly_plot_vars": plot_vars,
+        "hourly_unavailable": unavail,
+        "rolling_mean": {
+            "window_days": F.ROLL_WINDOW, "centered": True,
+            "left_days": F.ROLL_LEFT, "right_days": F.ROLL_RIGHT,
+            "incomplete_edges": "missing",
+            "nan_in_window": "missing",
+        },
+        "assignment": "beginning_of_interval",
+        "calendar": "noleap",
+        "init_boundary": "excluded",
+        "units": "g C m^-2 day^-1 from verified gC/m^2/s × interval duration",
+        "nee_sign": "ELM convention (negative = net C uptake)",
+        "crosscheck": {v: series_t[v]["crosscheck"] for v in plot_vars},
+        "note": ("Hourly-derived daily/monthly products only. Annual h0 mean × "
+                 "duration is not expanded into daily values. Nested HR "
+                 "components are not summed as independent fluxes."),
+    }
+    if plot_vars:
+        files["fig08a"] = fig08a_daily_abs(
+            series_t, series_r, plot_vars, a.outdir,
+            a.treatment_label, a.reference_label)
+        files["fig08b"] = fig08b_daily_diff(
+            diffs, plot_vars, a.outdir, a.treatment_label, a.reference_label)
+        _export_flux_products(a.outdir, a.treatment_label, a.reference_label,
+                              series_t, series_r, diffs, plot_vars, flux_prov)
+
     tdir = tables(summary, a.outdir)
-    three = three_case_table(os.path.dirname(a.outdir)) if a.three_case_table else None
+    three = None
+    if a.three_case_table:
+        parent = os.path.dirname(a.outdir)
+        three = three_case_table(parent)
+        fig09 = _fig09_from_cases(
+            parent,
+            phys_by_label={"LITR3+SOIL3 ON": on_phys, "OFF": off_phys})
+        if fig09:
+            files["fig09"] = fig09
     stats = {
         "phase": "06B2",
         "pair_name": summary.get("pair_name"),
@@ -606,6 +873,14 @@ def main():
             for k in ("tsoi_max_abs", "h2osoi_max_abs")
         },
         "unavailable_hourly_flux_contrasts": summary.get("unavailable_hourly_flux_contrasts"),
+        "flux_time_series": {
+            "hourly_plot_vars": plot_vars,
+            "hourly_unavailable": unavail,
+            "sr": flux_prov.get("sr_treatment"),
+        },
+        "endpoint_sampling": (summary.get("endpoint_stocks") or {}).get("sampling"),
+        "restart_dates_available": (summary.get("endpoint_stocks") or {}).get(
+            "restart_dates_available"),
         "figure_files": {k: list(v) for k, v in files.items()},
         "tables_dir": tdir,
         "three_case_table": three,
