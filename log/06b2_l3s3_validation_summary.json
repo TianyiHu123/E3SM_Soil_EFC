@@ -183,9 +183,121 @@
     "(seq_mct_drv): ===============          SUCCESSFUL TERMINATION OF CPL7-e3sm ==============="
   ],
   "off_sidecar": "&efc_lignin_inparm\n  use_efc_lignin = .false.\n/\n",
-  "off_elm_in": {},
+  "off_elm_in": {
+    "dtime": "3600",
+    "use_vertsoilc": ".true.",
+    "use_nofire": ".true.",
+    "finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc'",
+    "paramfile": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/clm_params.nc'",
+    "fsurdat": "'/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc'",
+    "hist_fincl2": "'GPP', 'NEE', 'ER', 'SR', 'HR', 'H2OSOI', 'TSOI', 'SMP', 'CWDC', 'LITR1C', 'LITR2C', 'LITR3C', 'SOIL1C', 'SOIL2C', 'SOIL3C', 'SOIL4C', 'CWDC_HR', 'LITR1_HR', 'LITR2_HR', 'LITR3_HR', 'SOIL3_HR', 'T_SCALAR', 'W_SCALAR', 'O_SCALAR', 'K_LITR1', 'K_LITR2', 'K_LITR3', 'K_SOIL3', 'LITR3C_TO_SOIL3C', 'SOIL2C_TO_SOIL3C', 'SOIL3C_TO_SOIL4C', 'TOTSOMC', 'TOTSOMN', 'TOTLITC', 'SOIL3C_vr'",
+    "hist_nhtfrq": "-8760,-1",
+    "hist_mfilt": "1,8760",
+    "spinup_state": "0"
+  },
+  "off_effective_inputs": {
+    "rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run",
+    "namelist_path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/lnd_in",
+    "namelist_kind": "lnd_in",
+    "namelist_present": {
+      "dtime": "3600",
+      "use_vertsoilc": ".true.",
+      "use_nofire": ".true.",
+      "finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc'",
+      "paramfile": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/clm_params.nc'",
+      "fsurdat": "'/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc'",
+      "hist_fincl2": "'GPP', 'NEE', 'ER', 'SR', 'HR', 'H2OSOI', 'TSOI', 'SMP', 'CWDC', 'LITR1C', 'LITR2C', 'LITR3C', 'SOIL1C', 'SOIL2C', 'SOIL3C', 'SOIL4C', 'CWDC_HR', 'LITR1_HR', 'LITR2_HR', 'LITR3_HR', 'SOIL3_HR', 'T_SCALAR', 'W_SCALAR', 'O_SCALAR', 'K_LITR1', 'K_LITR2', 'K_LITR3', 'K_SOIL3', 'LITR3C_TO_SOIL3C', 'SOIL2C_TO_SOIL3C', 'SOIL3C_TO_SOIL4C', 'TOTSOMC', 'TOTSOMN', 'TOTLITC', 'SOIL3C_vr'",
+      "hist_nhtfrq": "-8760,-1",
+      "hist_mfilt": "1,8760",
+      "spinup_state": "0"
+    },
+    "namelist_missing": [
+      "hist_fincl1",
+      "decomp_depth_efolding"
+    ],
+    "dtime_s": 3600.0,
+    "dtime_from_namelist": true,
+    "use_vertsoilc": true,
+    "finidat": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc",
+      "exists": true,
+      "sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+      "matches_intended": true
+    },
+    "fsurdat": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc",
+      "exists": true
+    },
+    "paramfile_staged": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/clm_params.nc",
+      "exists": true,
+      "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9",
+      "params": {
+        "k_l1": 1.20397280432594,
+        "k_l2": 0.0725706928348355,
+        "k_l3": 0.0140989243795016,
+        "k_s1": 0.0725706928348355,
+        "k_s2": 0.0140989243795016,
+        "k_s3": 0.0014009809156281,
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
+      }
+    },
+    "paramfile_source": {
+      "path": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "exists": true,
+      "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9",
+      "params": {
+        "k_l1": 1.20397280432594,
+        "k_l2": 0.0725706928348355,
+        "k_l3": 0.0140989243795016,
+        "k_s1": 0.0725706928348355,
+        "k_s2": 0.0140989243795016,
+        "k_s3": 0.0014009809156281,
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
+      }
+    },
+    "paramfile_values_match_source": true,
+    "decomp_depth_efolding": {
+      "namelist_present": false,
+      "namelist_raw": null,
+      "source_module": "/global/homes/t/tianyihu/E3SM_Hu/components/elm/src/biogeochem/SharedParamsMod.F90",
+      "source_read": "ParamsShareInst%decomp_depth_efolding from paramfile variable decomp_depth_efolding",
+      "staged_paramfile_value": 0.33,
+      "source_paramfile_value": 0.33,
+      "verified_from": "staged_paramfile via ParamsShareInst read path",
+      "value": 0.33,
+      "source_module_exists": true,
+      "source_module_read_confirmed": true
+    },
+    "sidecar": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/efc_lignin.nml",
+      "exists": true,
+      "use_efc_lignin_true": false,
+      "use_efc_lignin_false": true,
+      "efc_lignin_file": null,
+      "forcing_sha256": null,
+      "forcing_exists": false
+    },
+    "datm": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/datm_in",
+      "exists": true,
+      "clm1pt_stream_line": "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+      "yearAlign": "2018",
+      "yearFirst": "2018",
+      "yearLast": "2024"
+    },
+    "history": {
+      "hist_fincl2": "'GPP', 'NEE', 'ER', 'SR', 'HR', 'H2OSOI', 'TSOI', 'SMP', 'CWDC', 'LITR1C', 'LITR2C', 'LITR3C', 'SOIL1C', 'SOIL2C', 'SOIL3C', 'SOIL4C', 'CWDC_HR', 'LITR1_HR', 'LITR2_HR', 'LITR3_HR', 'SOIL3_HR', 'T_SCALAR', 'W_SCALAR', 'O_SCALAR', 'K_LITR1', 'K_LITR2', 'K_LITR3', 'K_SOIL3', 'LITR3C_TO_SOIL3C', 'SOIL2C_TO_SOIL3C', 'SOIL3C_TO_SOIL4C', 'TOTSOMC', 'TOTSOMN', 'TOTLITC', 'SOIL3C_vr'",
+      "hist_nhtfrq": "-8760,-1",
+      "hist_mfilt": "1,8760"
+    },
+    "issues": [],
+    "ok": true
+  },
   "off_rate_reconstruction": {
-    "params_verified": {
+    "params_verified_source": {
       "path": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
       "params": {
         "k_l1": 1.20397280432594,
@@ -194,12 +306,42 @@
         "k_s1": 0.0725706928348355,
         "k_s2": 0.0140989243795016,
         "k_s3": 0.0014009809156281,
-        "k_s4": 0.000100005000333347
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
       },
       "ok": true,
       "mismatch": {}
     },
+    "params_verified_staged": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/clm_params.nc",
+      "params": {
+        "k_l1": 1.20397280432594,
+        "k_l2": 0.0725706928348355,
+        "k_l3": 0.0140989243795016,
+        "k_s1": 0.0725706928348355,
+        "k_s2": 0.0140989243795016,
+        "k_s3": 0.0014009809156281,
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
+      },
+      "ok": true,
+      "mismatch": {}
+    },
+    "paramfile_values_match_source": true,
     "dtime_s": 3600.0,
+    "decomp_depth_efolding": 0.33,
+    "decomp_depth_efolding_source": {
+      "namelist_present": false,
+      "namelist_raw": null,
+      "source_module": "/global/homes/t/tianyihu/E3SM_Hu/components/elm/src/biogeochem/SharedParamsMod.F90",
+      "source_read": "ParamsShareInst%decomp_depth_efolding from paramfile variable decomp_depth_efolding",
+      "staged_paramfile_value": 0.33,
+      "source_paramfile_value": 0.33,
+      "verified_from": "staged_paramfile via ParamsShareInst read path",
+      "value": 0.33,
+      "source_module_exists": true,
+      "source_module_read_confirmed": true
+    },
     "ksec": {
       "l1": 1.3591117448994932e-05,
       "l2": 8.386699592140741e-07,
@@ -400,9 +542,121 @@
     "(seq_mct_drv): ===============          SUCCESSFUL TERMINATION OF CPL7-e3sm ==============="
   ],
   "on_sidecar": "&efc_lignin_inparm\n  use_efc_lignin  = .true.\n  efc_lignin_file = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc'\n/\n",
-  "on_elm_in": {},
+  "on_elm_in": {
+    "dtime": "3600",
+    "use_vertsoilc": ".true.",
+    "use_nofire": ".true.",
+    "finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc'",
+    "paramfile": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/clm_params.nc'",
+    "fsurdat": "'/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc'",
+    "hist_fincl2": "'GPP', 'NEE', 'ER', 'SR', 'HR', 'H2OSOI', 'TSOI', 'SMP', 'CWDC', 'LITR1C', 'LITR2C', 'LITR3C', 'SOIL1C', 'SOIL2C', 'SOIL3C', 'SOIL4C', 'CWDC_HR', 'LITR1_HR', 'LITR2_HR', 'LITR3_HR', 'SOIL3_HR', 'T_SCALAR', 'W_SCALAR', 'O_SCALAR', 'K_LITR1', 'K_LITR2', 'K_LITR3', 'K_SOIL3', 'LITR3C_TO_SOIL3C', 'SOIL2C_TO_SOIL3C', 'SOIL3C_TO_SOIL4C', 'TOTSOMC', 'TOTSOMN', 'TOTLITC', 'SOIL3C_vr'",
+    "hist_nhtfrq": "-8760,-1",
+    "hist_mfilt": "1,8760",
+    "spinup_state": "0"
+  },
+  "on_effective_inputs": {
+    "rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run",
+    "namelist_path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/lnd_in",
+    "namelist_kind": "lnd_in",
+    "namelist_present": {
+      "dtime": "3600",
+      "use_vertsoilc": ".true.",
+      "use_nofire": ".true.",
+      "finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc'",
+      "paramfile": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/clm_params.nc'",
+      "fsurdat": "'/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc'",
+      "hist_fincl2": "'GPP', 'NEE', 'ER', 'SR', 'HR', 'H2OSOI', 'TSOI', 'SMP', 'CWDC', 'LITR1C', 'LITR2C', 'LITR3C', 'SOIL1C', 'SOIL2C', 'SOIL3C', 'SOIL4C', 'CWDC_HR', 'LITR1_HR', 'LITR2_HR', 'LITR3_HR', 'SOIL3_HR', 'T_SCALAR', 'W_SCALAR', 'O_SCALAR', 'K_LITR1', 'K_LITR2', 'K_LITR3', 'K_SOIL3', 'LITR3C_TO_SOIL3C', 'SOIL2C_TO_SOIL3C', 'SOIL3C_TO_SOIL4C', 'TOTSOMC', 'TOTSOMN', 'TOTLITC', 'SOIL3C_vr'",
+      "hist_nhtfrq": "-8760,-1",
+      "hist_mfilt": "1,8760",
+      "spinup_state": "0"
+    },
+    "namelist_missing": [
+      "hist_fincl1",
+      "decomp_depth_efolding"
+    ],
+    "dtime_s": 3600.0,
+    "dtime_from_namelist": true,
+    "use_vertsoilc": true,
+    "finidat": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc",
+      "exists": true,
+      "sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+      "matches_intended": true
+    },
+    "fsurdat": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc",
+      "exists": true
+    },
+    "paramfile_staged": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/clm_params.nc",
+      "exists": true,
+      "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9",
+      "params": {
+        "k_l1": 1.20397280432594,
+        "k_l2": 0.0725706928348355,
+        "k_l3": 0.0140989243795016,
+        "k_s1": 0.0725706928348355,
+        "k_s2": 0.0140989243795016,
+        "k_s3": 0.0014009809156281,
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
+      }
+    },
+    "paramfile_source": {
+      "path": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "exists": true,
+      "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9",
+      "params": {
+        "k_l1": 1.20397280432594,
+        "k_l2": 0.0725706928348355,
+        "k_l3": 0.0140989243795016,
+        "k_s1": 0.0725706928348355,
+        "k_s2": 0.0140989243795016,
+        "k_s3": 0.0014009809156281,
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
+      }
+    },
+    "paramfile_values_match_source": true,
+    "decomp_depth_efolding": {
+      "namelist_present": false,
+      "namelist_raw": null,
+      "source_module": "/global/homes/t/tianyihu/E3SM_Hu/components/elm/src/biogeochem/SharedParamsMod.F90",
+      "source_read": "ParamsShareInst%decomp_depth_efolding from paramfile variable decomp_depth_efolding",
+      "staged_paramfile_value": 0.33,
+      "source_paramfile_value": 0.33,
+      "verified_from": "staged_paramfile via ParamsShareInst read path",
+      "value": 0.33,
+      "source_module_exists": true,
+      "source_module_read_confirmed": true
+    },
+    "sidecar": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/efc_lignin.nml",
+      "exists": true,
+      "use_efc_lignin_true": true,
+      "use_efc_lignin_false": false,
+      "efc_lignin_file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc",
+      "forcing_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+      "forcing_exists": true
+    },
+    "datm": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/datm_in",
+      "exists": true,
+      "clm1pt_stream_line": "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+      "yearAlign": "2018",
+      "yearFirst": "2018",
+      "yearLast": "2024"
+    },
+    "history": {
+      "hist_fincl2": "'GPP', 'NEE', 'ER', 'SR', 'HR', 'H2OSOI', 'TSOI', 'SMP', 'CWDC', 'LITR1C', 'LITR2C', 'LITR3C', 'SOIL1C', 'SOIL2C', 'SOIL3C', 'SOIL4C', 'CWDC_HR', 'LITR1_HR', 'LITR2_HR', 'LITR3_HR', 'SOIL3_HR', 'T_SCALAR', 'W_SCALAR', 'O_SCALAR', 'K_LITR1', 'K_LITR2', 'K_LITR3', 'K_SOIL3', 'LITR3C_TO_SOIL3C', 'SOIL2C_TO_SOIL3C', 'SOIL3C_TO_SOIL4C', 'TOTSOMC', 'TOTSOMN', 'TOTLITC', 'SOIL3C_vr'",
+      "hist_nhtfrq": "-8760,-1",
+      "hist_mfilt": "1,8760"
+    },
+    "issues": [],
+    "ok": true
+  },
   "on_rate_reconstruction": {
-    "params_verified": {
+    "params_verified_source": {
       "path": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
       "params": {
         "k_l1": 1.20397280432594,
@@ -411,12 +665,42 @@
         "k_s1": 0.0725706928348355,
         "k_s2": 0.0140989243795016,
         "k_s3": 0.0014009809156281,
-        "k_s4": 0.000100005000333347
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
       },
       "ok": true,
       "mismatch": {}
     },
+    "params_verified_staged": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/clm_params.nc",
+      "params": {
+        "k_l1": 1.20397280432594,
+        "k_l2": 0.0725706928348355,
+        "k_l3": 0.0140989243795016,
+        "k_s1": 0.0725706928348355,
+        "k_s2": 0.0140989243795016,
+        "k_s3": 0.0014009809156281,
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
+      },
+      "ok": true,
+      "mismatch": {}
+    },
+    "paramfile_values_match_source": true,
     "dtime_s": 3600.0,
+    "decomp_depth_efolding": 0.33,
+    "decomp_depth_efolding_source": {
+      "namelist_present": false,
+      "namelist_raw": null,
+      "source_module": "/global/homes/t/tianyihu/E3SM_Hu/components/elm/src/biogeochem/SharedParamsMod.F90",
+      "source_read": "ParamsShareInst%decomp_depth_efolding from paramfile variable decomp_depth_efolding",
+      "staged_paramfile_value": 0.33,
+      "source_paramfile_value": 0.33,
+      "verified_from": "staged_paramfile via ParamsShareInst read path",
+      "value": 0.33,
+      "source_module_exists": true,
+      "source_module_read_confirmed": true
+    },
     "ksec": {
       "l1": 1.3591117448994932e-05,
       "l2": 8.386699592140741e-07,
@@ -471,54 +755,7 @@
       },
       "accept": true
     },
-    "K_LITR1_native": {
-      "mode": "native",
-      "field": "K_LITR1",
-      "n_layer_hours": 525600,
-      "missing_forcing_dates": 0,
-      "max_abs_resid_s^-1": 1.2687320303779535e-12,
-      "tolerance_s^-1": 1.4315513908513823e-10,
-      "max_eff_mult_resid": null,
-      "max_rate_mag": 1.4315513908513822e-05,
-      "n_zero_efc": 0,
-      "n_zero_oscalar": 0,
-      "n_zero_depth": 0,
-      "worst": {
-        "abs": 1.2687320303779535e-12,
-        "date_hour": [
-          2023,
-          5,
-          14,
-          19
-        ],
-        "layer": 0
-      },
-      "accept": true
-    },
-    "K_LITR2_native": {
-      "mode": "native",
-      "field": "K_LITR2",
-      "n_layer_hours": 525600,
-      "missing_forcing_dates": 0,
-      "max_abs_resid_s^-1": 8.693285463743457e-14,
-      "tolerance_s^-1": 8.833704328026216e-12,
-      "max_eff_mult_resid": null,
-      "max_rate_mag": 8.833704328026215e-07,
-      "n_zero_efc": 0,
-      "n_zero_oscalar": 0,
-      "n_zero_depth": 0,
-      "worst": {
-        "abs": 8.693285463743457e-14,
-        "date_hour": [
-          2021,
-          5,
-          31,
-          20
-        ],
-        "layer": 0
-      },
-      "accept": true
-    },
+    "litr1_litr2_scope": "LITR1 and LITR2 still use native T\u00d7W in the current Fortran implementation. Same-run native-formula reconstruction of those pools is outside the targeted EFC acceptance scope and is not a required ON check. Hydrothermal feedback does not invalidate a same-run reconstruction; it is simply not required here.",
     "accept": true
   },
   "verdict": "PASS",

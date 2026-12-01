@@ -43,11 +43,12 @@ def ksec(k_cn, dt_s=DT):
 
 
 def read_cn_decomp_params(path=None):
-    """Read CN/CTC base rates from the effective parameter NetCDF."""
+    """Read CN/CTC base rates and shared depth e-folding from a parameter NetCDF."""
     path = path or DEFAULT_PARAMFILE
     d = Dataset(path)
     out = {}
-    for name in ("k_l1", "k_l2", "k_l3", "k_s1", "k_s2", "k_s3", "k_s4"):
+    for name in ("k_l1", "k_l2", "k_l3", "k_s1", "k_s2", "k_s3", "k_s4",
+                 "decomp_depth_efolding"):
         if name not in d.variables:
             raise KeyError(f"{name} missing from {path}")
         out[name] = float(np.asarray(d.variables[name][:]).ravel()[0])
@@ -63,6 +64,7 @@ def verify_hist_lib_k_params(path=None, rtol=1.0e-12):
         "k_l2": (K_L2, p["k_l2"]),
         "k_l3": (K_L3, p["k_l3"]),
         "k_s3": (K_S3, p["k_s3"]),
+        "decomp_depth_efolding": (DECOMP_DEPTH_EFOLDING, p["decomp_depth_efolding"]),
     }
     mismatch = {k: v for k, v in checks.items()
                 if abs(v[0] - v[1]) > rtol * max(1.0, abs(v[1]))}
@@ -295,8 +297,10 @@ def load_forcing(path):
     d.close(); return key, efc
 
 
-def depth_factor(zsoi):
-    return np.exp(-np.asarray(zsoi)[:NLEV] / DECOMP_DEPTH_EFOLDING)
+def depth_factor(zsoi, efolding=None):
+    """Depth scalar exp(-z/decomp_depth_efolding). `efolding` from the staged paramfile."""
+    e = DECOMP_DEPTH_EFOLDING if efolding is None else float(efolding)
+    return np.exp(-np.asarray(zsoi)[:NLEV] / e)
 
 
 def restart_column_value(path, var, col=RESTART_ACTIVE_COL, fill=FILL):

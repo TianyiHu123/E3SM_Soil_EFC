@@ -5,8 +5,9 @@ OFF gate: exact scientific-array agreement vs accepted 06B LITR3-only OFF,
 including every annual restart 2020-01-01 through 2025-01-01.
 
 ON checks (after the OFF gate): sidecar/forcing identity, coverage, compact
-logging, and reconstruction of K_LITR3 and K_SOIL3 from each run's own fields
-and the effective CN/CTC parameters. Does not require equality to the 04D
+logging, and recorded K_LITR3 and K_SOIL3 against their EFC formulations using
+the run's effective parameters. LITR1/LITR2 native-formula reconstruction is
+not an ON acceptance criterion. Does not require equality to the 04D
 LITR3-only pilot.
 """
 from __future__ import annotations
@@ -18,6 +19,7 @@ CAMP = HERE.parent
 sys.path.insert(0, str(HERE))
 import compare_efc_off_04c as C  # noqa: E402
 import efc_hist_lib as L  # noqa: E402
+import efc_run_inputs as I  # noqa: E402
 import numpy as np
 
 OFF_NEW = CAMP / "ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run"
@@ -206,19 +208,12 @@ def pair_compare(new_run, new_case, ref_run, ref_case, issues):
 
 
 def parse_elm_in(rundir):
-    p = Path(rundir) / "elm_in"
-    if not p.is_file():
-        p = Path(rundir) / "lnd_in"
-    text = p.read_text() if p.is_file() else ""
-    keys = ["dtime", "decomp_depth_efolding", "use_vertsoilc", "use_nofire",
-            "hist_fincl1", "hist_fincl2", "hist_nhtfrq", "hist_mfilt",
-            "finidat", "paramfile", "fsurdat"]
-    out = {}
-    for k in keys:
-        m = re.search(rf"^\s*{k}\s*=\s*(.+)$", text, re.M)
-        if m:
-            out[k] = m.group(1).strip().rstrip(",")
-    return out
+    """Compatibility wrapper: scalar raw strings from the effective namelist."""
+    nml_path = I.find_namelist(rundir)
+    if nml_path is None:
+        return {}
+    fields = I.parse_nml_scalars(nml_path.read_text())
+    return {k: v["raw"] for k, v in fields.items() if v["present"]}
 
 
 def exe_identity(path):
@@ -294,61 +289,129 @@ def reconstruct_rate(phys, fkey, efc, depth, ksec_v, kname, mode, issues, tag):
     }
 
 
-def rate_checks(rundir, case, issues, tag, efc_on):
-    want = ["K_LITR1", "K_LITR2", "K_LITR3", "K_SOIL3",
-            "T_SCALAR", "W_SCALAR", "O_SCALAR"]
+def rate_checks(rundir, case, issues, tag, efc_on, eff=None):
+    """OFF: native-formula reconstruction for LITR1/2/3 and SOIL3.
+
+    ON: recorded K_LITR3 and K_SOIL3 vs EFC formulations. LITR1/LITR2 still
+    use native T×W in the current Fortran, so their same-run reconstruction is
+    outside the targeted EFC acceptance scope and is not computed here.
+    """
+    want = ["K_LITR3", "K_SOIL3", "T_SCALAR", "W_SCALAR", "O_SCALAR"]
+    if not efc_on:
+        want = ["K_LITR1", "K_LITR2"] + want
     obj = L.load_stream(str(rundir), case, "h1", want, issues, tag)
     if obj is None:
         return {"accept": False}
     phys, _, _ = L.physical_records(obj, start_ymd=START)
     fkey, efc = L.load_forcing(str(EFC))
     zsoi = np.asarray(obj["zsoi"][:L.NLEV], float)
-    depth = L.depth_factor(zsoi)
-    vfy = L.verify_hist_lib_k_params(str(PARAM))
-    if not vfy["ok"]:
-        issues.append(f"{tag} parameter-file mismatch {vfy['mismatch']}")
-    elm = parse_elm_in(rundir)
-    dtime = L.DT
-    if elm.get("dtime"):
-        dtime = float(elm["dtime"].split()[0].strip().strip("dD"))
+    if eff is None:
+        eff = I.read_effective_inputs(rundir)
+    for msg in eff.get("issues") or []:
+        issues.append(f"{tag} {msg}")
+    kp = I.k_parameters(eff)
+    dtime = kp["dtime_s"]
+    efold = kp["decomp_depth_efolding"]
+    if dtime is None:
+        issues.append(f"{tag} dtime not established from effective namelist")
+        return {"accept": False, "effective_inputs": _compact_eff(eff)}
+    if efold is None:
+        issues.append(f"{tag} decomp_depth_efolding not independently established")
+        return {"accept": False, "effective_inputs": _compact_eff(eff)}
     if abs(dtime - L.DT) > 1e-6:
         issues.append(f"{tag} dtime={dtime} != library DT={L.DT}")
-    fold = elm.get("decomp_depth_efolding")
-    if fold:
-        fold = float(fold.split()[0].strip().strip("dD"))
-        if abs(fold - L.DECOMP_DEPTH_EFOLDING) > 1e-12:
-            issues.append(f"{tag} decomp_depth_efolding={fold} != {L.DECOMP_DEPTH_EFOLDING}")
-    kl3 = L.ksec(vfy["params"]["k_l3"], dtime)
-    ks3 = L.ksec(vfy["params"]["k_s3"], dtime)
-    kl1 = L.ksec(vfy["params"]["k_l1"], dtime)
-    kl2 = L.ksec(vfy["params"]["k_l2"], dtime)
+    depth = L.depth_factor(zsoi, efolding=efold)
+    staged = eff["paramfile_staged"].get("params") or {}
+    source_vfy = L.verify_hist_lib_k_params(str(PARAM))
+    staged_vfy = None
+    if staged:
+        staged_vfy = L.verify_hist_lib_k_params(eff["paramfile_staged"]["path"])
+        if not staged_vfy["ok"]:
+            issues.append(f"{tag} staged paramfile mismatch {staged_vfy['mismatch']}")
+    if not source_vfy["ok"]:
+        issues.append(f"{tag} source paramfile mismatch {source_vfy['mismatch']}")
+    if not staged:
+        issues.append(f"{tag} staged paramfile unreadable")
+        return {"accept": False, "effective_inputs": _compact_eff(eff)}
+    kl3 = L.ksec(staged["k_l3"], dtime)
+    ks3 = L.ksec(staged["k_s3"], dtime)
+    kl1 = L.ksec(staged["k_l1"], dtime)
+    kl2 = L.ksec(staged["k_l2"], dtime)
     mode_l3 = "efc" if efc_on else "native"
     mode_s3 = "efc" if efc_on else "native"
     out = {
-        "params_verified": vfy,
+        "params_verified_source": source_vfy,
+        "params_verified_staged": staged_vfy,
+        "paramfile_values_match_source": eff.get("paramfile_values_match_source"),
         "dtime_s": dtime,
+        "decomp_depth_efolding": efold,
+        "decomp_depth_efolding_source": eff["decomp_depth_efolding"],
         "ksec": {"l1": float(kl1), "l2": float(kl2), "l3": float(kl3), "s3": float(ks3)},
         "K_LITR3": reconstruct_rate(phys, fkey, efc, depth, kl3, "K_LITR3",
                                     mode_l3, issues, tag),
         "K_SOIL3": reconstruct_rate(phys, fkey, efc, depth, ks3, "K_SOIL3",
                                     mode_s3, issues, tag),
-        "K_LITR1_native": reconstruct_rate(phys, fkey, efc, depth, kl1, "K_LITR1",
-                                           "native", issues, tag),
-        "K_LITR2_native": reconstruct_rate(phys, fkey, efc, depth, kl2, "K_LITR2",
-                                           "native", issues, tag),
     }
     if efc_on:
-        # Unchanged pools keep native formulas; residual is feedback, not
-        # an implementation failure, so do not fail acceptance on K_LITR1/2.
+        out["litr1_litr2_scope"] = (
+            "LITR1 and LITR2 still use native T×W in the current Fortran "
+            "implementation. Same-run native-formula reconstruction of those "
+            "pools is outside the targeted EFC acceptance scope and is not a "
+            "required ON check. Hydrothermal feedback does not invalidate a "
+            "same-run reconstruction; it is simply not required here."
+        )
         out["accept"] = (out["K_LITR3"]["accept"] and out["K_SOIL3"]["accept"]
-                         and vfy["ok"])
+                         and bool(staged_vfy and staged_vfy["ok"])
+                         and not eff.get("issues"))
     else:
+        out["K_LITR1_native"] = reconstruct_rate(
+            phys, fkey, efc, depth, kl1, "K_LITR1", "native", issues, tag)
+        out["K_LITR2_native"] = reconstruct_rate(
+            phys, fkey, efc, depth, kl2, "K_LITR2", "native", issues, tag)
         out["accept"] = all(out[k]["accept"] for k in
                             ("K_LITR3", "K_SOIL3", "K_LITR1_native", "K_LITR2_native")
-                            ) and vfy["ok"]
+                            ) and bool(staged_vfy and staged_vfy["ok"]) and not eff.get("issues")
     if not out["accept"]:
         issues.append(f"{tag} rate reconstruction failed")
     return out
+
+
+def _compact_eff(eff):
+    nml = eff.get("namelist") or {}
+    fields = nml.get("fields") or {}
+    present = {k: v.get("raw") for k, v in fields.items() if v.get("present")}
+    missing = [k for k, v in fields.items() if not v.get("present")]
+    return {
+        "rundir": eff.get("rundir"),
+        "namelist_path": nml.get("path"),
+        "namelist_kind": nml.get("kind"),
+        "namelist_present": present,
+        "namelist_missing": missing,
+        "dtime_s": eff.get("dtime_s"),
+        "dtime_from_namelist": eff.get("dtime_from_namelist"),
+        "use_vertsoilc": eff.get("use_vertsoilc"),
+        "finidat": eff.get("finidat"),
+        "fsurdat": eff.get("fsurdat"),
+        "paramfile_staged": {
+            "path": (eff.get("paramfile_staged") or {}).get("path"),
+            "exists": (eff.get("paramfile_staged") or {}).get("exists"),
+            "sha256": (eff.get("paramfile_staged") or {}).get("sha256"),
+            "params": (eff.get("paramfile_staged") or {}).get("params"),
+        },
+        "paramfile_source": {
+            "path": (eff.get("paramfile_source") or {}).get("path"),
+            "exists": (eff.get("paramfile_source") or {}).get("exists"),
+            "sha256": (eff.get("paramfile_source") or {}).get("sha256"),
+            "params": (eff.get("paramfile_source") or {}).get("params"),
+        },
+        "paramfile_values_match_source": eff.get("paramfile_values_match_source"),
+        "decomp_depth_efolding": eff.get("decomp_depth_efolding"),
+        "sidecar": {k: v for k, v in (eff.get("sidecar") or {}).items() if k != "text"},
+        "datm": {k: v for k, v in (eff.get("datm") or {}).items() if k != "streams"},
+        "history": eff.get("history"),
+        "issues": eff.get("issues"),
+        "ok": eff.get("ok"),
+    }
 
 
 def main():
@@ -388,7 +451,9 @@ def main():
         term_off = grep_logs(OFF_NEW, "SUCCESSFUL TERMINATION")
         if not term_off:
             off_issues.append("OFF missing SUCCESSFUL TERMINATION")
-        off_rates = rate_checks(OFF_NEW, OFF_CASE, off_issues, "OFF06B2", efc_on=False)
+        off_eff = I.read_effective_inputs(OFF_NEW)
+        off_rates = rate_checks(OFF_NEW, OFF_CASE, off_issues, "OFF06B2",
+                                efc_on=False, eff=off_eff)
         if not ("use_efc_lignin = .false." in off_nml and "efc_lignin_file" not in off_nml):
             off_issues.append("OFF sidecar is not explicit OFF without a forcing path")
         issues.extend(off_issues)
@@ -409,6 +474,7 @@ def main():
             "off_termination": term_off[:1],
             "off_sidecar": off_nml,
             "off_elm_in": parse_elm_in(OFF_NEW),
+            "off_effective_inputs": _compact_eff(off_eff),
             "off_rate_reconstruction": off_rates,
         })
 
@@ -431,7 +497,9 @@ def main():
             on_issues.append("ON sidecar is not explicit ON")
         if str(EFC) not in on_nml:
             on_issues.append("ON sidecar missing frozen forcing path")
-        on_rates = rate_checks(ON_NEW, ON_CASE, on_issues, "ON06B2", efc_on=True)
+        on_eff = I.read_effective_inputs(ON_NEW)
+        on_rates = rate_checks(ON_NEW, ON_CASE, on_issues, "ON06B2",
+                               efc_on=True, eff=on_eff)
         issues.extend(on_issues)
         out.update({
             "coverage_on": cov_on,
@@ -440,6 +508,7 @@ def main():
             "on_termination": term_on[:1],
             "on_sidecar": on_nml,
             "on_elm_in": parse_elm_in(ON_NEW),
+            "on_effective_inputs": _compact_eff(on_eff),
             "on_rate_reconstruction": on_rates,
         })
 

@@ -52,8 +52,170 @@
       0
     ]
   },
+  "effective_inputs": {
+    "treatment": {
+      "dtime_s": 3600.0,
+      "k_l1": 1.20397280432594,
+      "k_l2": 0.0725706928348355,
+      "k_l3": 0.0140989243795016,
+      "k_s3": 0.0014009809156281,
+      "decomp_depth_efolding": {
+        "namelist_present": false,
+        "namelist_raw": null,
+        "source_module": "/global/homes/t/tianyihu/E3SM_Hu/components/elm/src/biogeochem/SharedParamsMod.F90",
+        "source_read": "ParamsShareInst%decomp_depth_efolding from paramfile variable decomp_depth_efolding",
+        "staged_paramfile_value": 0.33,
+        "source_paramfile_value": 0.33,
+        "verified_from": "staged_paramfile via ParamsShareInst read path",
+        "value": 0.33,
+        "source_module_exists": true,
+        "source_module_read_confirmed": true
+      },
+      "from_namelist": {
+        "dtime": true,
+        "use_vertsoilc": true
+      },
+      "from_staged_paramfile": [
+        "k_l1",
+        "k_l2",
+        "k_l3",
+        "k_s1",
+        "k_s2",
+        "k_s3",
+        "k_s4",
+        "decomp_depth_efolding"
+      ],
+      "namelist_path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/lnd_in",
+      "namelist_kind": "lnd_in",
+      "use_vertsoilc": true,
+      "finidat": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc",
+        "exists": true,
+        "sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+        "matches_intended": true
+      },
+      "paramfile_staged": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/clm_params.nc",
+        "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9",
+        "params": {
+          "k_l1": 1.20397280432594,
+          "k_l2": 0.0725706928348355,
+          "k_l3": 0.0140989243795016,
+          "k_s1": 0.0725706928348355,
+          "k_s2": 0.0140989243795016,
+          "k_s3": 0.0014009809156281,
+          "k_s4": 0.000100005000333347,
+          "decomp_depth_efolding": 0.33
+        }
+      },
+      "paramfile_source": {
+        "path": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+        "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9"
+      },
+      "paramfile_values_match_source": true,
+      "sidecar": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/efc_lignin.nml",
+        "exists": true,
+        "use_efc_lignin_true": true,
+        "use_efc_lignin_false": false,
+        "efc_lignin_file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc",
+        "forcing_sha256": "650f61d19dea40fc7ce04c0237f646ad7dd04f3ee4cc68eed820226ec098ac18",
+        "forcing_exists": true
+      },
+      "datm": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/datm_in",
+        "exists": true,
+        "clm1pt_stream_line": "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+        "yearAlign": "2018",
+        "yearFirst": "2018",
+        "yearLast": "2024"
+      },
+      "issues": [],
+      "ok": true
+    },
+    "reference": {
+      "dtime_s": 3600.0,
+      "k_l1": 1.20397280432594,
+      "k_l2": 0.0725706928348355,
+      "k_l3": 0.0140989243795016,
+      "k_s3": 0.0014009809156281,
+      "decomp_depth_efolding": {
+        "namelist_present": false,
+        "namelist_raw": null,
+        "source_module": "/global/homes/t/tianyihu/E3SM_Hu/components/elm/src/biogeochem/SharedParamsMod.F90",
+        "source_read": "ParamsShareInst%decomp_depth_efolding from paramfile variable decomp_depth_efolding",
+        "staged_paramfile_value": 0.33,
+        "source_paramfile_value": 0.33,
+        "verified_from": "staged_paramfile via ParamsShareInst read path",
+        "value": 0.33,
+        "source_module_exists": true,
+        "source_module_read_confirmed": true
+      },
+      "from_namelist": {
+        "dtime": true,
+        "use_vertsoilc": true
+      },
+      "from_staged_paramfile": [
+        "k_l1",
+        "k_l2",
+        "k_l3",
+        "k_s1",
+        "k_s2",
+        "k_s3",
+        "k_s4",
+        "decomp_depth_efolding"
+      ],
+      "namelist_path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/lnd_in",
+      "namelist_kind": "lnd_in",
+      "use_vertsoilc": true,
+      "finidat": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/control/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC/run/ABBY_ctrlvertsoc_annual_I20TRCNPRDCTCBC.elm.r.2019-01-01-00000.nc",
+        "exists": true,
+        "sha256": "07c602a8bdad5f672c598601eec3de61f6350df602a4e3cdbe7c8d0d169d257f",
+        "matches_intended": true
+      },
+      "paramfile_staged": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/clm_params.nc",
+        "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9",
+        "params": {
+          "k_l1": 1.20397280432594,
+          "k_l2": 0.0725706928348355,
+          "k_l3": 0.0140989243795016,
+          "k_s1": 0.0725706928348355,
+          "k_s2": 0.0140989243795016,
+          "k_s3": 0.0014009809156281,
+          "k_s4": 0.000100005000333347,
+          "decomp_depth_efolding": 0.33
+        }
+      },
+      "paramfile_source": {
+        "path": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+        "sha256": "3876806bdaf2c432dde41db748b139b962068f6c1b0a1c86324c60eaf91042e9"
+      },
+      "paramfile_values_match_source": true,
+      "sidecar": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/efc_lignin.nml",
+        "exists": true,
+        "use_efc_lignin_true": false,
+        "use_efc_lignin_false": true,
+        "efc_lignin_file": null,
+        "forcing_sha256": null,
+        "forcing_exists": false
+      },
+      "datm": {
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/datm_in",
+        "exists": true,
+        "clm1pt_stream_line": "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+        "yearAlign": "2018",
+        "yearFirst": "2018",
+        "yearLast": "2024"
+      },
+      "issues": [],
+      "ok": true
+    }
+  },
   "params": {
-    "verified": {
+    "verified_source": {
       "path": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
       "params": {
         "k_l1": 1.20397280432594,
@@ -62,15 +224,19 @@
         "k_s1": 0.0725706928348355,
         "k_s2": 0.0140989243795016,
         "k_s3": 0.0014009809156281,
-        "k_s4": 0.000100005000333347
+        "k_s4": 0.000100005000333347,
+        "decomp_depth_efolding": 0.33
       },
       "ok": true,
       "mismatch": {}
     },
-    "dtime_s": 3600.0,
-    "k_l3_sec": 1.6313407346316453e-07,
-    "k_s3_sec": 1.6214583632527074e-08,
-    "depth_factor": [
+    "dtime_s_treatment": 3600.0,
+    "dtime_s_reference": 3600.0,
+    "k_l3_sec_treatment": 1.6313407346316453e-07,
+    "k_s3_sec_treatment": 1.6214583632527074e-08,
+    "decomp_depth_efolding_treatment": 0.33,
+    "decomp_depth_efolding_reference": 0.33,
+    "depth_factor_treatment": [
       0.9787127644470993,
       0.9188602727523763,
       0.8280660569755143,
@@ -93,55 +259,151 @@
       1.038027048110962,
       1.7276352643966675,
       2.864607095718384
-    ]
+    ],
+    "litr1_litr2_scope": "LITR1 and LITR2 still use native T\u00d7W in the current Fortran implementation. Same-run native-formula reconstruction of those pools is outside the targeted EFC acceptance scope. Hydrothermal feedback does not invalidate a same-run reconstruction; it is simply not required here. Treatment-minus-reference LITR1/LITR2 diagnostics are retained."
   },
   "k_soil3_provenance": {
     "treatment": {
       "n_recorded": 52560,
+      "n_missing_recorded": 0,
       "n_reconstructed": 0,
-      "label": "recorded"
+      "allow_reconstruct": false,
+      "label": "recorded",
+      "role": "recorded",
+      "independent_validation": true
     },
     "reference": {
       "n_recorded": 52560,
+      "n_missing_recorded": 0,
       "n_reconstructed": 0,
-      "label": "recorded"
+      "allow_reconstruct": true,
+      "label": "recorded",
+      "role": "recorded",
+      "independent_validation": true
     }
   },
   "rate_reconstruction": {
     "treatment_K_LITR3": {
+      "field": "K_LITR3",
       "mode": "efc",
-      "n": 52560,
+      "required": true,
+      "n_phys": 52560,
+      "n_recorded": 52560,
+      "n_reconstructed": 0,
+      "n_checked": 52560,
       "missing_forcing": 0,
       "max_abs_resid": 7.424855949276791e-15,
       "tol": 1.5966139699230555e-12,
+      "independent_validation": true,
       "accept": true
     },
     "treatment_K_SOIL3": {
+      "field": "K_SOIL3",
       "mode": "efc",
-      "n": 52560,
+      "required": true,
+      "n_phys": 52560,
+      "n_recorded": 52560,
+      "n_reconstructed": 0,
+      "n_checked": 52560,
       "missing_forcing": 0,
       "max_abs_resid": 5.3058834511820855e-16,
       "tol": 1.5869419556224786e-13,
+      "independent_validation": true,
       "accept": true
     },
     "reference_K_LITR3": {
+      "field": "K_LITR3",
       "mode": "native",
-      "n": 52560,
+      "required": true,
+      "n_phys": 52560,
+      "n_recorded": 52560,
+      "n_reconstructed": 0,
+      "n_checked": 52560,
       "missing_forcing": 0,
       "max_abs_resid": 1.663538610037363e-14,
       "tol": 1.7140015984296044e-12,
+      "independent_validation": true,
       "accept": true
     },
     "reference_K_SOIL3": {
+      "field": "K_SOIL3",
       "mode": "native",
-      "n": 52560,
+      "required": true,
+      "n_phys": 52560,
+      "n_recorded": 52560,
+      "n_reconstructed": 0,
+      "n_checked": 52560,
       "missing_forcing": 0,
       "max_abs_resid": 1.6282143404195522e-15,
       "tol": 1.7036184019048052e-13,
+      "independent_validation": true,
       "accept": true
     }
   },
   "annual_flux_response": {
+    "SR": {
+      "2019": {
+        "available": true,
+        "source": "hourly_duration_integral",
+        "n_hours": 8760,
+        "n_missing_ref": 0,
+        "on_gC_m2": 438.5573720021057,
+        "off_gC_m2": 452.0867153289146,
+        "diff_gC_m2": -13.529343326808885,
+        "pct": -2.9926434173067094
+      },
+      "2020": {
+        "available": true,
+        "source": "hourly_duration_integral",
+        "n_hours": 8760,
+        "n_missing_ref": 0,
+        "on_gC_m2": 412.62199432349007,
+        "off_gC_m2": 435.64792351862707,
+        "diff_gC_m2": -23.025929195136996,
+        "pct": -5.28544449590438
+      },
+      "2021": {
+        "available": true,
+        "source": "hourly_duration_integral",
+        "n_hours": 8760,
+        "n_missing_ref": 0,
+        "on_gC_m2": 440.9867958567702,
+        "off_gC_m2": 445.17160703871923,
+        "diff_gC_m2": -4.184811181949044,
+        "pct": -0.9400444942538903
+      },
+      "2022": {
+        "available": true,
+        "source": "hourly_duration_integral",
+        "n_hours": 8760,
+        "n_missing_ref": 0,
+        "on_gC_m2": 450.072641960287,
+        "off_gC_m2": 450.00324909087794,
+        "diff_gC_m2": 0.06939286940905731,
+        "pct": 0.015420526307143053
+      },
+      "2023": {
+        "available": true,
+        "source": "hourly_duration_integral",
+        "n_hours": 8760,
+        "n_missing_ref": 0,
+        "on_gC_m2": 481.5627558360575,
+        "off_gC_m2": 448.74426917576784,
+        "diff_gC_m2": 32.818486660289636,
+        "pct": 7.313405187450989
+      },
+      "2024": {
+        "available": true,
+        "source": "hourly_duration_integral",
+        "n_hours": 8760,
+        "n_missing_ref": 0,
+        "on_gC_m2": 482.96197985600884,
+        "off_gC_m2": 459.3636578127189,
+        "diff_gC_m2": 23.598322043289954,
+        "pct": 5.1371765358309895
+      },
+      "cumulative_diff_gC_m2": 15.746117869093723
+    },
     "GPP": {
       "2019": {
         "available": true,
@@ -711,346 +973,1102 @@
     }
   },
   "annual_h0_flux": {
-    "SOIL3_HR": {
+    "SR": {
       "treatment": {
         "2019": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.2434827567631146e-06,
+          "mean_gC_m2_s": 1.3906563253840432e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 39.21447221728158,
+          "total_gC_m2": 438.55737877311185,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2020": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.2294854059291538e-06,
+          "mean_gC_m2_s": 1.308415721723577e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 38.773051761381794,
+          "total_gC_m2": 412.62198200274725,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2021": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.708342324491241e-06,
+          "mean_gC_m2_s": 1.3983599274070002e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 53.87428354515578,
+          "total_gC_m2": 440.9867867070716,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2022": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.6102914059956674e-06,
+          "mean_gC_m2_s": 1.4271709915192332e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 50.78214977947937,
+          "total_gC_m2": 450.0726438855054,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2023": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 2.086855602101423e-06,
+          "mean_gC_m2_s": 1.527025415271055e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 65.81107826787047,
+          "total_gC_m2": 481.5627349598799,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2024": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.9055258917433093e-06,
+          "mean_gC_m2_s": 1.5314624761231244e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 60.092664522017,
+          "total_gC_m2": 482.9620064701885,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         }
       },
       "reference": {
         "2019": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.5493407090616529e-06,
+          "mean_gC_m2_s": 1.4335575542645529e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 48.860008600968285,
+          "total_gC_m2": 452.0867103128694,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2020": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.660723000895814e-06,
+          "mean_gC_m2_s": 1.3814305020787288e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 52.37256055625039,
+          "total_gC_m2": 435.6479231355479,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2021": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.5605374983351794e-06,
+          "mean_gC_m2_s": 1.4116299098532181e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 49.21311054749822,
+          "total_gC_m2": 445.17160837131087,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2022": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.4655968243459938e-06,
+          "mean_gC_m2_s": 1.4269509847508743e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 46.21906145257526,
+          "total_gC_m2": 450.00326255103573,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2023": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.4308332083601272e-06,
+          "mean_gC_m2_s": 1.422958757757442e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 45.12275605884497,
+          "total_gC_m2": 448.74427384638693,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         },
         "2024": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 1.5243502957673627e-06,
+          "mean_gC_m2_s": 1.4566326171916444e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 48.07191092731955,
+          "total_gC_m2": 459.363662157557,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total soil respiration (HR + root resp)"
         }
       },
       "diff": {
         "2019": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 39.21447221728158,
-          "off_gC_m2": 48.860008600968285,
-          "diff_gC_m2": -9.645536383686704
+          "on_gC_m2": 438.55737877311185,
+          "off_gC_m2": 452.0867103128694,
+          "diff_gC_m2": -13.52933153975755
         },
         "2020": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 38.773051761381794,
-          "off_gC_m2": 52.37256055625039,
-          "diff_gC_m2": -13.599508794868598
+          "on_gC_m2": 412.62198200274725,
+          "off_gC_m2": 435.6479231355479,
+          "diff_gC_m2": -23.025941132800654
         },
         "2021": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 53.87428354515578,
-          "off_gC_m2": 49.21311054749822,
-          "diff_gC_m2": 4.661172997657559
+          "on_gC_m2": 440.9867867070716,
+          "off_gC_m2": 445.17160837131087,
+          "diff_gC_m2": -4.18482166423928
         },
         "2022": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 50.78214977947937,
-          "off_gC_m2": 46.21906145257526,
-          "diff_gC_m2": 4.563088326904108
+          "on_gC_m2": 450.0726438855054,
+          "off_gC_m2": 450.00326255103573,
+          "diff_gC_m2": 0.06938133446965367
         },
         "2023": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 65.81107826787047,
-          "off_gC_m2": 45.12275605884497,
-          "diff_gC_m2": 20.6883222090255
+          "on_gC_m2": 481.5627349598799,
+          "off_gC_m2": 448.74427384638693,
+          "diff_gC_m2": 32.81846111349296
         },
         "2024": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 60.092664522017,
-          "off_gC_m2": 48.07191092731955,
-          "diff_gC_m2": 12.020753594697453
+          "on_gC_m2": 482.9620064701885,
+          "off_gC_m2": 459.363662157557,
+          "diff_gC_m2": 23.598344312631525
         },
-        "cumulative_diff_gC_m2": 18.68829194972932
+        "cumulative_diff_gC_m2": 15.746092423796654
       }
     },
-    "LITR3_HR": {
+    "AR": {
       "treatment": {
         "2019": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 4.731487877052132e-07,
+          "mean_gC_m2_s": 1.860754309745971e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 14.921220169071603,
+          "total_gC_m2": 586.8074791214895,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2020": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 4.912609483653796e-07,
+          "mean_gC_m2_s": 1.8674289094633423e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 15.49240526765061,
+          "total_gC_m2": 588.9123808883596,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2021": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 5.906127285015828e-07,
+          "mean_gC_m2_s": 2.0418263375177048e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 18.625563006025914,
+          "total_gC_m2": 643.9103537995834,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2022": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 5.206380251365772e-07,
+          "mean_gC_m2_s": 2.1276520783430897e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 16.4188407607071,
+          "total_gC_m2": 670.9763594262768,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2023": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 7.41969813589094e-07,
+          "mean_gC_m2_s": 2.1153469788259827e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 23.398760041345668,
+          "total_gC_m2": 667.0958232425619,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2024": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 6.183542495818983e-07,
+          "mean_gC_m2_s": 2.156314621970523e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 19.500419614814746,
+          "total_gC_m2": 680.0153791846242,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         }
       },
       "reference": {
         "2019": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 5.77648961552768e-07,
+          "mean_gC_m2_s": 1.8643382645677775e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 18.216737651528092,
+          "total_gC_m2": 587.9377151140943,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2020": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 6.013266897753056e-07,
+          "mean_gC_m2_s": 1.8899718270404264e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 18.963438488754036,
+          "total_gC_m2": 596.0215153754689,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2021": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 5.341314022189181e-07,
+          "mean_gC_m2_s": 2.0824241801165044e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 16.8443679003758,
+          "total_gC_m2": 656.7132894415408,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2022": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 5.009734991290316e-07,
+          "mean_gC_m2_s": 2.137120463885367e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 15.798700268533139,
+          "total_gC_m2": 673.9623094908893,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2023": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 5.120468244967924e-07,
+          "mean_gC_m2_s": 2.1090929294587113e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 16.147908657330845,
+          "total_gC_m2": 665.1235462340992,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         },
         "2024": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "mean_gC_m2_s": 5.414369184109091e-07,
+          "mean_gC_m2_s": 2.1308323994162492e-05,
           "duration_s": 31536000.0,
-          "total_gC_m2": 17.07475465900643,
+          "total_gC_m2": 671.9793054799084,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "autotrophic respiration (MR + GR)"
         }
       },
       "diff": {
         "2019": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 14.921220169071603,
-          "off_gC_m2": 18.216737651528092,
-          "diff_gC_m2": -3.2955174824564892
+          "on_gC_m2": 586.8074791214895,
+          "off_gC_m2": 587.9377151140943,
+          "diff_gC_m2": -1.1302359926048666
         },
         "2020": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 15.49240526765061,
-          "off_gC_m2": 18.963438488754036,
-          "diff_gC_m2": -3.4710332211034256
+          "on_gC_m2": 588.9123808883596,
+          "off_gC_m2": 596.0215153754689,
+          "diff_gC_m2": -7.109134487109259
         },
         "2021": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 18.625563006025914,
-          "off_gC_m2": 16.8443679003758,
-          "diff_gC_m2": 1.781195105650113
+          "on_gC_m2": 643.9103537995834,
+          "off_gC_m2": 656.7132894415408,
+          "diff_gC_m2": -12.802935641957447
         },
         "2022": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 16.4188407607071,
-          "off_gC_m2": 15.798700268533139,
-          "diff_gC_m2": 0.6201404921739595
+          "on_gC_m2": 670.9763594262768,
+          "off_gC_m2": 673.9623094908893,
+          "diff_gC_m2": -2.9859500646125525
         },
         "2023": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 23.398760041345668,
-          "off_gC_m2": 16.147908657330845,
-          "diff_gC_m2": 7.2508513840148225
+          "on_gC_m2": 667.0958232425619,
+          "off_gC_m2": 665.1235462340992,
+          "diff_gC_m2": 1.9722770084626973
         },
         "2024": {
           "available": true,
           "source": "h0_annual_mean_times_duration",
-          "on_gC_m2": 19.500419614814746,
-          "off_gC_m2": 17.07475465900643,
-          "diff_gC_m2": 2.4256649558083154
+          "on_gC_m2": 680.0153791846242,
+          "off_gC_m2": 671.9793054799084,
+          "diff_gC_m2": 8.036073704715818
         },
-        "cumulative_diff_gC_m2": 5.311301234087296
+        "cumulative_diff_gC_m2": -14.01990547310561
+      }
+    },
+    "NPP": {
+      "treatment": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.3828417650074698e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 436.0929790127557,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 9.626778592064511e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 303.5900896793464,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 9.430260433873627e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 297.3926930426387,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.0152518370887265e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 320.1698193443008,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 9.871242582448758e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 311.29950608010404,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.1068057574448176e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 349.04226366779767,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        }
+      },
+      "reference": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.3829195268044714e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 436.1175019730581,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 9.793834578886162e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 308.858367279754,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 9.941340067598503e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 313.5101003717864,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.044773125613574e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 329.4796528934967,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 9.791645425138995e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 308.78933012718335,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.0792094144562725e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 340.3394809429301,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net primary production"
+        }
+      },
+      "diff": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 436.0929790127557,
+          "off_gC_m2": 436.1175019730581,
+          "diff_gC_m2": -0.02452296030241996
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 303.5900896793464,
+          "off_gC_m2": 308.858367279754,
+          "diff_gC_m2": -5.2682776004076
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 297.3926930426387,
+          "off_gC_m2": 313.5101003717864,
+          "diff_gC_m2": -16.11740732914768
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 320.1698193443008,
+          "off_gC_m2": 329.4796528934967,
+          "diff_gC_m2": -9.3098335491959
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 311.29950608010404,
+          "off_gC_m2": 308.78933012718335,
+          "diff_gC_m2": 2.51017595292069
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 349.04226366779767,
+          "off_gC_m2": 340.3394809429301,
+          "diff_gC_m2": 8.702782724867575
+        },
+        "cumulative_diff_gC_m2": -19.507082761265337
+      }
+    },
+    "GPP": {
+      "treatment": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.243596074753441e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 1022.9004581342451,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.8301066777203232e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 892.5024418858811,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.9848524718545377e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 941.303075524047,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.142903733532876e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 991.1461214069277,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.1024712370708585e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 978.3953293226659,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.263120379415341e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 1029.0576428524218,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        }
+      },
+      "reference": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.247257700422779e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 1024.0551884053275,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.869355375878513e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 904.8799113370478,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.076558277825825e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 970.2234184951521,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.1818934076000005e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 1003.4419050207362,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.088257653871551e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 973.9129337249324,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.210041904821992e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 1012.3188151046634,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "gross primary production"
+        }
+      },
+      "diff": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 1022.9004581342451,
+          "off_gC_m2": 1024.0551884053275,
+          "diff_gC_m2": -1.1547302710823715
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 892.5024418858811,
+          "off_gC_m2": 904.8799113370478,
+          "diff_gC_m2": -12.37746945116669
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 941.303075524047,
+          "off_gC_m2": 970.2234184951521,
+          "diff_gC_m2": -28.92034297110513
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 991.1461214069277,
+          "off_gC_m2": 1003.4419050207362,
+          "diff_gC_m2": -12.295783613808453
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 978.3953293226659,
+          "off_gC_m2": 973.9129337249324,
+          "diff_gC_m2": 4.482395597733557
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 1029.0576428524218,
+          "off_gC_m2": 1012.3188151046634,
+          "diff_gC_m2": 16.738827747758478
+        },
+        "cumulative_diff_gC_m2": -33.52710296167061
+      }
+    },
+    "NEE": {
+      "treatment": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -5.718479769711848e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -180.33797801763285,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -1.6645415144012077e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -52.492981198156485,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -1.32644890982192e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -41.83089282014407,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -2.3084778604243184e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -72.8001578063413,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -9.496782809037541e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -29.949054266580788,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -2.2079359496274265e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -69.62946810745052,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        }
+      },
+      "reference": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -5.309522293828195e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -167.44109505816596,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -1.2275472727196757e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -38.71193079248769,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -1.947625605680514e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -61.42032110074069,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -2.6570987756713293e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -83.79426698957104,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -1.8476508785170154e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -58.2675181049126,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": -2.519491090424708e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": -79.4546710276336,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "net ecosystem exchange of carbon, includes fire, landuse, harvest, and hrv_xsmrpool flux, positive for source"
+        }
+      },
+      "diff": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": -180.33797801763285,
+          "off_gC_m2": -167.44109505816596,
+          "diff_gC_m2": -12.896882959466893
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": -52.492981198156485,
+          "off_gC_m2": -38.71193079248769,
+          "diff_gC_m2": -13.781050405668793
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": -41.83089282014407,
+          "off_gC_m2": -61.42032110074069,
+          "diff_gC_m2": 19.58942828059662
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": -72.8001578063413,
+          "off_gC_m2": -83.79426698957104,
+          "diff_gC_m2": 10.994109183229739
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": -29.949054266580788,
+          "off_gC_m2": -58.2675181049126,
+          "diff_gC_m2": 28.31846383833181
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": -69.62946810745052,
+          "off_gC_m2": -79.4546710276336,
+          "diff_gC_m2": 9.825202920183074
+        },
+        "cumulative_diff_gC_m2": 42.049270857205556
+      }
+    },
+    "ER": {
+      "treatment": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.6717481887317263e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 842.5625087984372,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.663652594492305e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 840.0094821990933,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.8522075808723457e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 899.472182703903,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.912056152126752e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 918.3460281346925,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.0075034374021925e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 948.4462840191554,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 3.0423268981394358e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 959.4282105972525,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        }
+      },
+      "reference": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.7163056074641645e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 856.6141363698989,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.7466006940812804e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 866.1679948854726,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.8817956263083033e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 908.8030687125865,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.9161836209823377e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 919.64766671299,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.9034925319137983e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 915.6454048643354,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.9580927730421536e-05,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 932.8641369065735,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "total ecosystem respiration, autotrophic + heterotrophic"
+        }
+      },
+      "diff": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 842.5625087984372,
+          "off_gC_m2": 856.6141363698989,
+          "diff_gC_m2": -14.051627571461722
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 840.0094821990933,
+          "off_gC_m2": 866.1679948854726,
+          "diff_gC_m2": -26.158512686379254
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 899.472182703903,
+          "off_gC_m2": 908.8030687125865,
+          "diff_gC_m2": -9.330886008683592
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 918.3460281346925,
+          "off_gC_m2": 919.64766671299,
+          "diff_gC_m2": -1.3016385782975703
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 948.4462840191554,
+          "off_gC_m2": 915.6454048643354,
+          "diff_gC_m2": 32.800879154819995
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 959.4282105972525,
+          "off_gC_m2": 932.8641369065735,
+          "diff_gC_m2": 26.564073690678924
+        },
+        "cumulative_diff_gC_m2": 8.522288000676781
       }
     },
     "HR": {
@@ -1063,7 +2081,8 @@
           "total_gC_m2": 255.75500099512283,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2020": {
           "available": true,
@@ -1073,7 +2092,8 @@
           "total_gC_m2": 251.0971013107337,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2021": {
           "available": true,
@@ -1083,7 +2103,8 @@
           "total_gC_m2": 255.56180022249464,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2022": {
           "available": true,
@@ -1093,7 +2114,8 @@
           "total_gC_m2": 247.3696400265908,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2023": {
           "available": true,
@@ -1103,7 +2125,8 @@
           "total_gC_m2": 281.35046077659354,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2024": {
           "available": true,
@@ -1113,7 +2136,8 @@
           "total_gC_m2": 279.4128027308034,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         }
       },
       "reference": {
@@ -1125,7 +2149,8 @@
           "total_gC_m2": 268.6764212558046,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2020": {
           "available": true,
@@ -1135,7 +2160,8 @@
           "total_gC_m2": 270.1464508281788,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2021": {
           "available": true,
@@ -1145,7 +2171,8 @@
           "total_gC_m2": 252.0897792710457,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2022": {
           "available": true,
@@ -1155,7 +2182,8 @@
           "total_gC_m2": 245.68538590392563,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2023": {
           "available": true,
@@ -1165,7 +2193,8 @@
           "total_gC_m2": 250.52182994841132,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         },
         "2024": {
           "available": true,
@@ -1175,7 +2204,8 @@
           "total_gC_m2": 260.8848027448403,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "total heterotrophic respiration"
         }
       },
       "diff": {
@@ -1224,6 +2254,372 @@
         "cumulative_diff_gC_m2": 22.54213611013256
       }
     },
+    "LITR3_HR": {
+      "treatment": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 4.731487877052132e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 14.921220169071603,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 4.912609483653796e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 15.49240526765061,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 5.906127285015828e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 18.625563006025914,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 5.206380251365772e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 16.4188407607071,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 7.41969813589094e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 23.398760041345668,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 6.183542495818983e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 19.500419614814746,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        }
+      },
+      "reference": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 5.77648961552768e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 18.216737651528092,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 6.013266897753056e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 18.963438488754036,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 5.341314022189181e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 16.8443679003758,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 5.009734991290316e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 15.798700268533139,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 5.120468244967924e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 16.147908657330845,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 5.414369184109091e-07,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 17.07475465900643,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from litter 3"
+        }
+      },
+      "diff": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 14.921220169071603,
+          "off_gC_m2": 18.216737651528092,
+          "diff_gC_m2": -3.2955174824564892
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 15.49240526765061,
+          "off_gC_m2": 18.963438488754036,
+          "diff_gC_m2": -3.4710332211034256
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 18.625563006025914,
+          "off_gC_m2": 16.8443679003758,
+          "diff_gC_m2": 1.781195105650113
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 16.4188407607071,
+          "off_gC_m2": 15.798700268533139,
+          "diff_gC_m2": 0.6201404921739595
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 23.398760041345668,
+          "off_gC_m2": 16.147908657330845,
+          "diff_gC_m2": 7.2508513840148225
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 19.500419614814746,
+          "off_gC_m2": 17.07475465900643,
+          "diff_gC_m2": 2.4256649558083154
+        },
+        "cumulative_diff_gC_m2": 5.311301234087296
+      }
+    },
+    "SOIL3_HR": {
+      "treatment": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.2434827567631146e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 39.21447221728158,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.2294854059291538e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 38.773051761381794,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.708342324491241e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 53.87428354515578,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.6102914059956674e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 50.78214977947937,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 2.086855602101423e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 65.81107826787047,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.9055258917433093e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 60.092664522017,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        }
+      },
+      "reference": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.5493407090616529e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 48.860008600968285,
+          "begin": "2019-01-01 00:00:00",
+          "end": "2020-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.660723000895814e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 52.37256055625039,
+          "begin": "2020-01-01 00:00:00",
+          "end": "2021-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.5605374983351794e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 49.21311054749822,
+          "begin": "2021-01-01 00:00:00",
+          "end": "2022-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.4655968243459938e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 46.21906145257526,
+          "begin": "2022-01-01 00:00:00",
+          "end": "2023-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.4308332083601272e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 45.12275605884497,
+          "begin": "2023-01-01 00:00:00",
+          "end": "2024-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "mean_gC_m2_s": 1.5243502957673627e-06,
+          "duration_s": 31536000.0,
+          "total_gC_m2": 48.07191092731955,
+          "begin": "2024-01-01 00:00:00",
+          "end": "2025-01-01 00:00:00",
+          "units": "gC/m^2/s",
+          "long_name": "Het. Resp. from soil 3"
+        }
+      },
+      "diff": {
+        "2019": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 39.21447221728158,
+          "off_gC_m2": 48.860008600968285,
+          "diff_gC_m2": -9.645536383686704
+        },
+        "2020": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 38.773051761381794,
+          "off_gC_m2": 52.37256055625039,
+          "diff_gC_m2": -13.599508794868598
+        },
+        "2021": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 53.87428354515578,
+          "off_gC_m2": 49.21311054749822,
+          "diff_gC_m2": 4.661172997657559
+        },
+        "2022": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 50.78214977947937,
+          "off_gC_m2": 46.21906145257526,
+          "diff_gC_m2": 4.563088326904108
+        },
+        "2023": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 65.81107826787047,
+          "off_gC_m2": 45.12275605884497,
+          "diff_gC_m2": 20.6883222090255
+        },
+        "2024": {
+          "available": true,
+          "source": "h0_annual_mean_times_duration",
+          "on_gC_m2": 60.092664522017,
+          "off_gC_m2": 48.07191092731955,
+          "diff_gC_m2": 12.020753594697453
+        },
+        "cumulative_diff_gC_m2": 18.68829194972932
+      }
+    },
     "LITR3C_TO_SOIL3C": {
       "treatment": {
         "2019": {
@@ -1234,7 +2630,8 @@
           "total_gC_m2": 36.53126239987614,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2020": {
           "available": true,
@@ -1244,7 +2641,8 @@
           "total_gC_m2": 37.929680625893525,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2021": {
           "available": true,
@@ -1254,7 +2652,8 @@
           "total_gC_m2": 45.60051280168409,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2022": {
           "available": true,
@@ -1264,7 +2663,8 @@
           "total_gC_m2": 40.19785009586485,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2023": {
           "available": true,
@@ -1274,7 +2674,8 @@
           "total_gC_m2": 57.28661761895637,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2024": {
           "available": true,
@@ -1284,7 +2685,8 @@
           "total_gC_m2": 47.742406952238525,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         }
       },
       "reference": {
@@ -1296,7 +2698,8 @@
           "total_gC_m2": 44.59959598716523,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2020": {
           "available": true,
@@ -1306,7 +2709,8 @@
           "total_gC_m2": 46.42772889928892,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2021": {
           "available": true,
@@ -1316,7 +2720,8 @@
           "total_gC_m2": 41.239656437028316,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2022": {
           "available": true,
@@ -1326,7 +2731,8 @@
           "total_gC_m2": 38.67957410875533,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2023": {
           "available": true,
@@ -1336,7 +2742,8 @@
           "total_gC_m2": 39.53453628673742,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         },
         "2024": {
           "available": true,
@@ -1346,7 +2753,8 @@
           "total_gC_m2": 41.80371320580889,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of litter 3 C to soil 3 C"
         }
       },
       "diff": {
@@ -1405,7 +2813,8 @@
           "total_gC_m2": 51.739581362198805,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2020": {
           "available": true,
@@ -1415,7 +2824,8 @@
           "total_gC_m2": 51.74278655613307,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2021": {
           "available": true,
@@ -1425,7 +2835,8 @@
           "total_gC_m2": 45.71152221978991,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2022": {
           "available": true,
@@ -1435,7 +2846,8 @@
           "total_gC_m2": 44.04961840918986,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2023": {
           "available": true,
@@ -1445,7 +2857,8 @@
           "total_gC_m2": 46.81433480254782,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2024": {
           "available": true,
@@ -1455,7 +2868,8 @@
           "total_gC_m2": 51.54888307879446,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         }
       },
       "reference": {
@@ -1467,7 +2881,8 @@
           "total_gC_m2": 51.73027411001385,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2020": {
           "available": true,
@@ -1477,7 +2892,8 @@
           "total_gC_m2": 51.96963827984291,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2021": {
           "available": true,
@@ -1487,7 +2903,8 @@
           "total_gC_m2": 46.371784999792,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2022": {
           "available": true,
@@ -1497,7 +2914,8 @@
           "total_gC_m2": 45.11984485361609,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2023": {
           "available": true,
@@ -1507,7 +2925,8 @@
           "total_gC_m2": 46.91311142232735,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         },
         "2024": {
           "available": true,
@@ -1517,7 +2936,8 @@
           "total_gC_m2": 50.29032460151939,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 2 C to soil 3 C"
         }
       },
       "diff": {
@@ -1576,7 +2996,8 @@
           "total_gC_m2": 32.08456850370567,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2020": {
           "available": true,
@@ -1586,7 +3007,8 @@
           "total_gC_m2": 31.72340696437459,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2021": {
           "available": true,
@@ -1596,7 +3018,8 @@
           "total_gC_m2": 44.07895991607802,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2022": {
           "available": true,
@@ -1606,7 +3029,8 @@
           "total_gC_m2": 41.54903294147516,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2023": {
           "available": true,
@@ -1616,7 +3040,8 @@
           "total_gC_m2": 53.84542604406306,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2024": {
           "available": true,
@@ -1626,7 +3051,8 @@
           "total_gC_m2": 49.166724866154254,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         }
       },
       "reference": {
@@ -1638,7 +3064,8 @@
           "total_gC_m2": 39.97636904387036,
           "begin": "2019-01-01 00:00:00",
           "end": "2020-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2020": {
           "available": true,
@@ -1648,7 +3075,8 @@
           "total_gC_m2": 42.85027714468015,
           "begin": "2020-01-01 00:00:00",
           "end": "2021-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2021": {
           "available": true,
@@ -1658,7 +3086,8 @@
           "total_gC_m2": 40.26527389578405,
           "begin": "2021-01-01 00:00:00",
           "end": "2022-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2022": {
           "available": true,
@@ -1668,7 +3097,8 @@
           "total_gC_m2": 37.815595082065556,
           "begin": "2022-01-01 00:00:00",
           "end": "2023-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2023": {
           "available": true,
@@ -1678,7 +3108,8 @@
           "total_gC_m2": 36.918617615810945,
           "begin": "2023-01-01 00:00:00",
           "end": "2024-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         },
         "2024": {
           "available": true,
@@ -1688,7 +3119,8 @@
           "total_gC_m2": 39.33156576749752,
           "begin": "2024-01-01 00:00:00",
           "end": "2025-01-01 00:00:00",
-          "units": "gC/m^2/s"
+          "units": "gC/m^2/s",
+          "long_name": "decomp. of soil 3 C to soil 4 C"
         }
       },
       "diff": {
@@ -2099,12 +3531,21 @@
   },
   "endpoint_stocks": {
     "sampling": {
-      "TOTSOMC_TOTLITC": "ELM restart column-0 diagnostics (totsomc, totlitc); instantaneous",
-      "LITR3C_TOTSOMN": "h1 last physical hour ending at the boundary (hourly mean of a slowly varying stock)",
+      "TOTSOMC_TOTLITC_restart": "ELM restart column-0 diagnostics (totsomc, totlitc); instantaneous state at the restart instant",
+      "h1_last_hour": "h1 last physical hour ending at the boundary (cell_methods=time: mean over that hour), not an instantaneous state",
+      "h0_annual_mean": "h0 averaging-period mean; not a state at a time and not used as an endpoint here (see annual_mean_stocks)",
       "excluded": "unweighted sums of litr3c_vr / cwdc_vr are not used"
     },
     "units": "gC/m2 (TOTSOMN: gN/m2)",
     "restart_active_column": 0,
+    "restart_dates_requested": [
+      "2020-01-01",
+      "2021-01-01",
+      "2022-01-01",
+      "2023-01-01",
+      "2024-01-01",
+      "2025-01-01"
+    ],
     "restart_dates_available": {
       "on": [
         "2020-01-01",
@@ -2123,55 +3564,91 @@
         "2025-01-01"
       ]
     },
-    "note": "OFF run retains only the 2025-01-01 restart; complete annual endpoints use h1 last-hour records. Restart column-0 TOTSOMC/TOTLITC at 2025-01-01 cross-check the hourly endpoints.",
+    "note": "Restart availability is derived from files present for each case. Instantaneous restart stocks, last-hour history means, and annual means are labeled separately.",
     "restart_on": {
       "2020-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.r.2020-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13625.88451890527,
         "TOTLITC": 382.651136509575
       },
       "2021-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.r.2021-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13628.637937761509,
         "TOTLITC": 376.69504933842273
       },
       "2022-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.r.2022-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13626.766039704113,
         "TOTLITC": 372.29300248038106
       },
       "2023-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.r.2023-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13627.71892888984,
         "TOTLITC": 386.2011605750939
       },
       "2024-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.r.2024-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13636.425727166477,
         "TOTLITC": 359.4445649006865
       },
       "2025-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_on_06b2/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_on_06b2_I20TRCNPRDCTCBC.elm.r.2025-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13637.169539795457,
         "TOTLITC": 350.41861298290326
       }
     },
     "restart_off": {
       "2020-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC.elm.r.2020-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13624.252982522868,
         "TOTLITC": 371.66005502022057
       },
       "2021-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC.elm.r.2021-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13622.978459866335,
         "TOTLITC": 352.89507691577467
       },
       "2022-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC.elm.r.2022-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13622.672565563764,
         "TOTLITC": 355.5847834923867
       },
       "2023-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC.elm.r.2023-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13627.402766909157,
         "TOTLITC": 370.2168759189768
       },
       "2024-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC.elm.r.2024-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13636.246337543827,
         "TOTLITC": 373.1386719850507
       },
       "2025-01-01": {
+        "file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/ABBY/efc_l3s3_off_06b2/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC/run/ABBY_efc_l3s3_off_06b2_I20TRCNPRDCTCBC.elm.r.2025-01-01-00000.nc",
+        "exists": true,
+        "kind": "instantaneous_restart",
         "TOTSOMC": 13641.518780804614,
         "TOTLITC": 374.98040479880046
       }
@@ -2349,7 +3826,8 @@
         "TOTSOMC": 13616.9697265625,
         "TOTSOMN": 1358.1141357421875
       },
-      "note": "h1 initialization record (interval ending at 2019-01-01); not a restart"
+      "note": "h1 initialization-boundary record (interval ending at 2019-01-01); not a restart and not a last-hour mean of 2019",
+      "kind": "h1_initialization_boundary_hourly_mean"
     },
     "on_minus_off_initial_h1": {
       "LITR3C": -0.0004730224609375,
@@ -7789,5 +9267,5 @@
   "issues": [],
   "validation_acceptance": "PASS",
   "acceptance_failures": [],
-  "note": "LITR3_HR and SOIL3_HR are HR components and are not stacked with HR. No independent C/N/P budget reconstruction."
+  "note": "LITR3_HR and SOIL3_HR are HR components and are not stacked with HR. SR is total soil respiration (HR + root respiration) and is not substituted by HR. No independent C/N/P budget reconstruction."
 }
