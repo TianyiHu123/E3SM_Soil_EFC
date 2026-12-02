@@ -1,0 +1,351 @@
+{
+  "source_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc",
+  "source_is_read_only": true,
+  "sites": [
+    {
+      "site": "ABBY",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/ABBY/config/ABBY_ppe2_vertc.cfg",
+      "config_sha256": "1e8310556dd8482ab7fc5552ce7d18fcbc4f3b0ae107ea57ca43a7318e9266b9",
+      "final_case": "ABBY_ppe2_vertc_I1850CNPRDCTCBC",
+      "historical_case": "ABBY_ppe2_vertc_I20TRCNPRDCTCBC",
+      "final_member_count": 1024,
+      "historical_member_count": 1024,
+      "member_sets_equal": true,
+      "member_first_last": [
+        "g00001",
+        "g01024"
+      ],
+      "terminal_refdate": "0201-01-01",
+      "component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "component_missing_examples": {},
+      "full_component_branch_ready": true,
+      "forcing_path": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/1x1pt_ABBY/CLM1PT_data",
+      "forcing_month_first_last": [
+        "2018-01.nc",
+        "2024-12.nc"
+      ],
+      "forcing_month_count": 84,
+      "metdir": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY",
+      "resolution": "hcru_hcru",
+      "domainfile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/domain.lnd.1x1pt_ABBY.nc",
+      "surffile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/ABBY/surfdata_1x1_NEON_ABBY_hist_2000_c260408.nc",
+      "source_mods": "/global/homes/t/tianyihu/E3SM_Hu/case_run/Scripts/SOIL_project/SourceMods/control",
+      "native_executable": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/ABBY/ABBY_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/bld/e3sm.exe",
+      "native_executable_bytes": 151417528,
+      "native_executable_sha256": "49ef13869c2d60ea8f66f33cc7f6405bdb37afc38ec815e99311fa3b395e933c",
+      "parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "parameter_list": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/NEON_ppe2_vertc_parmfile",
+      "sample_matrix": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/sobol18_1024.txt",
+      "original_settings": {
+        "run_lengths": {
+          "nyears_ad": "200",
+          "nyears_final": "200",
+          "nyears_trans": "7",
+          "nyear_spinup_cycle": "5",
+          "trans_startyear": "2018",
+          "walltime_ad": "06:00:00",
+          "walltime_final": "06:00:00",
+          "walltime_trans": "02:00:00"
+        },
+        "final_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 200",
+          "start_ymd = 10101",
+          "stop_n = 200"
+        ],
+        "final_lnd_in": [
+          "dtime = 3600",
+          "finidat = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/ABBY/UQ/ABBY_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/g00001/ABBY_ppe2_vertc_I1850CNRDCTCBC_ad_spinup.elm.r.0201-01-01-00000.nc'",
+          "hist_mfilt = 1,1",
+          "hist_nhtfrq = -43800,-43800",
+          "spinup_state = 0",
+          "use_nofire = .true.",
+          "use_vertsoilc = .true."
+        ],
+        "final_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 1 2018 2022  \",",
+          "taxmode = 'cycle', 'extend', 'extend'"
+        ],
+        "historical_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 7",
+          "start_ymd = 20180101",
+          "stop_n = 7"
+        ],
+        "historical_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+          "taxmode = 'cycle', 'extend', 'extend', 'extend'"
+        ]
+      }
+    },
+    {
+      "site": "JERC",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/JERC/config/JERC_ppe2_vertc.cfg",
+      "config_sha256": "b1bc377a3f159288ba166b5f7e7ebab9624d4a2082a96c36a5eef15317f24068",
+      "final_case": "JERC_ppe2_vertc_I1850CNPRDCTCBC",
+      "historical_case": "JERC_ppe2_vertc_I20TRCNPRDCTCBC",
+      "final_member_count": 1024,
+      "historical_member_count": 1024,
+      "member_sets_equal": true,
+      "member_first_last": [
+        "g00001",
+        "g01024"
+      ],
+      "terminal_refdate": "0201-01-01",
+      "component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "component_missing_examples": {},
+      "full_component_branch_ready": true,
+      "forcing_path": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/JERC/1x1pt_JERC/CLM1PT_data",
+      "forcing_month_first_last": [
+        "2018-01.nc",
+        "2024-12.nc"
+      ],
+      "forcing_month_count": 84,
+      "metdir": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/JERC",
+      "resolution": "hcru_hcru",
+      "domainfile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/JERC/domain.lnd.1x1pt_JERC.nc",
+      "surffile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/JERC/surfdata_1x1_NEON_JERC_hist_2000_c260408.nc",
+      "source_mods": "/global/homes/t/tianyihu/E3SM_Hu/case_run/Scripts/SOIL_project/SourceMods/control",
+      "native_executable": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/JERC/JERC_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/bld/e3sm.exe",
+      "native_executable_bytes": 151417528,
+      "native_executable_sha256": "c775c0b4ad2331e998e21f78ec595db5a115bfc03aa3f2419aa72a396c29c284",
+      "parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "parameter_list": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/NEON_ppe2_vertc_parmfile",
+      "sample_matrix": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/sobol18_1024.txt",
+      "original_settings": {
+        "run_lengths": {
+          "nyears_ad": "200",
+          "nyears_final": "200",
+          "nyears_trans": "7",
+          "nyear_spinup_cycle": "5",
+          "trans_startyear": "2018",
+          "walltime_ad": "06:00:00",
+          "walltime_final": "06:00:00",
+          "walltime_trans": "02:00:00"
+        },
+        "final_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 200",
+          "start_ymd = 10101",
+          "stop_n = 200"
+        ],
+        "final_lnd_in": [
+          "dtime = 3600",
+          "finidat = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/JERC/UQ/JERC_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/g00001/JERC_ppe2_vertc_I1850CNRDCTCBC_ad_spinup.elm.r.0201-01-01-00000.nc'",
+          "hist_mfilt = 1,1",
+          "hist_nhtfrq = -43800,-43800",
+          "spinup_state = 0",
+          "use_nofire = .true.",
+          "use_vertsoilc = .true."
+        ],
+        "final_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 1 2018 2022  \",",
+          "taxmode = 'cycle', 'extend', 'extend'"
+        ],
+        "historical_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 7",
+          "start_ymd = 20180101",
+          "stop_n = 7"
+        ],
+        "historical_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+          "taxmode = 'cycle', 'extend', 'extend', 'extend'"
+        ]
+      }
+    },
+    {
+      "site": "OSBS",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/OSBS/config/OSBS_ppe2_vertc.cfg",
+      "config_sha256": "bf803d18abdf468def6cdec7b88722d86495cd18049471fe7bf3630fbcb86b11",
+      "final_case": "OSBS_ppe2_vertc_I1850CNPRDCTCBC",
+      "historical_case": "OSBS_ppe2_vertc_I20TRCNPRDCTCBC",
+      "final_member_count": 1024,
+      "historical_member_count": 1024,
+      "member_sets_equal": true,
+      "member_first_last": [
+        "g00001",
+        "g01024"
+      ],
+      "terminal_refdate": "0201-01-01",
+      "component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "component_missing_examples": {},
+      "full_component_branch_ready": true,
+      "forcing_path": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/OSBS/1x1pt_OSBS/CLM1PT_data",
+      "forcing_month_first_last": [
+        "2018-01.nc",
+        "2024-12.nc"
+      ],
+      "forcing_month_count": 84,
+      "metdir": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/OSBS",
+      "resolution": "hcru_hcru",
+      "domainfile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/OSBS/domain.lnd.1x1pt_OSBS.nc",
+      "surffile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/OSBS/surfdata_1x1_NEON_OSBS_hist_2000_c260408.nc",
+      "source_mods": "/global/homes/t/tianyihu/E3SM_Hu/case_run/Scripts/SOIL_project/SourceMods/control",
+      "native_executable": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/OSBS/OSBS_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/bld/e3sm.exe",
+      "native_executable_bytes": 151417528,
+      "native_executable_sha256": "2fa68df3915d05b7caa3a9a75655770c6bb14cf63b2c4f68ca5be610414ea929",
+      "parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "parameter_list": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/NEON_ppe2_vertc_parmfile",
+      "sample_matrix": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/sobol18_1024.txt",
+      "original_settings": {
+        "run_lengths": {
+          "nyears_ad": "200",
+          "nyears_final": "200",
+          "nyears_trans": "7",
+          "nyear_spinup_cycle": "5",
+          "trans_startyear": "2018",
+          "walltime_ad": "06:00:00",
+          "walltime_final": "06:00:00",
+          "walltime_trans": "02:00:00"
+        },
+        "final_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 200",
+          "start_ymd = 10101",
+          "stop_n = 200"
+        ],
+        "final_lnd_in": [
+          "dtime = 3600",
+          "finidat = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/OSBS/UQ/OSBS_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/g00001/OSBS_ppe2_vertc_I1850CNRDCTCBC_ad_spinup.elm.r.0201-01-01-00000.nc'",
+          "hist_mfilt = 1,1",
+          "hist_nhtfrq = -43800,-43800",
+          "spinup_state = 0",
+          "use_nofire = .true.",
+          "use_vertsoilc = .true."
+        ],
+        "final_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 1 2018 2022  \",",
+          "taxmode = 'cycle', 'extend', 'extend'"
+        ],
+        "historical_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 7",
+          "start_ymd = 20180101",
+          "stop_n = 7"
+        ],
+        "historical_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+          "taxmode = 'cycle', 'extend', 'extend', 'extend'"
+        ]
+      }
+    },
+    {
+      "site": "SOAP",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/SOAP/config/SOAP_ppe2_vertc.cfg",
+      "config_sha256": "22523c94d9c9994c2dab0a32fa8a9361775f208770005d7f5fc40a6be7c17c50",
+      "final_case": "SOAP_ppe2_vertc_I1850CNPRDCTCBC",
+      "historical_case": "SOAP_ppe2_vertc_I20TRCNPRDCTCBC",
+      "final_member_count": 1024,
+      "historical_member_count": 1024,
+      "member_sets_equal": true,
+      "member_first_last": [
+        "g00001",
+        "g01024"
+      ],
+      "terminal_refdate": "0201-01-01",
+      "component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "component_missing_examples": {},
+      "full_component_branch_ready": true,
+      "forcing_path": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/SOAP/1x1pt_SOAP/CLM1PT_data",
+      "forcing_month_first_last": [
+        "2018-01.nc",
+        "2024-12.nc"
+      ],
+      "forcing_month_count": 84,
+      "metdir": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/SOAP",
+      "resolution": "hcru_hcru",
+      "domainfile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/SOAP/domain.lnd.1x1pt_SOAP.nc",
+      "surffile": "/pscratch/sd/t/tianyihu/E3SM_out/PTCLM/NEON/CTSM_NEON/SOAP/surfdata_1x1_NEON_SOAP_hist_2000_c260408.nc",
+      "source_mods": "/global/homes/t/tianyihu/E3SM_Hu/case_run/Scripts/SOIL_project/SourceMods/control",
+      "native_executable": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/SOAP/SOAP_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/bld/e3sm.exe",
+      "native_executable_bytes": 151417528,
+      "native_executable_sha256": "f1acd195549bb5bd33e477c2675c54c8c4defccf81e2e8125b3e34ed752097c5",
+      "parameter_file": "/global/homes/t/tianyihu/E3SM_Hu/case_run/Scripts/SOIL_project/paramfile/parampft1/clm_params_c211124_0.nc",
+      "parameter_list": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/NEON_ppe2_vertc_parmfile",
+      "sample_matrix": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/params/sobol18_1024.txt",
+      "original_settings": {
+        "run_lengths": {
+          "nyears_ad": "200",
+          "nyears_final": "200",
+          "nyears_trans": "7",
+          "nyear_spinup_cycle": "5",
+          "trans_startyear": "2018",
+          "walltime_ad": "06:00:00",
+          "walltime_final": "06:00:00",
+          "walltime_trans": "02:00:00"
+        },
+        "final_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 200",
+          "start_ymd = 10101",
+          "stop_n = 200"
+        ],
+        "final_lnd_in": [
+          "dtime = 3600",
+          "finidat = '/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/SOAP/UQ/SOAP_ppe2_vertc_I1850CNRDCTCBC_ad_spinup/g00001/SOAP_ppe2_vertc_I1850CNRDCTCBC_ad_spinup.elm.r.0201-01-01-00000.nc'",
+          "hist_mfilt = 1,1",
+          "hist_nhtfrq = -43800,-43800",
+          "spinup_state = 0",
+          "use_nofire = .true.",
+          "use_vertsoilc = .true."
+        ],
+        "final_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 1 2018 2022  \",",
+          "taxmode = 'cycle', 'extend', 'extend'"
+        ],
+        "historical_drv_in": [
+          "start_type = \"startup\"",
+          "calendar = \"NO_LEAP\"",
+          "restart_n = 7",
+          "start_ymd = 20180101",
+          "stop_n = 7"
+        ],
+        "historical_datm_in": [
+          "streams = \"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \",",
+          "taxmode = 'cycle', 'extend', 'extend', 'extend'"
+        ]
+      }
+    }
+  ],
+  "parameter_list_rows": 18,
+  "parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf",
+  "matrix_rows": 1024,
+  "matrix_columns": 18,
+  "matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23"
+}
