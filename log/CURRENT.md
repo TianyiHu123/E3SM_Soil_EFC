@@ -1,6 +1,6 @@
 # Operational handoff (not the campaign plan)
 
-**Updated:** 2026-12-02 (06C1 technical pilot)
+**Updated:** 2026-12-03 (06C2 four-site native preparation accepted)
 **Do not push.** Tianyi pushes to GitHub.
 
 ## Completed in this session
@@ -11,10 +11,11 @@
 - **Phase 06B2 closeout:** bounded validation/provenance and flux-series diagnostics on the existing runs (`log/06b2_l3s3_closeout.md`). Effective `lnd_in` + staged paramfile; `decomp_depth_efolding=0.33` m from ParamsShareInst pathway. ON acceptance is recorded K_LITR3/K_SOIL3 only. Fig08/09 daily–monthly fluxes including SR; Fig09b/09c add three-case daily and native-h1 hourly series. Closeout acceptance **PASS**. No new ELM jobs.
 - **Campaign plan v0.8:** `Implementation_Plan.md` commit `1524e9c5fe14b10b709bbee367778d8f1f26c632` selects the accepted LITR3+SOIL3 profile for production and defines four-site native 10+7 preparation, followed by 50+7 EFC production. The plan is unchanged during 06C1.
 - **Phase 06C1 implementation and ABBY pilot:** OLMT commit `4ba7b37241ea4dc48997c3e73ebb68446a77ff36` adds original-member final-spinup branch initialization, selected-member handling, dependent historical startup, stage-specific history/postprocessing, and stricter manager completion checks. Four-site original PPE2 checkpoint inventory and the two-member ABBY pilot are in `log/06c1_olmt_ensemble_spinup_extension.md` and adjacent JSON records. Corrected pilot jobs `62408633` (final, 00:03:36) and `62408634` (historical, 00:04:43, `afterok`) both completed; full audit **PASS** for original `g00001`/`g00237` rows, component transitions, annual C/N, 87,600 spinup driver hours, and all 37 historical 61,320-hour products.
+- **Phase 06C2 four-site native preparation:** OLMT commits `b66905d`, `bb0ce9a`, `6617033`, `d0890c6` cover production safeguards, original PPE2 packing, strict timeout recovery and workflow documentation. The stricter ABBY pilot re-audit and JERC/OSBS/SOAP native branch smokes passed. The first production attempt timed out because an explicit full-node memory request serialized member steps; a reviewed two-node/512-task retry without explicit memory completed. The chronological `log/06c2_native_ensemble_preparation.md` records all attempts, job IDs and final acceptance. `log/06c2_completion_summary.json` points to the complete scratch per-member inventories.
 
 ## Phase boundary
 
-06C1 stops at technical review of the native, EFC-OFF ABBY 10+7 chain. Source checkpoints are present for all 1,024 members at each site. JERC, OSBS, and SOAP still need site-specific preparation checks before 06C2 production; SOAP has a different original baseline parameter file, and all four site binaries have different hashes. No full ensemble has been submitted. 06C2 native preparation, 06C3 EFC preparation, and 06C4/06D EFC-ON work are later phases.
+06C2 is complete: **ABBY, JERC, OSBS and SOAP each passed 1,024/1,024 original members**, with all eight owner-approved retry model jobs and four corrected shared-QOS validators at `COMPLETED 0:0`. The archived first attempts and failed validator records remain in campaign scratch. `log/06c2_completion_summary.json` contains the compact four-site identities and hashes; full per-member output handoff records are at `06c2_native/<site>/manifest/validated_members.jsonl`. Accepted `runs/` storage is about 1.337 TB. The 06C1 pilot, original PPE2, pinned source and approved plan remain untouched. 06C3 EFC preparation and 06C4/06D EFC-ON work require separate phase authorization.
 
 The accepted LITR3-only and LITR3+SOIL3 SourceMods profiles, the pinned scientific source, and original PPE2 data remain untouched. The original PPE2 has no native 2019 ELM restart; 06C1 branches from the original 0201 final-spinup state and starts its historical segment from the new 0211 land restart.
 
@@ -22,5 +23,5 @@ The accepted LITR3-only and LITR3+SOIL3 SourceMods profiles, the pinned scientif
 
 - Edit `efc-model-refactor` from this track.
 - Modify accepted LITR3-only EFC SourceMods, E3SM, original controls, or the frozen ABBY Option A file.
-- Submit 06C2 four-site production or 06C4/06D EFC-ON ensemble work before the separate phase authorization.
+- Submit duplicate 06C2 site jobs, bypass a failed `afterok` predecessor, or start 06C3/06C4/06D before the separate phase authorization.
 - Push local commits; Tianyi pushes to GitHub.

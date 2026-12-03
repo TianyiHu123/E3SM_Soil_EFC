@@ -1,0 +1,812 @@
+{
+  "phase": "06C2",
+  "recorded_utc": "2026-12-03T09:02:27.971577+00:00",
+  "campaign_plan_revision": "1524e9c5fe14b10b709bbee367778d8f1f26c632",
+  "olmt_revision": "d0890c6a62905bffed108cf8cf9f4491e9210f8d",
+  "olmt_safeguards_revision": "b66905df35da823570eaf043fde435c6e38bbdac",
+  "scientific_source_revision": "c5c57db25b68d8bc87e28f1ff60e6e849939af67",
+  "original_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc",
+  "production_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native",
+  "site_count": 4,
+  "declared_member_count": 4096,
+  "sites": [
+    {
+      "site": "ABBY",
+      "members": 1024,
+      "original_checkpoint_case": "ABBY_ppe2_vertc_I1850CNPRDCTCBC",
+      "original_checkpoint_date": "0201-01-01",
+      "original_component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "sample_matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23",
+      "parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf",
+      "original_baseline_parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "native_executable_sha256": "49ef13869c2d60ea8f66f33cc7f6405bdb37afc38ec815e99311fa3b395e933c",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/configs/ABBY_native_06c2.cfg",
+      "config_sha256": "2cfed0eb4264e360934367bd77a52b737a76a4cb7a72010aa8a1954e06c60dec",
+      "manifest": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/manifest/ABBY_final_0201.csv",
+      "manifest_sha256": "7585d523423cefbfe4823d67b1e8034bab33150baf3b747950b71df29f98cb45",
+      "source_stat_snapshot": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/manifest/source_checkpoint_stat_before.csv",
+      "source_stat_snapshot_sha256": "89d6731e359cfb73abc136b7ccf733f2239f45f50af9b18e24f9be1c2e7e7507",
+      "production_cases": [
+        "ABBY_06c2_native10x7_I1850CNPRDCTCBC",
+        "ABBY_06c2_native10x7_I20TRCNPRDCTCBC"
+      ],
+      "production_runs_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/runs/UQ",
+      "stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62458441,
+          "scheduler": {
+            "job_id": "62458441",
+            "state": "COMPLETED",
+            "elapsed": "01:01:09",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=3039188,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62458443,
+          "dependency": "afterok:62458441",
+          "scheduler": {
+            "job_id": "62458443",
+            "state": "COMPLETED",
+            "elapsed": "02:57:29",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=7606628,mem=975604M,node=2"
+          }
+        }
+      },
+      "first_attempt_stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62414855,
+          "scheduler": {
+            "job_id": "62414855",
+            "state": "TIMEOUT",
+            "elapsed": "06:00:27",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=13224379,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62414856,
+          "dependency": "afterok:62414855",
+          "scheduler": {
+            "job_id": "62414856",
+            "state": "CANCELLED by 108219",
+            "elapsed": "00:00:00",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": ""
+          }
+        }
+      },
+      "stage_schedule": {
+        "spinup_start": "0201-01-01",
+        "spinup_end": "0211-01-01",
+        "historical_start": "2018-01-01",
+        "historical_end": "2025-01-01",
+        "spinup_DATM": [
+          201,
+          2018,
+          2022
+        ],
+        "historical_DATM": [
+          2018,
+          2018,
+          2024
+        ],
+        "EFC": "OFF"
+      },
+      "per_variable_only": true,
+      "resource_nodes_per_stage": 2,
+      "spinup_walltime": "08:00:00",
+      "historical_walltime": "06:00:00",
+      "resource_correction": {
+        "recorded_utc": "2026-12-02T12:23:12.744382+00:00",
+        "reason": "Match archived PPE2 actual allocation; original final/historical jobs used 2 nodes, 512 CPUs. Slurm memory was corrected after the node reduction.",
+        "previous_nodes": 4,
+        "effective_nodes": 2,
+        "tasks": 512,
+        "per_node_memory_mb": 487802,
+        "total_requested_memory_mb": 975604,
+        "slots_per_node": 256,
+        "config_sha256": "2cfed0eb4264e360934367bd77a52b737a76a4cb7a72010aa8a1954e06c60dec",
+        "stages": {
+          "final_spinup": {
+            "case": "ABBY_06c2_native10x7_I1850CNPRDCTCBC",
+            "old_script_sha256": "2e8a5b7ec2ee0eb6bf45a3175792f9f2b205ddff18e4fb00d8ec974c7af15dcf",
+            "new_script_sha256": "2b43641ab5bee90414b382ee585791e52c0273a57714e0ba973eaa1f05dfea9b",
+            "case_pickle_sha256": "b99b6a93a981c9ba7c2bb7a7e56c10f0034186b696e3d3e18cdf44b34a12e7c1",
+            "manager_pickle_sha256": "b99b6a93a981c9ba7c2bb7a7e56c10f0034186b696e3d3e18cdf44b34a12e7c1"
+          },
+          "historical": {
+            "case": "ABBY_06c2_native10x7_I20TRCNPRDCTCBC",
+            "old_script_sha256": "e99d9960495bd82234c4cdfb75c21eeb8f6dd923f96c385e1344171c1b1dae07",
+            "new_script_sha256": "4cabd05db9dc319b09e206c8757ebaa140740b2eba5545cd847ef66acd70cf0a",
+            "case_pickle_sha256": "118d87366f25202002ca253a60202109695d3de97e85d4d7e3a05f4a309cb13f",
+            "manager_pickle_sha256": "118d87366f25202002ca253a60202109695d3de97e85d4d7e3a05f4a309cb13f"
+          }
+        },
+        "original_reference_jobs": [
+          61634318,
+          61634334
+        ],
+        "olmt_runtime_revision": "bb0ce9abe78b14d4bb2e7568c4823e1771c93c05",
+        "olmt_runtime_change": "Documentation and comments only after safeguards commit; no runtime behavior change"
+      },
+      "retry_submission": {
+        "site": "ABBY",
+        "state": "validation_queued",
+        "created_utc": "2026-12-02T23:54:38.988985+00:00",
+        "review_plan": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/manifest/retry2_review_plan.json",
+        "script_sha256": {
+          "final_spinup": "d0f6b10009a68287d30fda04358538552e59c6bde221a1e699ebc5b167ddf6ed",
+          "historical": "f027d7e11b39372125f0e21f9eb1405e217facd099e4152f871730745ae6afeb",
+          "validator": "9087d7f039afb80e1e4b9d3f33e2a5c18d035ded1819f48d5691e00b624ed84e"
+        },
+        "first_attempt_counts": {
+          "complete": 262,
+          "partial": 525,
+          "missing": 237
+        },
+        "submitted": [
+          {
+            "stage": "final_spinup",
+            "job_id": 62458441
+          },
+          {
+            "stage": "historical",
+            "job_id": 62458443,
+            "dependency": "afterok:62458441"
+          }
+        ],
+        "validator": {
+          "job_id": 62458444,
+          "dependency": "afterok:62458443"
+        }
+      },
+      "validation_job": {
+        "site": "ABBY",
+        "state": "submitted",
+        "job_id": 62485766,
+        "qos": "shared",
+        "dependency": "afterok:62485533",
+        "previous_failed_job_id": 62484870,
+        "previous_failed_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/manifest/failed_validation_62484870/validated_members.jsonl",
+        "previous_failed_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/manifest/failed_validation_62484870/validation_summary.json",
+        "script": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/manifest/validate_shared_corrected4.sh",
+        "script_sha256": "3ac4e529c2509c3bca7c691afd4316005f43e6c767ac865f45d44d8a53443d21",
+        "validator_sha256": "2fac4715e82be08b9e0e3a2a8697050a5c2c26aebbeab661e2cdaa29d8a8e942",
+        "submitted_utc": "2026-12-03T08:32:54.704735+00:00",
+        "scheduler": {
+          "job_id": "62485766",
+          "state": "COMPLETED",
+          "elapsed": "00:06:39",
+          "exit_code": "0:0",
+          "time_limit": "08:00:00",
+          "allocated_tres": "billing=10,cpu=10,energy=193238,mem=16G,node=1"
+        }
+      },
+      "technical_pilot_reaudit": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/log/06c2_abby_pilot_reaudit.json",
+      "technical_pilot_pass": true,
+      "production_validation": {
+        "site_acceptance": true,
+        "accepted_members": 1024,
+        "failed_members": 0,
+        "inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/ABBY/manifest/validated_members.jsonl",
+        "inventory_sha256": "7ab55f88dc4ed9179254e1200f12293f24c70ea6e70445c698b33ac329af84b7"
+      }
+    },
+    {
+      "site": "JERC",
+      "members": 1024,
+      "original_checkpoint_case": "JERC_ppe2_vertc_I1850CNPRDCTCBC",
+      "original_checkpoint_date": "0201-01-01",
+      "original_component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "sample_matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23",
+      "parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf",
+      "original_baseline_parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "native_executable_sha256": "c775c0b4ad2331e998e21f78ec595db5a115bfc03aa3f2419aa72a396c29c284",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/configs/JERC_native_06c2.cfg",
+      "config_sha256": "fcc7d116f27339ffaf8fc0cc21bfffd5d9252e870c5e105f68e6bb8b3068d7dc",
+      "manifest": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/manifest/JERC_final_0201.csv",
+      "manifest_sha256": "0d19ba198b4979bbe07c799dd83c45f3b9d7fe0551d5c2c3756dbd7a3ad557ed",
+      "source_stat_snapshot": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/manifest/source_checkpoint_stat_before.csv",
+      "source_stat_snapshot_sha256": "73bc2fa2a3f48ccaf30a4d1bc8ee16d9959f1d683ddd361208e713dbc74b298b",
+      "production_cases": [
+        "JERC_06c2_native10x7_I1850CNPRDCTCBC",
+        "JERC_06c2_native10x7_I20TRCNPRDCTCBC"
+      ],
+      "production_runs_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/runs/UQ",
+      "stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62458636,
+          "scheduler": {
+            "job_id": "62458636",
+            "state": "COMPLETED",
+            "elapsed": "00:59:49",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=2924456,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62458639,
+          "dependency": "afterok:62458636",
+          "scheduler": {
+            "job_id": "62458639",
+            "state": "COMPLETED",
+            "elapsed": "02:52:40",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=7248530,mem=975604M,node=2"
+          }
+        }
+      },
+      "first_attempt_stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62414864,
+          "scheduler": {
+            "job_id": "62414864",
+            "state": "TIMEOUT",
+            "elapsed": "06:00:06",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=13269323,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62414865,
+          "dependency": "afterok:62414864",
+          "scheduler": {
+            "job_id": "62414865",
+            "state": "CANCELLED by 108219",
+            "elapsed": "00:00:00",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": ""
+          }
+        }
+      },
+      "stage_schedule": {
+        "spinup_start": "0201-01-01",
+        "spinup_end": "0211-01-01",
+        "historical_start": "2018-01-01",
+        "historical_end": "2025-01-01",
+        "spinup_DATM": [
+          201,
+          2018,
+          2022
+        ],
+        "historical_DATM": [
+          2018,
+          2018,
+          2024
+        ],
+        "EFC": "OFF"
+      },
+      "per_variable_only": true,
+      "resource_nodes_per_stage": 2,
+      "spinup_walltime": "08:00:00",
+      "historical_walltime": "06:00:00",
+      "resource_correction": {
+        "recorded_utc": "2026-12-02T12:23:15.748374+00:00",
+        "reason": "Match archived PPE2 actual allocation; original final/historical jobs used 2 nodes, 512 CPUs. Slurm memory was corrected after the node reduction.",
+        "previous_nodes": 4,
+        "effective_nodes": 2,
+        "tasks": 512,
+        "per_node_memory_mb": 487802,
+        "total_requested_memory_mb": 975604,
+        "slots_per_node": 256,
+        "config_sha256": "fcc7d116f27339ffaf8fc0cc21bfffd5d9252e870c5e105f68e6bb8b3068d7dc",
+        "stages": {
+          "final_spinup": {
+            "case": "JERC_06c2_native10x7_I1850CNPRDCTCBC",
+            "old_script_sha256": "39e4a9b171a64300adddcaab4fb6c4a419e465d35bd799866061c0d6a9587616",
+            "new_script_sha256": "fe484ff423f319b29e4ce64c986ca151eaaebbff7196a3f205b1c64cce782dfb",
+            "case_pickle_sha256": "3eb6a4a97db4ef9f2694c9ad376928742f175612cf742684d1919cc0b97656e9",
+            "manager_pickle_sha256": "3eb6a4a97db4ef9f2694c9ad376928742f175612cf742684d1919cc0b97656e9"
+          },
+          "historical": {
+            "case": "JERC_06c2_native10x7_I20TRCNPRDCTCBC",
+            "old_script_sha256": "4e8640c431b1ca2d3710238225956ddd69faa729001e99e2825f80e7cd9b8701",
+            "new_script_sha256": "534e53e94053e37173dbcbb785f09d5f09434d766fde224dd25c2fdd3106a859",
+            "case_pickle_sha256": "d8250b51895f06bc5c107c68ebf746d7e5481b0d39b05bb5014491686f8b0af0",
+            "manager_pickle_sha256": "d8250b51895f06bc5c107c68ebf746d7e5481b0d39b05bb5014491686f8b0af0"
+          }
+        },
+        "original_reference_jobs": [
+          61634612,
+          61634802
+        ],
+        "olmt_runtime_revision": "bb0ce9abe78b14d4bb2e7568c4823e1771c93c05",
+        "olmt_runtime_change": "Documentation and comments only after safeguards commit; no runtime behavior change"
+      },
+      "retry_submission": {
+        "site": "JERC",
+        "state": "validation_queued",
+        "created_utc": "2026-12-02T23:56:29.978507+00:00",
+        "review_plan": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/manifest/retry2_review_plan.json",
+        "script_sha256": {
+          "final_spinup": "9100b37163404c70cde682be524b0eb518e163d5c1cf9fda4260aa3cf4e780c3",
+          "historical": "7ec6341546441a40eb2e33ba7146dd1da8d9d3b0ebe588cca2d99259e29b6825",
+          "validator": "98f31c7b117b89d188c63e47698c0734a31ef319cfd59ea8961ac27b7bc4ad50"
+        },
+        "first_attempt_counts": {
+          "complete": 259,
+          "partial": 512,
+          "missing": 253
+        },
+        "submitted": [
+          {
+            "stage": "final_spinup",
+            "job_id": 62458636
+          },
+          {
+            "stage": "historical",
+            "job_id": 62458639,
+            "dependency": "afterok:62458636"
+          }
+        ],
+        "validator": {
+          "job_id": 62458643,
+          "dependency": "afterok:62458639"
+        }
+      },
+      "validation_job": {
+        "site": "JERC",
+        "state": "submitted",
+        "job_id": 62485767,
+        "qos": "shared",
+        "dependency": "afterok:62485533",
+        "previous_failed_job_id": 62484872,
+        "previous_failed_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/manifest/failed_validation_62484872/validated_members.jsonl",
+        "previous_failed_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/manifest/failed_validation_62484872/validation_summary.json",
+        "script": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/manifest/validate_shared_corrected4.sh",
+        "script_sha256": "900be6dafdf71e2473eb34320da4ee94540d021199a7be047ef5674d706946b1",
+        "validator_sha256": "2fac4715e82be08b9e0e3a2a8697050a5c2c26aebbeab661e2cdaa29d8a8e942",
+        "submitted_utc": "2026-12-03T08:32:54.787282+00:00",
+        "scheduler": {
+          "job_id": "62485767",
+          "state": "COMPLETED",
+          "elapsed": "00:07:47",
+          "exit_code": "0:0",
+          "time_limit": "08:00:00",
+          "allocated_tres": "billing=10,cpu=10,energy=269376,mem=16G,node=1"
+        }
+      },
+      "technical_smoke_job_id": 62414746,
+      "technical_smoke_pass": true,
+      "production_validation": {
+        "site_acceptance": true,
+        "accepted_members": 1024,
+        "failed_members": 0,
+        "inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/JERC/manifest/validated_members.jsonl",
+        "inventory_sha256": "f61ab8d5eb4c6af42e99e6c91d1cd977a1d8b4318d081edf2ce58fd210048fe6"
+      }
+    },
+    {
+      "site": "OSBS",
+      "members": 1024,
+      "original_checkpoint_case": "OSBS_ppe2_vertc_I1850CNPRDCTCBC",
+      "original_checkpoint_date": "0201-01-01",
+      "original_component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "sample_matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23",
+      "parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf",
+      "original_baseline_parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "native_executable_sha256": "2fa68df3915d05b7caa3a9a75655770c6bb14cf63b2c4f68ca5be610414ea929",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/configs/OSBS_native_06c2.cfg",
+      "config_sha256": "36ae4fc26c6beed1cc2e796227003d00363520959ea12e0eb95667f74c2e048b",
+      "manifest": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/manifest/OSBS_final_0201.csv",
+      "manifest_sha256": "a632f0701cc6b13b5fc66c360d91d6332e1b23c9b8f5b2cd17a8a5526e66a438",
+      "source_stat_snapshot": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/manifest/source_checkpoint_stat_before.csv",
+      "source_stat_snapshot_sha256": "8635b97743525c047243169f6099c1e9ebae0c1531ed6dae3ac0f437be907a04",
+      "production_cases": [
+        "OSBS_06c2_native10x7_I1850CNPRDCTCBC",
+        "OSBS_06c2_native10x7_I20TRCNPRDCTCBC"
+      ],
+      "production_runs_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/runs/UQ",
+      "stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62458662,
+          "scheduler": {
+            "job_id": "62458662",
+            "state": "COMPLETED",
+            "elapsed": "00:47:53",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=2478998,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62458664,
+          "dependency": "afterok:62458662",
+          "scheduler": {
+            "job_id": "62458664",
+            "state": "COMPLETED",
+            "elapsed": "02:49:04",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=6863635,mem=975604M,node=2"
+          }
+        }
+      },
+      "first_attempt_stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62414867,
+          "scheduler": {
+            "job_id": "62414867",
+            "state": "TIMEOUT",
+            "elapsed": "06:00:10",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=13563197,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62414868,
+          "dependency": "afterok:62414867",
+          "scheduler": {
+            "job_id": "62414868",
+            "state": "CANCELLED by 108219",
+            "elapsed": "00:00:00",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": ""
+          }
+        }
+      },
+      "stage_schedule": {
+        "spinup_start": "0201-01-01",
+        "spinup_end": "0211-01-01",
+        "historical_start": "2018-01-01",
+        "historical_end": "2025-01-01",
+        "spinup_DATM": [
+          201,
+          2018,
+          2022
+        ],
+        "historical_DATM": [
+          2018,
+          2018,
+          2024
+        ],
+        "EFC": "OFF"
+      },
+      "per_variable_only": true,
+      "resource_nodes_per_stage": 2,
+      "spinup_walltime": "08:00:00",
+      "historical_walltime": "06:00:00",
+      "resource_correction": {
+        "recorded_utc": "2026-12-02T12:23:18.314573+00:00",
+        "reason": "Match archived PPE2 actual allocation; original final/historical jobs used 2 nodes, 512 CPUs. Slurm memory was corrected after the node reduction.",
+        "previous_nodes": 4,
+        "effective_nodes": 2,
+        "tasks": 512,
+        "per_node_memory_mb": 487802,
+        "total_requested_memory_mb": 975604,
+        "slots_per_node": 256,
+        "config_sha256": "36ae4fc26c6beed1cc2e796227003d00363520959ea12e0eb95667f74c2e048b",
+        "stages": {
+          "final_spinup": {
+            "case": "OSBS_06c2_native10x7_I1850CNPRDCTCBC",
+            "old_script_sha256": "9b958f855242509c42a6c1c251848b8efa4567a0d88da82f31b246085af15155",
+            "new_script_sha256": "019c560b65080bb3df82adf56f6a792437aac49fe52699aad2b6f99163ff7259",
+            "case_pickle_sha256": "1b2616a4ed9407e85114a9c17562f12be7438dea8ace0034e29383f8fac20e6b",
+            "manager_pickle_sha256": "1b2616a4ed9407e85114a9c17562f12be7438dea8ace0034e29383f8fac20e6b"
+          },
+          "historical": {
+            "case": "OSBS_06c2_native10x7_I20TRCNPRDCTCBC",
+            "old_script_sha256": "203bee6f7d10ac988989beebdf67ca372764bcd7ce72fc2df33c41b422a99c59",
+            "new_script_sha256": "6fd829e54003b1aff47fbaac8c3cbecc981b7e3b15a4b765df3602eff439ee73",
+            "case_pickle_sha256": "1360222e0a9f2113f62d61e0eba700f3763e068be3ed11598c40d5b4768663b9",
+            "manager_pickle_sha256": "1360222e0a9f2113f62d61e0eba700f3763e068be3ed11598c40d5b4768663b9"
+          }
+        },
+        "original_reference_jobs": [
+          62079304,
+          62079326
+        ],
+        "olmt_runtime_revision": "bb0ce9abe78b14d4bb2e7568c4823e1771c93c05",
+        "olmt_runtime_change": "Documentation and comments only after safeguards commit; no runtime behavior change"
+      },
+      "retry_submission": {
+        "site": "OSBS",
+        "state": "validation_queued",
+        "created_utc": "2026-12-02T23:57:09.304969+00:00",
+        "review_plan": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/manifest/retry2_review_plan.json",
+        "script_sha256": {
+          "final_spinup": "e41e9d4780ea5f60fb01c173e419fb504b061e688daa849f002d5db367bece7f",
+          "historical": "bfd5c6b664ce6bffe730d55edf9e14ca1e0a13cb095c8a6415c6366f3998f24b",
+          "validator": "47754c23a778e4b48c1ee5f0777a36ff18dd96121e5562374baf28fda045d9a4"
+        },
+        "first_attempt_counts": {
+          "complete": 257,
+          "partial": 512,
+          "missing": 255
+        },
+        "submitted": [
+          {
+            "stage": "final_spinup",
+            "job_id": 62458662
+          },
+          {
+            "stage": "historical",
+            "job_id": 62458664,
+            "dependency": "afterok:62458662"
+          }
+        ],
+        "validator": {
+          "job_id": 62458666,
+          "dependency": "afterok:62458664"
+        }
+      },
+      "validation_job": {
+        "site": "OSBS",
+        "state": "submitted",
+        "job_id": 62485768,
+        "qos": "shared",
+        "dependency": "afterok:62485533",
+        "previous_failed_job_id": 62484873,
+        "previous_failed_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/manifest/failed_validation_62484873/validated_members.jsonl",
+        "previous_failed_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/manifest/failed_validation_62484873/validation_summary.json",
+        "script": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/manifest/validate_shared_corrected4.sh",
+        "script_sha256": "28b09cd37e4bb49dbe2528311a86fd8ce6f6271e41d1f71abfbc1b496099c216",
+        "validator_sha256": "2fac4715e82be08b9e0e3a2a8697050a5c2c26aebbeab661e2cdaa29d8a8e942",
+        "submitted_utc": "2026-12-03T08:32:57.290267+00:00",
+        "scheduler": {
+          "job_id": "62485768",
+          "state": "COMPLETED",
+          "elapsed": "00:08:25",
+          "exit_code": "0:0",
+          "time_limit": "08:00:00",
+          "allocated_tres": "billing=10,cpu=10,energy=275643,mem=16G,node=1"
+        }
+      },
+      "technical_smoke_job_id": 62414772,
+      "technical_smoke_pass": true,
+      "production_validation": {
+        "site_acceptance": true,
+        "accepted_members": 1024,
+        "failed_members": 0,
+        "inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/OSBS/manifest/validated_members.jsonl",
+        "inventory_sha256": "4a9c6ac49e7ea29962573343fb278f9b9ac9c24785ab6fb6eb86224dfdb2056c"
+      }
+    },
+    {
+      "site": "SOAP",
+      "members": 1024,
+      "original_checkpoint_case": "SOAP_ppe2_vertc_I1850CNPRDCTCBC",
+      "original_checkpoint_date": "0201-01-01",
+      "original_component_missing_counts": {
+        "elm": 0,
+        "cpl": 0,
+        "datm_stream": 0,
+        "elm_rh0": 0,
+        "elm_rh1": 0,
+        "pointer": 0
+      },
+      "sample_matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23",
+      "parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf",
+      "original_baseline_parameter_file": "/global/homes/t/tianyihu/E3SM_Hu/case_run/Scripts/SOIL_project/paramfile/parampft1/clm_params_c211124_0.nc",
+      "native_executable_sha256": "f1acd195549bb5bd33e477c2675c54c8c4defccf81e2e8125b3e34ed752097c5",
+      "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/configs/SOAP_native_06c2.cfg",
+      "config_sha256": "1d294f9e99af0da04d13b60d1d6823ce96041e546dffab2a7511bce5baa877fe",
+      "manifest": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/manifest/SOAP_final_0201.csv",
+      "manifest_sha256": "0c2452377e7186906b264a237ff061d15e2b623ea594e5a3e3afb53d7cba37e1",
+      "source_stat_snapshot": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/manifest/source_checkpoint_stat_before.csv",
+      "source_stat_snapshot_sha256": "5dc54542c7c0b50aacf4242d454d164a01e8f53b0674430d4a6bdfaf8fc19519",
+      "production_cases": [
+        "SOAP_06c2_native10x7_I1850CNPRDCTCBC",
+        "SOAP_06c2_native10x7_I20TRCNPRDCTCBC"
+      ],
+      "production_runs_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/runs/UQ",
+      "stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62458716,
+          "scheduler": {
+            "job_id": "62458716",
+            "state": "COMPLETED",
+            "elapsed": "00:44:38",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=2367826,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62458717,
+          "dependency": "afterok:62458716",
+          "scheduler": {
+            "job_id": "62458717",
+            "state": "COMPLETED",
+            "elapsed": "02:54:08",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=7471948,mem=975604M,node=2"
+          }
+        }
+      },
+      "first_attempt_stage_jobs": {
+        "final_spinup": {
+          "stage": "final_spinup",
+          "job_id": 62414872,
+          "scheduler": {
+            "job_id": "62414872",
+            "state": "TIMEOUT",
+            "elapsed": "06:00:32",
+            "exit_code": "0:0",
+            "time_limit": "06:00:00",
+            "allocated_tres": "billing=512,cpu=512,energy=12841519,mem=975604M,node=2"
+          }
+        },
+        "historical": {
+          "stage": "historical",
+          "job_id": 62414873,
+          "dependency": "afterok:62414872",
+          "scheduler": {
+            "job_id": "62414873",
+            "state": "CANCELLED by 108219",
+            "elapsed": "00:00:00",
+            "exit_code": "0:0",
+            "time_limit": "08:00:00",
+            "allocated_tres": ""
+          }
+        }
+      },
+      "stage_schedule": {
+        "spinup_start": "0201-01-01",
+        "spinup_end": "0211-01-01",
+        "historical_start": "2018-01-01",
+        "historical_end": "2025-01-01",
+        "spinup_DATM": [
+          201,
+          2018,
+          2022
+        ],
+        "historical_DATM": [
+          2018,
+          2018,
+          2024
+        ],
+        "EFC": "OFF"
+      },
+      "per_variable_only": true,
+      "resource_nodes_per_stage": 2,
+      "spinup_walltime": "08:00:00",
+      "historical_walltime": "06:00:00",
+      "resource_correction": {
+        "recorded_utc": "2026-12-02T12:23:20.176173+00:00",
+        "reason": "Match archived PPE2 actual allocation; original final/historical jobs used 2 nodes, 512 CPUs. Slurm memory was corrected after the node reduction.",
+        "previous_nodes": 4,
+        "effective_nodes": 2,
+        "tasks": 512,
+        "per_node_memory_mb": 487802,
+        "total_requested_memory_mb": 975604,
+        "slots_per_node": 256,
+        "config_sha256": "1d294f9e99af0da04d13b60d1d6823ce96041e546dffab2a7511bce5baa877fe",
+        "stages": {
+          "final_spinup": {
+            "case": "SOAP_06c2_native10x7_I1850CNPRDCTCBC",
+            "old_script_sha256": "67c4d52614c0e5406d7fc095c45e7e55a5c95514f78b661b8efcc0bfa48f5643",
+            "new_script_sha256": "033441bc5a045940c289a43cc28fc8745eed754d005afe8941b104bfc2f8e727",
+            "case_pickle_sha256": "485af50f83517235265e38f867f2e3840ae5108ae208fcd9eaa8d3b2c8d86c79",
+            "manager_pickle_sha256": "485af50f83517235265e38f867f2e3840ae5108ae208fcd9eaa8d3b2c8d86c79"
+          },
+          "historical": {
+            "case": "SOAP_06c2_native10x7_I20TRCNPRDCTCBC",
+            "old_script_sha256": "35b65783168501c9838bd28c64d33f4d931997e3088c1a57601cc2fee27d61aa",
+            "new_script_sha256": "99480e71195474e33e2efe232623f2ffd5d0408104c91a4d4c8daff95a0ccc55",
+            "case_pickle_sha256": "43091a7f1f7a8a0da952412cdd747eb1ec2bac464492785f4404e8e10203ef82",
+            "manager_pickle_sha256": "43091a7f1f7a8a0da952412cdd747eb1ec2bac464492785f4404e8e10203ef82"
+          }
+        },
+        "original_reference_jobs": [
+          62080251,
+          62080265
+        ],
+        "olmt_runtime_revision": "bb0ce9abe78b14d4bb2e7568c4823e1771c93c05",
+        "olmt_runtime_change": "Documentation and comments only after safeguards commit; no runtime behavior change"
+      },
+      "retry_submission": {
+        "site": "SOAP",
+        "state": "validation_queued",
+        "created_utc": "2026-12-02T23:57:45.428688+00:00",
+        "review_plan": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/manifest/retry2_review_plan.json",
+        "script_sha256": {
+          "final_spinup": "2ffd499d14d7dc88f81ded6f36a6d84819a5f9d7a66b5aa4927c09b41de810da",
+          "historical": "05d62e1534fa32f4dd46c76dbd945c011abde93662cd50304c84486b08f22031",
+          "validator": "51c068fd549faf36d605f6bd3163e647040529843d6d02a4517c218a84d391f9"
+        },
+        "first_attempt_counts": {
+          "complete": 260,
+          "partial": 537,
+          "missing": 227
+        },
+        "submitted": [
+          {
+            "stage": "final_spinup",
+            "job_id": 62458716
+          },
+          {
+            "stage": "historical",
+            "job_id": 62458717,
+            "dependency": "afterok:62458716"
+          }
+        ],
+        "validator": {
+          "job_id": 62458718,
+          "dependency": "afterok:62458717"
+        }
+      },
+      "validation_job": {
+        "site": "SOAP",
+        "state": "submitted",
+        "job_id": 62485770,
+        "qos": "shared",
+        "dependency": "afterok:62485533",
+        "previous_failed_job_id": 62484874,
+        "previous_failed_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/manifest/failed_validation_62484874/validated_members.jsonl",
+        "previous_failed_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/manifest/failed_validation_62484874/validation_summary.json",
+        "script": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/manifest/validate_shared_corrected4.sh",
+        "script_sha256": "81ff25cd5d6e2d7dc40f10bb00d8763cd7b00114bd27b9ce58656de89c78ac10",
+        "validator_sha256": "2fac4715e82be08b9e0e3a2a8697050a5c2c26aebbeab661e2cdaa29d8a8e942",
+        "submitted_utc": "2026-12-03T08:32:57.398877+00:00",
+        "scheduler": {
+          "job_id": "62485770",
+          "state": "COMPLETED",
+          "elapsed": "00:06:57",
+          "exit_code": "0:0",
+          "time_limit": "08:00:00",
+          "allocated_tres": "billing=10,cpu=10,energy=190393,mem=16G,node=1"
+        }
+      },
+      "technical_smoke_job_id": 62414784,
+      "technical_smoke_pass": true,
+      "production_validation": {
+        "site_acceptance": true,
+        "accepted_members": 1024,
+        "failed_members": 0,
+        "inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c2_native/SOAP/manifest/validated_members.jsonl",
+        "inventory_sha256": "e7f21aad8d9be946c574de46e237a1e04492066a756fcf5a8cdbb5a114088a38"
+      }
+    }
+  ],
+  "accepted_member_count": 4096,
+  "all_sites_accepted": true
+}

@@ -2,7 +2,8 @@
 
 Offline, one-way coupling of microbial **Enzyme Functional Class (EFC)** lignin
 predictions into the E3SM Land Model (ELM) soil decomposition cascade, at the
-NEON **ABBY** site, on NERSC Perlmutter (CPU).
+NEON **ABBY** site, on NERSC Perlmutter (CPU). Campaign plan v0.8 extends the
+ensemble pathway to ABBY, JERC, OSBS, and SOAP.
 
 ## Scientific purpose
 
@@ -76,6 +77,20 @@ module files, history/restart NetCDF, Slurm and component logs, caches.
 Chronological phase reports are under `log/` (`01_preflight.md` … `03b_f4_…`,
 and `04a_efc_source_design.md`). The `Implementation_Plan.md` revision history
 summarizes campaign-level architectural decisions.
+
+## Native extended ensemble workflow
+
+The reusable OLMT instructions and config template are in
+`/pscratch/sd/t/tianyihu/elm-olmt-efc/examples/README_external_final_branch_ensemble.md`
+and its adjacent `external_final_branch_ensemble.cfg`. The actual four-site
+native 10+7-year configs are in [`configs/`](configs/). The accepted ABBY
+technical pilot and original source inventory are recorded in
+[`log/06c1_olmt_ensemble_spinup_extension.md`](log/06c1_olmt_ensemble_spinup_extension.md).
+Production preparation, recovery, validation and the 06C3 handoff are in the
+chronological [`log/06c2_native_ensemble_preparation.md`](log/06c2_native_ensemble_preparation.md). The
+campaign's current operational status is in [`log/CURRENT.md`](log/CURRENT.md);
+[`Implementation_Plan.md`](Implementation_Plan.md) holds the scientific and
+architectural contract.
 
 ## GitHub remote
 
