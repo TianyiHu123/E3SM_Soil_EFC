@@ -4,16 +4,22 @@ Run with OLMT_pm_TianyiPY311 after both Slurm jobs complete. The output is a
 compact JSON record; raw native histories and per-variable products stay in
 campaign scratch.
 """
+import argparse
 import configparser
 import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
 from cftime import DatetimeNoLeap
 from netCDF4 import Dataset, date2num, num2date
+
+OLMT = Path('/pscratch/sd/t/tianyihu/elm-olmt-efc')
+sys.path.insert(0,str(OLMT))
+from model_ELM.branch_ensemble import validate_hourly_product  # noqa: E402
 
 CAMPAIGN = Path('/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc')
 PILOT = CAMPAIGN/'06c1_pilot'
@@ -60,21 +66,9 @@ def audit_product(path, var, startyear, endyear, full_depth=False, read_values=F
     expected = (endyear-startyear+1)*365*24
     with Dataset(path) as nc:
         time = nc['time']
-        bounds = np.asarray(nc['time_bounds'][:],dtype=float)
+        bounds = validate_hourly_product(nc,var,startyear,endyear)
         units = time.units
         calendar = time.calendar
-        if calendar.lower() not in ('noleap','365_day'):
-            raise AssertionError(str(path)+': wrong calendar '+calendar)
-        lo = float(date2num(DatetimeNoLeap(startyear,1,1),units,calendar='noleap'))
-        hi = float(date2num(DatetimeNoLeap(endyear+1,1,1),units,calendar='noleap'))
-        if len(bounds) != expected:
-            raise AssertionError(str(path)+f': {len(bounds)} hours, expected {expected}')
-        if not np.isclose(bounds[0,0],lo,atol=1e-6) or not np.isclose(bounds[-1,1],hi,atol=1e-6):
-            raise AssertionError(str(path)+': wrong physical endpoints')
-        if not np.allclose(bounds[:,1]-bounds[:,0],1/24,atol=1e-6):
-            raise AssertionError(str(path)+': not hourly physical intervals')
-        if not np.allclose(bounds[1:,0],bounds[:-1,1],atol=1e-6):
-            raise AssertionError(str(path)+': gap or overlap in time bounds')
         field = nc[var]
         shape = list(field.shape)
         if shape[0] != expected:
@@ -142,7 +136,7 @@ def check_annual_h0(directory, case):
             time=nc['time']; bounds=np.asarray(nc['time_bounds'][:],dtype=float)
             if len(bounds)==0: continue
             for lower,upper in bounds:
-                if np.isclose(upper-lower,365,atol=1e-5):
+                if np.isclose(upper-lower,365,rtol=0.0,atol=1e-6):
                     intervals.append((float(lower),float(upper),time.units,time.calendar))
     intervals.sort()
     if len(intervals)!=10:
@@ -154,7 +148,9 @@ def check_annual_h0(directory, case):
     return {'annual_intervals':len(intervals),'start':'0201-01-01','end':'0211-01-01'}
 
 
-def main():
+def main(output):
+    if output.exists():
+        raise FileExistsError('refusing to replace previous validation evidence: '+str(output))
     jobs=json.loads((PILOT/'jobs_v4.json').read_text())
     cfg=configparser.ConfigParser()
     cfg.read(CAMPAIGN/'configs/ABBY_native_06c1_pilot.cfg')
@@ -162,7 +158,8 @@ def main():
     names=[line.split()[:2] for line in (ORIGINAL/'params/NEON_ppe2_vertc_parmfile').read_text().splitlines()]
     matrix=np.loadtxt(ORIGINAL/'params/sobol18_1024.txt')
     result={
-        'phase':'06C1','source_revision':'c5c57db25b68d8bc87e28f1ff60e6e849939af67',
+        'phase':'06C1','audit_revision':'06C2 exact physical-time supplement',
+        'source_revision':'c5c57db25b68d8bc87e28f1ff60e6e849939af67',
         'olmt_start_revision':'d25b76ae2610c88fb95118ab1ac8b4dec7ccce5b',
         'config':str(CAMPAIGN/'configs/ABBY_native_06c1_pilot.cfg'),
         'config_sha256':sha(CAMPAIGN/'configs/ABBY_native_06c1_pilot.cfg'),
@@ -307,11 +304,12 @@ def main():
             errors.append(mid+': '+str(error))
     result['errors']=errors
     result['acceptance']=not errors
-    output=CAMPAIGN/'log/06c1_pilot_validation.json'
     output.write_text(json.dumps(result,indent=2)+'\n')
     print('acceptance',result['acceptance'],'errors',errors)
     print(output)
 
 
 if __name__ == '__main__':
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--output',type=Path,required=True)
+    main(parser.parse_args().output)

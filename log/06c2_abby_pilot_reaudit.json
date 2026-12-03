@@ -1,0 +1,1766 @@
+{
+  "phase": "06C1",
+  "audit_revision": "06C2 exact physical-time supplement",
+  "source_revision": "c5c57db25b68d8bc87e28f1ff60e6e849939af67",
+  "olmt_start_revision": "d25b76ae2610c88fb95118ab1ac8b4dec7ccce5b",
+  "config": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/configs/ABBY_native_06c1_pilot.cfg",
+  "config_sha256": "7cbf2513cacf033d7bcab3349ca10bbb3ccdfb9442dcb4dc1149c68cf7b32dcb",
+  "full_sample_shape": [
+    1024,
+    18
+  ],
+  "selected_original_member_ids": [
+    "g00001",
+    "g00237"
+  ],
+  "native_executable": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/build/native/e3sm.exe",
+  "native_executable_sha256": "49ef13869c2d60ea8f66f33cc7f6405bdb37afc38ec815e99311fa3b395e933c",
+  "jobs": {
+    "final": {
+      "JobID": "62408633",
+      "State": "COMPLETED",
+      "Elapsed": "00:03:36",
+      "ExitCode": "0:0",
+      "Timelimit": "01:20:00",
+      "AllocTRES": "billing=18,cpu=18,energy=152142,mem=32G,node=1"
+    },
+    "historical": {
+      "JobID": "62408634",
+      "State": "COMPLETED",
+      "Elapsed": "00:04:43",
+      "ExitCode": "0:0",
+      "Timelimit": "00:30:00",
+      "AllocTRES": "billing=18,cpu=18,energy=162841,mem=32G,node=1"
+    },
+    "dependency": "afterok:62408633",
+    "qos": "shared",
+    "job_memory": "32G",
+    "member_step_memory": "8G"
+  },
+  "members": {
+    "g00001": {
+      "source_restart": {
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.r.0201-01-01-00000.nc": {
+          "source_sha256": "d0710a38be66a5271b72041f2719fdd542346bf6c519509e732ce0962dc1f5aa",
+          "staged_sha256": "d0710a38be66a5271b72041f2719fdd542346bf6c519509e732ce0962dc1f5aa"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.cpl.r.0201-01-01-00000.nc": {
+          "source_sha256": "571828a838bd6ae54f77be565dc6400de6d3c7f5bf80d4a46e44bf420d92cf2f",
+          "staged_sha256": "571828a838bd6ae54f77be565dc6400de6d3c7f5bf80d4a46e44bf420d92cf2f"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.datm.rs1.0201-01-01-00000.bin": {
+          "source_sha256": "c1ffb98cef8d15dced111c11424398a18db18eec1883ea9b752162e50bf04f63",
+          "staged_sha256": "c1ffb98cef8d15dced111c11424398a18db18eec1883ea9b752162e50bf04f63"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.rh0.0201-01-01-00000.nc": {
+          "source_sha256": "7d79f9084a46c3b0f630aff8646bed3c1eb03ac50685ded079c896db3afb61a3",
+          "staged_sha256": "7d79f9084a46c3b0f630aff8646bed3c1eb03ac50685ded079c896db3afb61a3"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.rh1.0201-01-01-00000.nc": {
+          "source_sha256": "aee20b978761eb01ff091e100416ded196fb58dfef3604b7ff7c23b430119f83",
+          "staged_sha256": "aee20b978761eb01ff091e100416ded196fb58dfef3604b7ff7c23b430119f83"
+        }
+      },
+      "parameters": {
+        "spinup": {
+          "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001/clm_params_00001.nc",
+          "row": 1,
+          "parameter_count": 18,
+          "sha256": "199aec6e7da6ad273fcd623a1b5185cafabe5f6df5673fb305874d6e3e59297d"
+        },
+        "historical": {
+          "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/clm_params_00001.nc",
+          "row": 1,
+          "parameter_count": 18,
+          "sha256": "199aec6e7da6ad273fcd623a1b5185cafabe5f6df5673fb305874d6e3e59297d"
+        }
+      },
+      "spinup_rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001",
+      "historical_rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001",
+      "run_storage_bytes": {
+        "spinup": 108799836,
+        "historical": 217836544
+      },
+      "final_land_restart": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC.elm.r.0211-01-01-00000.nc",
+      "historical_land_restart": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC.elm.r.2025-01-01-00000.nc",
+      "historical_finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC.elm.r.0211-01-01-00000.nc'",
+      "effective_runtime": {
+        "spinup": {
+          "start_type": "\"branch\"",
+          "start_ymd": "2010101",
+          "stop_n": "10",
+          "dtime_seconds": "3600",
+          "spinup_state": "0",
+          "nrevsn": "'ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.r.0201-01-01-00000.nc'",
+          "finidat": "' '",
+          "hist_nhtfrq": "-8760,-1",
+          "hist_mfilt": "1,8760",
+          "hist_dov2xy": ".true.,.true.",
+          "datm_stream": "\"datm.streams.txt.CLM1PT.ELM_USRDAT 201 2018 2022  \","
+        },
+        "historical": {
+          "start_type": "\"startup\"",
+          "start_ymd": "20180101",
+          "stop_n": "7",
+          "dtime_seconds": "3600",
+          "spinup_state": "0",
+          "nrevsn": null,
+          "finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC.elm.r.0211-01-01-00000.nc'",
+          "hist_nhtfrq": "-8760,-1",
+          "hist_mfilt": "1,8760",
+          "hist_dov2xy": null,
+          "datm_stream": "\"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \","
+        }
+      },
+      "historical_inputs_matched_original": {
+        "dtime": true,
+        "spinup_state": true,
+        "use_nofire": true,
+        "use_vertsoilc": true,
+        "fatmlndfrc": true,
+        "model_year_align_ndep": true,
+        "stream_year_first_ndep": true,
+        "stream_year_last_ndep": true,
+        "model_year_align_pdep": true,
+        "stream_year_first_pdep": true,
+        "stream_year_last_pdep": true,
+        "flanduse_timeseries": true,
+        "datm_streams": true,
+        "datm_taxmode": true,
+        "surface_sha256": true
+      },
+      "historical_surface": {
+        "original_sha256": "0ba635cccdd00b3fc3573464863d59cb054089a950018d69e6f6c280e28b6f29",
+        "pilot_sha256": "0ba635cccdd00b3fc3573464863d59cb054089a950018d69e6f6c280e28b6f29"
+      },
+      "terminal_schema": {
+        "levgrnd": 15,
+        "required_pools": {
+          "soil1c_vr": true,
+          "soil1n_vr": true,
+          "soil2c_vr": true,
+          "soil2n_vr": true,
+          "soil3c_vr": true,
+          "soil3n_vr": true,
+          "soil4c_vr": true,
+          "soil4n_vr": true,
+          "totsomc": true
+        }
+      },
+      "spinup_annual_h0": {
+        "annual_intervals": 10,
+        "start": "0201-01-01",
+        "end": "0211-01-01"
+      },
+      "spinup_windows": {
+        "last_six_year_hours": 52560,
+        "last_year_hours": 8760
+      },
+      "products": {
+        "spinup": {
+          "TSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001/TSOI.nc",
+            "physical_hours": 87600,
+            "start": "0201-01-01 00:00:00",
+            "end": "0211-01-01 00:00:00",
+            "time_units": "days since 0001-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              87600,
+              15,
+              1
+            ],
+            "variable_units": "K",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 271.740966796875,
+            "max": 307.1922302246094
+          },
+          "H2OSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001/H2OSOI.nc",
+            "physical_hours": 87600,
+            "start": "0201-01-01 00:00:00",
+            "end": "0211-01-01 00:00:00",
+            "time_units": "days since 0001-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              87600,
+              15,
+              1
+            ],
+            "variable_units": "mm3/mm3",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 1.4439232245422318e-06,
+            "max": 0.6627557873725891
+          },
+          "NPP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00001/NPP.nc",
+            "physical_hours": 87600,
+            "start": "0201-01-01 00:00:00",
+            "end": "0211-01-01 00:00:00",
+            "time_units": "days since 0001-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              87600,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": -9.366439189761877e-05,
+            "max": 0.0003283376863691956
+          }
+        },
+        "historical": {
+          "GPP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/GPP.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": 0.0,
+            "max": 0.0005454616039060056
+          },
+          "NEE": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/NEE.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "ER": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/ER.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": 1.1840355000458658e-05,
+            "max": 7.743170135654509e-05
+          },
+          "NPP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/NPP.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": -0.00011012736649718136,
+            "max": 0.00040896490099839866
+          },
+          "H2OSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/H2OSOI.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "mm3/mm3",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 2.1658847799699288e-06,
+            "max": 0.6627557873725891
+          },
+          "TSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/TSOI.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "K",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 271.6327819824219,
+            "max": 306.9179382324219
+          },
+          "SMP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SMP.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "mm",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": null
+          },
+          "CWDC": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/CWDC.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR1C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/LITR1C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR2C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/LITR2C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR3C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/LITR3C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL1C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL1C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL2C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL2C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL3C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL3C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL4C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL4C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "CWDC_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/CWDC_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR1_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/LITR1_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR2_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/LITR2_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR3_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/LITR3_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL1_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL1_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL2_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL2_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL3_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL3_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL4_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/SOIL4_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "T_SCALAR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/T_SCALAR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "W_SCALAR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/W_SCALAR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "O_SCALAR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/O_SCALAR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "FPI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/FPI.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "proportion",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "FPI_P": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/FPI_P.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "proportion",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_CWD": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_CWD.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_LITR1": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_LITR1.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_LITR2": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_LITR2.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_LITR3": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_LITR3.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL1": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_SOIL1.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL2": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_SOIL2.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL3": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_SOIL3.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL4": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00001/K_SOIL4.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          }
+        }
+      }
+    },
+    "g00237": {
+      "source_restart": {
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.r.0201-01-01-00000.nc": {
+          "source_sha256": "91f0e8313f7c16be94f94d31ceaff173385bef8c102caf29e5867dbf5648680f",
+          "staged_sha256": "91f0e8313f7c16be94f94d31ceaff173385bef8c102caf29e5867dbf5648680f"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.cpl.r.0201-01-01-00000.nc": {
+          "source_sha256": "571828a838bd6ae54f77be565dc6400de6d3c7f5bf80d4a46e44bf420d92cf2f",
+          "staged_sha256": "571828a838bd6ae54f77be565dc6400de6d3c7f5bf80d4a46e44bf420d92cf2f"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.datm.rs1.0201-01-01-00000.bin": {
+          "source_sha256": "853c9b08145ab56f2fbf197642e3be04652ec00e0baf7f9f111335daa5b3b940",
+          "staged_sha256": "853c9b08145ab56f2fbf197642e3be04652ec00e0baf7f9f111335daa5b3b940"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.rh0.0201-01-01-00000.nc": {
+          "source_sha256": "163c7999a2bf7a5fe7c8b7960fa14cc65d10f30bdbe5efc98fc586c460abb459",
+          "staged_sha256": "163c7999a2bf7a5fe7c8b7960fa14cc65d10f30bdbe5efc98fc586c460abb459"
+        },
+        "ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.rh1.0201-01-01-00000.nc": {
+          "source_sha256": "0bdc95e45e2486944f053f191d475fff857c5c4fd5eee72435707f26be069dc0",
+          "staged_sha256": "0bdc95e45e2486944f053f191d475fff857c5c4fd5eee72435707f26be069dc0"
+        }
+      },
+      "parameters": {
+        "spinup": {
+          "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237/clm_params_00237.nc",
+          "row": 237,
+          "parameter_count": 18,
+          "sha256": "c24723c568a4320d2523704b6ce4d36aa9d95905a3b0a67e730abe4ed1fd1eab"
+        },
+        "historical": {
+          "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/clm_params_00237.nc",
+          "row": 237,
+          "parameter_count": 18,
+          "sha256": "c24723c568a4320d2523704b6ce4d36aa9d95905a3b0a67e730abe4ed1fd1eab"
+        }
+      },
+      "spinup_rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237",
+      "historical_rundir": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237",
+      "run_storage_bytes": {
+        "spinup": 108799826,
+        "historical": 217836541
+      },
+      "final_land_restart": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC.elm.r.0211-01-01-00000.nc",
+      "historical_land_restart": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC.elm.r.2025-01-01-00000.nc",
+      "historical_finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC.elm.r.0211-01-01-00000.nc'",
+      "effective_runtime": {
+        "spinup": {
+          "start_type": "\"branch\"",
+          "start_ymd": "2010101",
+          "stop_n": "10",
+          "dtime_seconds": "3600",
+          "spinup_state": "0",
+          "nrevsn": "'ABBY_ppe2_vertc_I1850CNPRDCTCBC.elm.r.0201-01-01-00000.nc'",
+          "finidat": "' '",
+          "hist_nhtfrq": "-8760,-1",
+          "hist_mfilt": "1,8760",
+          "hist_dov2xy": ".true.,.true.",
+          "datm_stream": "\"datm.streams.txt.CLM1PT.ELM_USRDAT 201 2018 2022  \","
+        },
+        "historical": {
+          "start_type": "\"startup\"",
+          "start_ymd": "20180101",
+          "stop_n": "7",
+          "dtime_seconds": "3600",
+          "spinup_state": "0",
+          "nrevsn": null,
+          "finidat": "'/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC.elm.r.0211-01-01-00000.nc'",
+          "hist_nhtfrq": "-8760,-1",
+          "hist_mfilt": "1,8760",
+          "hist_dov2xy": null,
+          "datm_stream": "\"datm.streams.txt.CLM1PT.ELM_USRDAT 2018 2018 2024  \","
+        }
+      },
+      "historical_inputs_matched_original": {
+        "dtime": true,
+        "spinup_state": true,
+        "use_nofire": true,
+        "use_vertsoilc": true,
+        "fatmlndfrc": true,
+        "model_year_align_ndep": true,
+        "stream_year_first_ndep": true,
+        "stream_year_last_ndep": true,
+        "model_year_align_pdep": true,
+        "stream_year_first_pdep": true,
+        "stream_year_last_pdep": true,
+        "flanduse_timeseries": true,
+        "datm_streams": true,
+        "datm_taxmode": true,
+        "surface_sha256": true
+      },
+      "historical_surface": {
+        "original_sha256": "0ba635cccdd00b3fc3573464863d59cb054089a950018d69e6f6c280e28b6f29",
+        "pilot_sha256": "0ba635cccdd00b3fc3573464863d59cb054089a950018d69e6f6c280e28b6f29"
+      },
+      "terminal_schema": {
+        "levgrnd": 15,
+        "required_pools": {
+          "soil1c_vr": true,
+          "soil1n_vr": true,
+          "soil2c_vr": true,
+          "soil2n_vr": true,
+          "soil3c_vr": true,
+          "soil3n_vr": true,
+          "soil4c_vr": true,
+          "soil4n_vr": true,
+          "totsomc": true
+        }
+      },
+      "spinup_annual_h0": {
+        "annual_intervals": 10,
+        "start": "0201-01-01",
+        "end": "0211-01-01"
+      },
+      "spinup_windows": {
+        "last_six_year_hours": 52560,
+        "last_year_hours": 8760
+      },
+      "products": {
+        "spinup": {
+          "TSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237/TSOI.nc",
+            "physical_hours": 87600,
+            "start": "0201-01-01 00:00:00",
+            "end": "0211-01-01 00:00:00",
+            "time_units": "days since 0001-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              87600,
+              15,
+              1
+            ],
+            "variable_units": "K",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 272.1150817871094,
+            "max": 303.9468688964844
+          },
+          "H2OSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237/H2OSOI.nc",
+            "physical_hours": 87600,
+            "start": "0201-01-01 00:00:00",
+            "end": "0211-01-01 00:00:00",
+            "time_units": "days since 0001-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              87600,
+              15,
+              1
+            ],
+            "variable_units": "mm3/mm3",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 1.4439232245422318e-06,
+            "max": 0.6627557873725891
+          },
+          "NPP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I1850CNPRDCTCBC/g00237/NPP.nc",
+            "physical_hours": 87600,
+            "start": "0201-01-01 00:00:00",
+            "end": "0211-01-01 00:00:00",
+            "time_units": "days since 0001-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              87600,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": -0.00014240824384614825,
+            "max": 0.00048781404620967805
+          }
+        },
+        "historical": {
+          "GPP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/GPP.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": 0.0,
+            "max": 0.0008126248139888048
+          },
+          "NEE": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/NEE.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "ER": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/ER.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": 1.4479190213023685e-05,
+            "max": 8.385605178773403e-05
+          },
+          "NPP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/NPP.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null,
+            "min": -0.00016104143287520856,
+            "max": 0.0006170641863718629
+          },
+          "H2OSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/H2OSOI.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "mm3/mm3",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 2.1658847799699288e-06,
+            "max": 0.6627557873725891
+          },
+          "TSOI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/TSOI.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "K",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": [
+              0.0071006352081894875,
+              0.027924999594688416,
+              0.06225857511162758,
+              0.11886506527662277,
+              0.21219339966773987,
+              0.3660658001899719,
+              0.6197584867477417,
+              1.038027048110962,
+              1.7276352643966675,
+              2.864607095718384,
+              4.739156723022461,
+              7.829766273498535,
+              12.925320625305176,
+              21.32646942138672,
+              35.17761993408203
+            ],
+            "min": 272.115234375,
+            "max": 303.51068115234375
+          },
+          "SMP": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SMP.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "mm",
+            "cell_methods": "time: mean",
+            "levgrnd": 15,
+            "levgrnd_m": null
+          },
+          "CWDC": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/CWDC.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR1C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/LITR1C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR2C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/LITR2C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR3C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/LITR3C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL1C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL1C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL2C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL2C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL3C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL3C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL4C": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL4C.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "CWDC_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/CWDC_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR1_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/LITR1_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR2_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/LITR2_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "LITR3_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/LITR3_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL1_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL1_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL2_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL2_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL3_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL3_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "SOIL4_HR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/SOIL4_HR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "gC/m^2/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "T_SCALAR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/T_SCALAR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "W_SCALAR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/W_SCALAR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "O_SCALAR": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/O_SCALAR.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "FPI": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/FPI.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "proportion",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "FPI_P": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/FPI_P.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              1
+            ],
+            "variable_units": "proportion",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_CWD": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_CWD.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_LITR1": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_LITR1.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_LITR2": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_LITR2.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_LITR3": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_LITR3.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL1": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_SOIL1.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL2": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_SOIL2.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL3": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_SOIL3.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          },
+          "K_SOIL4": {
+            "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c1_pilot/runs/UQ/ABBY_06c1_nativepilot4_I20TRCNPRDCTCBC/g00237/K_SOIL4.nc",
+            "physical_hours": 61320,
+            "start": "2018-01-01 00:00:00",
+            "end": "2025-01-01 00:00:00",
+            "time_units": "days since 2018-01-01 00:00:00",
+            "calendar": "noleap",
+            "variable_shape": [
+              61320,
+              15,
+              1
+            ],
+            "variable_units": "1/s",
+            "cell_methods": "time: mean",
+            "levgrnd": null,
+            "levgrnd_m": null
+          }
+        }
+      }
+    }
+  },
+  "acceptance": true,
+  "errors": []
+}
