@@ -1,0 +1,62 @@
+{
+  "phase": "06C3-A",
+  "contract_version": "06c3a-v1",
+  "source_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/log/06c2_completion_summary.json",
+  "source_summary_sha256": "b04e2dfb57cdeb2f5654aec39409a2d0f57647be59e7dedb9f4b6c79ca4e6a77",
+  "upstream_baseline": "9f3cf388905c12d136365d5afb032060e680cd4a",
+  "site_order": [
+    "ABBY",
+    "JERC",
+    "OSBS",
+    "SOAP"
+  ],
+  "accepted_members": 4096,
+  "new_model_jobs": 0,
+  "new_prediction_jobs": 0,
+  "sites": [
+    {
+      "site": "ABBY",
+      "members": 1024,
+      "members_csv": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/ABBY/members.csv",
+      "members_csv_sha256": "71051e45f2fedfd7ea78abcaa53d2225d9f4adc9141747d75e8c5ba753e18cdc",
+      "site_handoff": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/ABBY/site_handoff.json",
+      "site_handoff_sha256": "e620a370066c0c7227bf6d667983789fe2bef95d00e810938425b3af85fbc469",
+      "accepted_inventory_sha256": "7ab55f88dc4ed9179254e1200f12293f24c70ea6e70445c698b33ac329af84b7",
+      "surface_sha256": "554a92d71875efdbcc6803fb3d8fc521f59d4ad44c0419313298b3dd8fcedc95",
+      "neon_csv_sha256": "cf74b4002fe3902612571837e660c4e73bfe2ce8ff9fb4171b3f55862849a69b"
+    },
+    {
+      "site": "JERC",
+      "members": 1024,
+      "members_csv": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/JERC/members.csv",
+      "members_csv_sha256": "e25e94be5432e9f4e441e5d9a82cc8f6fc29f7e4b4023a826b965aabbcfe565a",
+      "site_handoff": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/JERC/site_handoff.json",
+      "site_handoff_sha256": "7aa5cbbab15db5b5eb000f4ff6942e248838329a7b13474add565c1060155c2b",
+      "accepted_inventory_sha256": "f61ab8d5eb4c6af42e99e6c91d1cd977a1d8b4318d081edf2ce58fd210048fe6",
+      "surface_sha256": "aaab622bf7e0b2cba21b1c4f50cff5774b94eb9aa08c46e8a16715a2e3814d81",
+      "neon_csv_sha256": "065246b5756cf1c5f7dd4afaaffdab1fd349a2b027d49371bd27bfbe1a7368e5"
+    },
+    {
+      "site": "OSBS",
+      "members": 1024,
+      "members_csv": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/OSBS/members.csv",
+      "members_csv_sha256": "9f1d4b502c6c40b28a79e15fdb315389367b3f30ae502a6a41a2005de8a52415",
+      "site_handoff": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/OSBS/site_handoff.json",
+      "site_handoff_sha256": "55ebec6af66cb509b87d35fa9103201560295ec9cd4c2f9d5275a060c1aacdb3",
+      "accepted_inventory_sha256": "4a9c6ac49e7ea29962573343fb278f9b9ac9c24785ab6fb6eb86224dfdb2056c",
+      "surface_sha256": "553e8c331d61ad58cc0491f92e3ba25ed3f397abd675f4d9f749d2c44b2b2eba",
+      "neon_csv_sha256": "4e906da45cb7aa158b9b29d67862cfa5b2fdf4bb0487f60cd6cee4281a6fd6c1"
+    },
+    {
+      "site": "SOAP",
+      "members": 1024,
+      "members_csv": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/SOAP/members.csv",
+      "members_csv_sha256": "07557c766dc944ba56236d524c0ad98d45bdd798f217badc599a4cdcf0808f6c",
+      "site_handoff": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/06c3_handoff/SOAP/site_handoff.json",
+      "site_handoff_sha256": "6affad7f7d0993dd9a6c719fd9ad3e5b9d92106b4033bc6a12c80918647c3a81",
+      "accepted_inventory_sha256": "e7f21aad8d9be946c574de46e237a1e04492066a756fcf5a8cdbb5a114088a38",
+      "surface_sha256": "4d7babb06dfd06c2e7c0893288a35268d000a951ca0b5ba743d4fbfe62634b4b",
+      "neon_csv_sha256": "9928bb0da616e3a69d5e567c9c404ebe98df8f60140d59484e7b19ab71b08e0a"
+    }
+  ]
+}

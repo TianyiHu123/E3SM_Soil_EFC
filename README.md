@@ -1,16 +1,15 @@
-# NEON ABBY EFC-Lignin Integration Campaign
+# Four-site EFC-Lignin Integration Campaign
 
 Offline, one-way coupling of microbial **Enzyme Functional Class (EFC)** lignin
 predictions into the E3SM Land Model (ELM) soil decomposition cascade, at the
-NEON **ABBY** site, on NERSC Perlmutter (CPU). Campaign plan v0.8 extends the
-ensemble pathway to ABBY, JERC, OSBS, and SOAP.
+NEON **ABBY, JERC, OSBS, and SOAP** sites on NERSC Perlmutter (CPU).
 
 ## Scientific purpose
 
 Evaluate whether a prescribed, per-layer min–max-normalized EFC-lignin relative
 abundance (Option A) can replace the temperature × moisture environmental
-multiplier (`t_scalar * w_scalar`) for the **lignin litter decomposition pool**
-(`k_l3`, `i_litr3`) in ELM, while retaining the existing depth and oxygen
+multiplier (`t_scalar * w_scalar`) for the **lignin litter and soil decomposition pools**
+(`k_l3`, `i_litr3`; `k_s3`, `i_soil3`) in ELM, while retaining the existing depth and oxygen
 modifiers and all C/N/P process accounting. This is an **offline, structural
 sensitivity test**, not a calibrated kinetic parameterization. See
 `Implementation_Plan.md` for the full scientific and architectural contract.
@@ -27,7 +26,9 @@ and case-generation tooling live in separate repositories:
 | `NEON_ctrlvertc_efc` (this repo) | Campaign SourceMods, forcing products, configs, scripts, documentation, validation results | this directory |
 
 EFC scientific changes are implemented via campaign-owned SourceMods
-(`SourceMods/control-efc/`), keeping `E3SM_Hu` unchanged.
+(`SourceMods/control-efc/` for the original LITR3-only study and
+`SourceMods/control-efc-l3s3/` for selected LITR3+SOIL3 ensemble production),
+keeping `E3SM_Hu` unchanged.
 
 ## Directory structure (tracked)
 
@@ -40,7 +41,8 @@ scripts/                   Conversion, staging, run, and comparison scripts
 log/                       Phase reports (Markdown) + machine-readable summaries (JSON) + audit evidence
 SourceMods/
   control-baseline/src.elm/  Frozen baseline ELM overrides (vertical-soil-carbon fixes; no EFC)
-  control-efc/src.elm/       Campaign EFC SourceMods (EFC intervention; see Phase 04)
+  control-efc/src.elm/       Accepted original LITR3-only EFC profile
+  control-efc-l3s3/src.elm/  Accepted LITR3+SOIL3 production profile
 ```
 
 Large scientific artifacts are **not** tracked (see `.gitignore`): CIME cases
@@ -86,13 +88,17 @@ and its adjacent `external_final_branch_ensemble.cfg`. The actual four-site
 native 10+7-year configs are in [`configs/`](configs/). The accepted ABBY
 technical pilot and original source inventory are recorded in
 [`log/06c1_olmt_ensemble_spinup_extension.md`](log/06c1_olmt_ensemble_spinup_extension.md).
-Production preparation, recovery, validation and the 06C3 handoff are in the
-chronological [`log/06c2_native_ensemble_preparation.md`](log/06c2_native_ensemble_preparation.md). The
+Production preparation, recovery, and validation are in the chronological
+[`log/06c2_native_ensemble_preparation.md`](log/06c2_native_ensemble_preparation.md).
+The verified native handoff and future combined EFC artifact contract are in
+[`log/06c3a_upstream_handoff.md`](log/06c3a_upstream_handoff.md). The
 campaign's current operational status is in [`log/CURRENT.md`](log/CURRENT.md);
 [`Implementation_Plan.md`](Implementation_Plan.md) holds the scientific and
 architectural contract.
 
-## GitHub remote
+## Repositories
 
-No remote is configured yet. The owner will create/connect the GitHub repository
-and push; commits here are local provenance.
+Campaign: [E3SM_Soil_EFC](https://github.com/TianyiHu123/E3SM_Soil_EFC).
+OLMT: [elm-olmt](https://github.com/TianyiHu123/elm-olmt).
+Upstream predictor: [efc-model-refactor](https://github.com/TianyiHu123/efc-model-refactor).
+The owner pushes local commits.
