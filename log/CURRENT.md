@@ -1,6 +1,6 @@
 # Operational handoff (not the campaign plan)
 
-**Updated:** 2026-12-05 (06C3-C four-site forcing accepted)
+**Updated:** 2026-12-05 (06C4 ABBY member/stage EFC pilot validated after bounded recovery)
 **Do not push.** Tianyi pushes to GitHub.
 
 ## Completed in this session
@@ -17,10 +17,11 @@
 
 - **Phase 06C3-B accepted upstream:** `efc-model-refactor` commit `832920312e1fb3ef3f76f123ac1c4eabaeb4084b` and summary SHA `943576ada874fa5b3434fa0ac6412ce803f18e8e6a1bc25bad86f7a126f85030` record 4,096/4,096 combined normalized members, four joint site references, 40 nondegenerate layer ranges, and zero failures. Upstream raw producer `e05aca3` and raw-identity correction `5f55cf6` remain separate identities.
 - **Phase 06C3-C campaign forcing:** Plan v0.9 clarification commit `27482eda95e9af197923aa6490b4e8140e2f3875` distinguishes the generic exporter from campaign-side split/repetition and derives complete historical windows by site. The isolated operational attempt `efc-prediction/ensemble/06c3c_joint_v1/operational/attempt1` passed 4,096 original members and 8,192 exact-copy ELM files across ABBY/JERC/OSBS/SOAP. Jobs `62683381`–`62683384` all completed `0:0`; each site passed independent full-member/file readback. Root `forcing_summary.json` SHA is `a5216ec303eb1011605edb9e9314cb8c00f1f089cbb07a130c8e65fb114cdb4a`; `log/06c3c_forcing_summary.json` is the compact Git index and `log/06c3c_ensemble_forcing_preparation.md` records provenance and validation. No ELM, OLMT, SourceMods or upstream code was run/edited.
+- **Phase 06C4 member/stage EFC pilot:** Campaign count-correction commit `2828e4e` derives finalization expectations from verified site schedules without touching the accepted 06C3-C attempt. OLMT commits `ab3d4b3` (strict original-member/stage forcing, fresh build, annual-only option) and `f36c805` (exact long-run hourly CF-unit arithmetic). Four-site manifest/input/config preflight and all focused tests passed. Isolated ABBY `NEON_ppe2_vertc_efc_l3s3_pilot/attempt1` built a new LITR3+SOIL3 executable and ran original `g00001,g00421` through 50-year 0201–0250 EFC final spinup and full 2018–2024 historical. The first final-stage batch `62689544` failed **after both model steps completed `0:0`** because OLMT's hourly postprocessing check accumulated clock roundoff; original historical `62689545` stayed blocked and was cancelled. Read-only diagnosis, one bounded OLMT fix, full raw 438,000-hour recheck, and same-input `--postproc_only` job `62690667` completed `0:0` without rerunning ELM. Historical job `62690696` then completed `0:0` with `afterok:62690667`. Independent full validator `62691764` and 37-variable native-schema check `62692025` passed; original selected source files remained unchanged. See `log/06c4_olmt_efc_ensemble_integration.md` and compact `log/06c4_pilot_validation.json` for exact evidence, hashes, metrics and the failed-job deviation. No 06D production root or jobs exist.
 
 ## Phase boundary
 
-06C3-C is complete at the forcing-artifact boundary: all four accepted 06C2 native populations and 06C3-B joint normalized populations join by the original `(site, member_id, sample_row)`, and each member has immutable 50-year spinup and full site-specific historical ELM forcing paths. The current four sites' historical interval is 2018–2024. The generic interface derives start, duration and filename from each accepted site contract. 06C4 OLMT runtime integration and 06D EFC-ON model production require separate authorization and owner review; no model job was submitted in 06C3-C. The plan remains an architecture contract, while attempt/job details live in the phase log.
+06C4 has completed its bounded technical runtime validation **after recorded postprocessing recovery**. The original paired-job attempt was not a clean two-job pass, so the failure and corrected OLMT revision need owner review before 06D. The accepted 06C3-C forcing records remain unchanged. The proposed future `NEON_ppe2_vertc_efc_l3s3` production sibling is only a config/layout contract; its annual-only spinup mode has scheduler-free checks and needs production preflight before full execution. Do not launch four-site production until separately authorized. The plan v0.9 remains the architecture contract; runtime details live in the 06C4 phase log.
 
 The accepted LITR3-only and LITR3+SOIL3 SourceMods profiles, the pinned scientific source, and original PPE2 data remain untouched. The original PPE2 has no native 2019 ELM restart; 06C1 branches from the original 0201 final-spinup state and starts its historical segment from the new 0211 land restart.
 
@@ -28,5 +29,5 @@ The accepted LITR3-only and LITR3+SOIL3 SourceMods profiles, the pinned scientif
 
 - Edit `efc-model-refactor` from this track.
 - Modify accepted LITR3-only EFC SourceMods, E3SM, original controls, or the frozen ABBY Option A file.
-- Submit duplicate accepted site jobs, bypass a failed `afterok` predecessor, or start 06C4/06D before separate authorization.
+- Submit duplicate accepted site jobs, bypass a failed `afterok` predecessor, or start 06D before separate authorization and review of the 06C4 recovery deviation.
 - Push local commits; Tianyi pushes to GitHub.

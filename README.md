@@ -143,6 +143,31 @@ same verified inputs, missing member files can be generated in place while
 existing files undergo exact provenance, calendar and value validation.
 Use a fresh attempt for any changed input or implementation.
 
+## Member/stage EFC ensemble interface
+
+The 06C4 OLMT `[efc] mode = member_manifest` setting consumes each site's
+accepted `manifest/forcing_members.csv` by original member ID and sample row.
+It selects that member's spinup or historical absolute NetCDF path by case
+stage, checks the accepted CSV SHA-256, and leaves all forcing files read-only.
+The independent original 0201 checkpoint manifest remains in
+`06c2_native/<site>/manifest/<site>_final_0201.csv`; it supplies the branch
+state, while the PPE2 parameter list and 1,024-row matrix still supply each
+member's parameter values. See the four-site production-style config examples
+in [`configs/`](configs/) and the OLMT worktree guide at
+`examples/README_external_final_branch_ensemble.md`
+for the interface, preparation, annual-only spinup and dependent historical
+workflow. The proposed isolated production sibling is
+`NEON_ppe2_vertc_efc_l3s3`; the bounded 06C4 ABBY model pilot uses a separate
+`NEON_ppe2_vertc_efc_l3s3_pilot/attemptN` sibling.
+The actual `attempt1` two-member validation, including its bounded OLMT
+postprocessing recovery, independent rate/C/N/history metrics and resource
+measurements, is in
+[`log/06c4_olmt_efc_ensemble_integration.md`](log/06c4_olmt_efc_ensemble_integration.md)
+and its compact index
+[`log/06c4_pilot_validation.json`](log/06c4_pilot_validation.json).
+Full model and validation artifacts remain in the isolated scratch pilot root;
+the proposed production root has not been created.
+
 ## Repositories
 
 Campaign: [E3SM_Soil_EFC](https://github.com/TianyiHu123/E3SM_Soil_EFC).

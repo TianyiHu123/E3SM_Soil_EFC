@@ -1,0 +1,539 @@
+{
+  "phase": "06C4",
+  "technical_runtime_validation": "PASS_AFTER_BOUNDED_POSTPROCESS_RECOVERY",
+  "clean_initial_paired_jobs": false,
+  "owner_review_required_before_06D": true,
+  "attempt": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1",
+  "selected_original_members": [
+    "g00001",
+    "g00421"
+  ],
+  "original_sample_rows": [
+    1,
+    421
+  ],
+  "total_model_member_years": 114,
+  "accepted_authorities": {
+    "campaign_plan_revision": "27482eda95e9af197923aa6490b4e8140e2f3875",
+    "campaign_runtime_head": "2828e4e801869dfe580dfa87ce29bc3d1412bd3c",
+    "source_head": "c5c57db25b68d8bc87e28f1ff60e6e849939af67",
+    "olmt_model_head": "ab3d4b39744da73f232e6bd221bd2d5b722a01f7",
+    "olmt_recovery_historical_head": "f36c805a2770e1261a9bad392a635919811409d7",
+    "forcing_compact_sha256": "0aaa99394e263c2111542a7e321cad0e1ae3c8caf8280a43f2e08180477df7e1",
+    "forcing_root_sha256": "a5216ec303eb1011605edb9e9314cb8c00f1f089cbb07a130c8e65fb114cdb4a",
+    "sample_matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23",
+    "parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf"
+  },
+  "scratch_evidence": {
+    "prepared_validation.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/prepared_validation.json",
+      "sha256": "e7e6be9c61d377108b4e2c3db8927d09303f0fcc275b6baca86fb34f3a960ea4"
+    },
+    "four_site_static_preflight.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/four_site_static_preflight.json",
+      "sha256": "d820fa6fa7803a033840d37f5845bcff298ae57ac84ad8ff0fdb19a3711a35bf"
+    },
+    "annual_only_preflight.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/annual_only_preflight.json",
+      "sha256": "0eab7a453b26757db53b3e748a9ef439dd1a5cfbf34caa265baea2336588fc9e"
+    },
+    "source_before.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/source_before.json",
+      "sha256": "11c5f72b5a6225ccb96b3a596e7515e8ec3503ccfb9b0fc52f66a19463db4fe0"
+    },
+    "source_after.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/source_after.json",
+      "sha256": "fbf96a8162aaf94ad1261b169a3cf1ce60e793e6593fbb5267c284b25f039937"
+    },
+    "full_validation.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/full_validation.json",
+      "sha256": "3c894d01375d7a133782c858bb287561e7cac106fce15bbea0c96f9c25909f58"
+    },
+    "native_schema.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/native_schema.json",
+      "sha256": "3fcc176dc41036dc08c5a9725b733c8eb8c71c897ba7298b26d0b99476c52572"
+    },
+    "jobs.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/jobs.json",
+      "sha256": "7d4a38455d7bfad7fbb44830ab337758a32d62815104aa52682c3e1b35d87f3e"
+    },
+    "postproc_recovery.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/postproc_recovery.json",
+      "sha256": "74e3261db4fba3324f4d4482cb27abdd9f8b27116498867bc9e3081b9bb76053"
+    },
+    "validation_jobs.json": {
+      "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/manifest/validation_jobs.json",
+      "sha256": "2ac4e9bf35440a3494167d76e71aa8b612d95f2f33a505fc7eaa838282b0ba8c"
+    }
+  },
+  "preflight_sites": [
+    {
+      "site": "ABBY",
+      "members": 1024,
+      "historical_start": "2018-01-01",
+      "historical_end": "2024-12-31",
+      "historical_days": 2555,
+      "source_manifest_sha256": "7585d523423cefbfe4823d67b1e8034bab33150baf3b747950b71df29f98cb45",
+      "forcing_manifest_sha256": "6c0795a160e305bd1fc1abce124b712533073fe94ccb6042528e41de06ae5fd1",
+      "reference_sha256": "3916b45e0957d908a3549e5770f0c42c50bfeb4156a17924045409ff7c39292c",
+      "original_baseline_parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "selected_checked": [
+        "g00001",
+        "g00421"
+      ]
+    },
+    {
+      "site": "JERC",
+      "members": 1024,
+      "historical_start": "2018-01-01",
+      "historical_end": "2024-12-31",
+      "historical_days": 2555,
+      "source_manifest_sha256": "0d19ba198b4979bbe07c799dd83c45f3b9d7fe0551d5c2c3756dbd7a3ad557ed",
+      "forcing_manifest_sha256": "cdde7bfbb88616d5998bc34e53ea8efd2e2bc7dbb2f4af22de789cabed6f0e21",
+      "reference_sha256": "82d4bcf92e4af2774e09b6701ea66aad05521e0b574808e482d9922307074b6d",
+      "original_baseline_parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "selected_checked": [
+        "g00001",
+        "g00421"
+      ]
+    },
+    {
+      "site": "OSBS",
+      "members": 1024,
+      "historical_start": "2018-01-01",
+      "historical_end": "2024-12-31",
+      "historical_days": 2555,
+      "source_manifest_sha256": "a632f0701cc6b13b5fc66c360d91d6332e1b23c9b8f5b2cd17a8a5526e66a438",
+      "forcing_manifest_sha256": "9e51509e9026b7c6b41c1a435db904b4afba005778c2dfa587e0361ab69ed925",
+      "reference_sha256": "2d91304987be4b5b6d0a0c9620a939ac8d6c6986d3d7519c20f15bdb5b37447a",
+      "original_baseline_parameter_file": "/global/cfs/cdirs/e3sm/inputdata/lnd/clm2/paramdata/clm_params_c211124.nc",
+      "selected_checked": [
+        "g00001",
+        "g00421"
+      ]
+    },
+    {
+      "site": "SOAP",
+      "members": 1024,
+      "historical_start": "2018-01-01",
+      "historical_end": "2024-12-31",
+      "historical_days": 2555,
+      "source_manifest_sha256": "0c2452377e7186906b264a237ff061d15e2b623ea594e5a3e3afb53d7cba37e1",
+      "forcing_manifest_sha256": "8b979d189debc1299ea888e31d1886490eea1e6b97332c93cd6425d202526ad2",
+      "reference_sha256": "8d37a19e7031bd702830d11cae9a0ca80c80f3cfc1c57bb3bc5c1da5a0ccf2cc",
+      "original_baseline_parameter_file": "/global/homes/t/tianyihu/E3SM_Hu/case_run/Scripts/SOIL_project/paramfile/parampft1/clm_params_c211124_0.nc",
+      "selected_checked": [
+        "g00001",
+        "g00421"
+      ]
+    }
+  ],
+  "build": {
+    "executable_sha256": "40a8f6117ae2b80f0f632129148ca103e1e787fd02599c2d2aa3672bc242b59f",
+    "build_log_sha256": "1f17085150754a835f3d196fa80761f6ed862b1d6bb06557e2bdd123aa724aef",
+    "source_mods_sha256": {
+      "CNStateType.F90": "8241c6506676bc46f1a7e61e4223262a2f2e48ee03f53b355541e34beab5c2ec",
+      "ColumnDataType.F90": "abf2e37ecef25cfc074579cc8adc53662512dd3445a95634271175f174975317",
+      "DecompCascadeCNMod.F90": "9ef66d5c7f1d0c20668f24dc87760c1a371ffbd0fb5131d12c20924a2e30a0dc",
+      "EcosystemDynMod.F90": "db391300201ee1a2ce454389304b5064f7167f21cc816f0a208fb7e76b747434",
+      "EfcLigninForcingMod.F90": "ea6d66d998cf3ada61f9ca2bc6028d8eda93542967764b1ff531b56e0cf12376"
+    },
+    "compiler_wrappers": {
+      "CMAKE_Fortran_COMPILER": "/opt/cray/pe/craype/2.7.35/bin/ftn",
+      "CMAKE_C_COMPILER": "/opt/cray/pe/craype/2.7.35/bin/cc",
+      "CMAKE_CXX_COMPILER": "/opt/cray/pe/craype/2.7.35/bin/CC"
+    }
+  },
+  "jobs": {
+    "initial_final": {
+      "JobID": "62689544",
+      "State": "FAILED",
+      "ExitCode": "1:0",
+      "Elapsed": "00:25:41",
+      "Timelimit": "02:00:00",
+      "AllocTRES": "billing=18,cpu=18,energy=971356,mem=32G,node=1",
+      "MaxRSS": ""
+    },
+    "initial_historical": {
+      "JobID": "62689545",
+      "State": "CANCELLED by 108219",
+      "ExitCode": "0:0",
+      "Elapsed": "00:00:00",
+      "Timelimit": "01:00:00",
+      "AllocTRES": "",
+      "MaxRSS": ""
+    },
+    "initial_dependency": "afterok:62689544",
+    "postproc_recovery": {
+      "JobID": "62690667",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Elapsed": "00:00:49",
+      "Timelimit": "01:00:00",
+      "AllocTRES": "billing=6,cpu=6,energy=16257,mem=8G,node=1",
+      "MaxRSS": ""
+    },
+    "historical": {
+      "JobID": "62690696",
+      "State": "COMPLETED",
+      "ExitCode": "0:0",
+      "Elapsed": "00:07:33",
+      "Timelimit": "01:00:00",
+      "AllocTRES": "billing=10,cpu=10,energy=241765,mem=16G,node=1",
+      "MaxRSS": ""
+    },
+    "historical_dependency": "afterok:62690667",
+    "model_steps": {
+      "final": [
+        {
+          "JobID": "62689544.0",
+          "State": "COMPLETED",
+          "ExitCode": "0:0"
+        },
+        {
+          "JobID": "62689544.1",
+          "State": "COMPLETED",
+          "ExitCode": "0:0"
+        }
+      ],
+      "historical": [
+        {
+          "JobID": "62690696.0",
+          "State": "COMPLETED",
+          "ExitCode": "0:0"
+        },
+        {
+          "JobID": "62690696.1",
+          "State": "COMPLETED",
+          "ExitCode": "0:0"
+        }
+      ]
+    },
+    "source_after_job_id": "62691763",
+    "full_validation_job_id": "62691764",
+    "native_schema_job_id": "62692025"
+  },
+  "failure_and_recovery": {
+    "initial_failure": "postprocessing exact-hour grid drift at 0224-07-14 23:00; both model steps completed 0:0",
+    "diagnosis_job_id": "62690133",
+    "fixed_raw_hour_audit_job_id": "62690578",
+    "postproc_only_job_id": "62690667",
+    "model_relaunched": false,
+    "unchanged_grid_tolerance_days": 1e-06,
+    "recovery_script_sha256": "e740c454840dc97447e895d6c7ad1b53a49aebe48680f723f0177dee56425b38",
+    "effective_recovery_memory": "8G",
+    "effective_historical_memory": "16G"
+  },
+  "original_source_preserved": {
+    "files": 18,
+    "sha256_before": "11c5f72b5a6225ccb96b3a596e7515e8ec3503ccfb9b0fc52f66a19463db4fe0",
+    "sha256_after": "fbf96a8162aaf94ad1261b169a3cf1ce60e793e6593fbb5267c284b25f039937",
+    "metadata_and_file_hashes_match": true
+  },
+  "production_annual_only_preflight": [
+    {
+      "site": "ABBY",
+      "annual_only": true,
+      "hourly_tape": false,
+      "hist_nhtfrq": "-8760",
+      "hist_mfilt": "1",
+      "annual_fields": 61
+    },
+    {
+      "site": "JERC",
+      "annual_only": true,
+      "hourly_tape": false,
+      "hist_nhtfrq": "-8760",
+      "hist_mfilt": "1",
+      "annual_fields": 61
+    },
+    {
+      "site": "OSBS",
+      "annual_only": true,
+      "hourly_tape": false,
+      "hist_nhtfrq": "-8760",
+      "hist_mfilt": "1",
+      "annual_fields": 61
+    },
+    {
+      "site": "SOAP",
+      "annual_only": true,
+      "hourly_tape": false,
+      "hist_nhtfrq": "-8760",
+      "hist_mfilt": "1",
+      "annual_fields": 61
+    }
+  ],
+  "native_schema": {
+    "accepted": true,
+    "members": 2,
+    "variables_per_member": 37,
+    "dimensions_dtype_units_cell_methods_and_depths_match": true
+  },
+  "members": {
+    "g00001": {
+      "sample_row": 1,
+      "parameter_sha256": "199aec6e7da6ad273fcd623a1b5185cafabe5f6df5673fb305874d6e3e59297d",
+      "spinup_forcing_sha256": "4548691065619d181d55efc45a9faa987a4874bbca13270df2288e4b8693ab69",
+      "historical_forcing_sha256": "c1c4ac4c66122502d701961bedfe054f3620b31c4e5276b28e6c7fe86cfba9a5",
+      "spinup_physical_hours": 438000,
+      "historical_physical_hours": 61320,
+      "annual_h0_intervals": 50,
+      "historical_variables": 37,
+      "historical_variable_hours": 61320,
+      "spinup_wrap_model_years": [
+        206,
+        211,
+        216,
+        221,
+        226,
+        231,
+        236,
+        241,
+        246
+      ],
+      "first_wrap_layer3_jump": 0.627306369563974,
+      "decomp_depth_efolding_m": 0.33,
+      "terminal_cn": {
+        "active_vegetated_column": 0,
+        "soil_layers_integrated": 10,
+        "full_C_gC_m2": 9514.626231184904,
+        "full_N_gN_m2": 940.9359348316178,
+        "restart_totsomc_gC_m2": 9514.626324453162,
+        "C_relative_difference": 9.802619111018341e-09,
+        "C_tolerance": 0.05,
+        "neon_effective_depth_m": 2.0,
+        "neon_depth_C_gC_m2": 8598.230688277476,
+        "neon_depth_N_gN_m2": 851.3303356869029
+      },
+      "rate_checks": {
+        "spinup_rate": {
+          "K_LITR3": {
+            "k_day": 0.00401999299108,
+            "ksec_s-1": 4.652380018578385e-08,
+            "checked_layer_hours": 4380000,
+            "max_abs_residual_s-1": 2.218399584562522e-15,
+            "rate_magnitude_s-1": 4.1888803536949126e-08,
+            "tolerance_s-1": 4.188880353694913e-13,
+            "max_effective_multiplier_residual": 1.4937801517955762e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "0220-12-22 23:00:00",
+              "layer": 2
+            },
+            "accepted": true
+          },
+          "K_SOIL3": {
+            "k_day": 0.0025458968744,
+            "ksec_s-1": 2.946483618090603e-08,
+            "checked_layer_hours": 4380000,
+            "max_abs_residual_s-1": 1.4359278491986917e-15,
+            "rate_magnitude_s-1": 2.652936181846144e-08,
+            "tolerance_s-1": 2.652936181846144e-13,
+            "max_effective_multiplier_residual": 1.5001289022098518e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "0245-12-23 20:00:00",
+              "layer": 3
+            },
+            "accepted": true
+          }
+        },
+        "historical_rate": {
+          "K_LITR3": {
+            "k_day": 0.00401999299108,
+            "ksec_s-1": 4.652380018578385e-08,
+            "checked_layer_hours": 613200,
+            "max_abs_residual_s-1": 2.3984437630129285e-15,
+            "rate_magnitude_s-1": 4.189542934796009e-08,
+            "tolerance_s-1": 4.1895429347960095e-13,
+            "max_effective_multiplier_residual": 1.4688954941277643e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "2022-12-27 22:00:00",
+              "layer": 3
+            },
+            "accepted": true
+          },
+          "K_SOIL3": {
+            "k_day": 0.0025458968744,
+            "ksec_s-1": 2.946483618090603e-08,
+            "checked_layer_hours": 613200,
+            "max_abs_residual_s-1": 1.339354764146032e-15,
+            "rate_magnitude_s-1": 2.6533557573316102e-08,
+            "tolerance_s-1": 2.6533557573316104e-13,
+            "max_effective_multiplier_residual": 1.3750267768841695e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "2022-12-23 20:00:00",
+              "layer": 3
+            },
+            "accepted": true
+          }
+        }
+      },
+      "storage_bytes": {
+        "spinup": 574955174,
+        "historical": 218029650
+      },
+      "file_count": {
+        "spinup": 225,
+        "historical": 126
+      }
+    },
+    "g00421": {
+      "sample_row": 421,
+      "parameter_sha256": "3136640996375bde0ff7ff859380de0a1ddcf9f97c0036ddf8001dca3d5c478c",
+      "spinup_forcing_sha256": "e3ffe5b2c83bd561888964dea959370a2f3d0296ccda9e33afb7a355b00afad9",
+      "historical_forcing_sha256": "de23ee6543eaee17019e6cacfb58e3d7b1dbf990100635f775b423babaca6321",
+      "spinup_physical_hours": 438000,
+      "historical_physical_hours": 61320,
+      "annual_h0_intervals": 50,
+      "historical_variables": 37,
+      "historical_variable_hours": 61320,
+      "spinup_wrap_model_years": [
+        206,
+        211,
+        216,
+        221,
+        226,
+        231,
+        236,
+        241,
+        246
+      ],
+      "first_wrap_layer3_jump": 0.6998143796973897,
+      "decomp_depth_efolding_m": 0.33,
+      "terminal_cn": {
+        "active_vegetated_column": 0,
+        "soil_layers_integrated": 10,
+        "full_C_gC_m2": 15334.96283275804,
+        "full_N_gN_m2": 1519.9189618986097,
+        "restart_totsomc_gC_m2": 15334.962977340827,
+        "C_relative_difference": 9.428310174864075e-09,
+        "C_tolerance": 0.05,
+        "neon_effective_depth_m": 2.0,
+        "neon_depth_C_gC_m2": 13867.351445031087,
+        "neon_depth_N_gN_m2": 1375.1720419768749
+      },
+      "rate_checks": {
+        "spinup_rate": {
+          "K_LITR3": {
+            "k_day": 0.0259259635263,
+            "ksec_s-1": 2.999070060869894e-07,
+            "checked_layer_hours": 4380000,
+            "max_abs_residual_s-1": 1.470619423586084e-14,
+            "rate_magnitude_s-1": 2.578317719326151e-07,
+            "tolerance_s-1": 2.578317719326151e-12,
+            "max_effective_multiplier_residual": 1.5881321946409344e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "0202-07-04 00:00:00",
+              "layer": 2
+            },
+            "accepted": true
+          },
+          "K_SOIL3": {
+            "k_day": 0.00130820169238,
+            "ksec_s-1": 1.5140810636977202e-08,
+            "checked_layer_hours": 4380000,
+            "max_abs_residual_s-1": 5.524698746304432e-16,
+            "rate_magnitude_s-1": 1.3016641098317905e-08,
+            "tolerance_s-1": 1.3016641098317905e-13,
+            "max_effective_multiplier_residual": 1.6142206771263545e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "0222-02-07 15:00:00",
+              "layer": 2
+            },
+            "accepted": true
+          }
+        },
+        "historical_rate": {
+          "K_LITR3": {
+            "k_day": 0.0259259635263,
+            "ksec_s-1": 2.999070060869894e-07,
+            "checked_layer_hours": 613200,
+            "max_abs_residual_s-1": 1.4922991101100716e-14,
+            "rate_magnitude_s-1": 2.6685819420890766e-07,
+            "tolerance_s-1": 2.6685819420890767e-12,
+            "max_effective_multiplier_residual": 1.497158261809517e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "2018-07-16 00:00:00",
+              "layer": 3
+            },
+            "accepted": true
+          },
+          "K_SOIL3": {
+            "k_day": 0.00130820169238,
+            "ksec_s-1": 1.5140810636977202e-08,
+            "checked_layer_hours": 613200,
+            "max_abs_residual_s-1": 7.042195031216933e-16,
+            "rate_magnitude_s-1": 1.3472340576470287e-08,
+            "tolerance_s-1": 1.347234057647029e-13,
+            "max_effective_multiplier_residual": 1.549072278228536e-07,
+            "zero_EFC_layer_hours": 0,
+            "zero_O_layer_hours": 0,
+            "missed_dates": 0,
+            "worst": {
+              "date_hour": "2024-01-21 16:00:00",
+              "layer": 2
+            },
+            "accepted": true
+          }
+        }
+      },
+      "storage_bytes": {
+        "spinup": 574955166,
+        "historical": 218029654
+      },
+      "file_count": {
+        "spinup": 225,
+        "historical": 126
+      }
+    }
+  },
+  "g00421_stage_transition_layer3": 0.6998143796973897,
+  "attempt_storage": {
+    "apparent_bytes": 2672706237,
+    "regular_files": 5186,
+    "symlinks": 124
+  },
+  "validation_errors": [],
+  "runtime_implementation_sha256": {
+    "final_model_branch_ensemble.py": "73e6d9a2441cf3b8b0a0dabd8e3450b40a1860b9ba21b0a0ac7c5a1fe57dafa8",
+    "recovery_historical_branch_ensemble.py": "e3d8c3e906975754c88eb315b4a9c2bb5968544ab1b8a7e90733d49a28bd05bd",
+    "efc_manifest.py": "08adc94dd1677e5465e6e5b647babdd6682eab2db289a2e8643edae9ad7e79dc",
+    "ensemble.py": "608397e6e917311db2d1b0f5a91cda589725117c98d39a7d1dc723bf3d240263",
+    "manage_ensemble.py": "bc1c02d50e1c7bea2053f712eeedd1aa3421a7a860643bf1469ba35224bf1b51",
+    "elm_olmt_Tianyi.py": "dfc4ae136f00a6d1e43be2a2872e93b0a1d4789df693d063429bda6047093b3c"
+  },
+  "pilot_config": {
+    "executed_scratch_path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3_pilot/attempt1/ABBY/config/ABBY_06c4_efc_l3s3_pilot1.cfg",
+    "executed_sha256": "324a79f27e88499d54264f3b4577fc87eec7a8186f674d8af96ebe7eb1d13043",
+    "tracked_snapshot_sha256": "105bd0650e3e44476188580a5adc4e8908db0ffc4ed3f242bac57811bb9845df",
+    "semantic_identity": true,
+    "snapshot_difference": "trailing whitespace and final blank line only"
+  },
+  "production_config_example_sha256": {
+    "ABBY": "9f168cf5c43b140feb5662317c017e4143505ecd2e53aa70a9ab47be47267ffc",
+    "JERC": "9e2e7a38005ef7ce411e44d319f954b3b0e310a50f471088a645369533d10274",
+    "OSBS": "008506eae1a0fac99fa37f5d97eae04af5d8826fa4db21262190cff22460b83e",
+    "SOAP": "d423f9d9b610c5f3eec9e9e8383b11f4afb4da56c76a1b0520625487414a1674"
+  }
+}
