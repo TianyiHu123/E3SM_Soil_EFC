@@ -225,7 +225,7 @@ def build_noleap_time(src_ymd):
 
 def write_output(dst_path, values, depths, offsets, time_units, src_path,
                  src_sha256, src_meta, site, control_case, normalization,
-                 normalization_period):
+                 normalization_period, ensemble_metadata=None):
     ntime, nlayer = values.shape
     os.makedirs(os.path.dirname(os.path.abspath(dst_path)), exist_ok=True)
     created = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -299,6 +299,21 @@ def write_output(dst_path, values, depths, offsets, time_units, src_path,
             "first source date as origin; source already excluded Feb 29 so "
             "records map 1:1."
         )
+        if ensemble_metadata is not None:
+            # Explicit campaign-side stage mapping; the default single-case
+            # exporter keeps its established 1:1 source-date semantics.
+            scalar.comment = (
+                "Prescribed daily multiplier for the LITR3+SOIL3 profile "
+                "(i_litr3 and i_soil3); depth and oxygen modifiers remain native. "
+                "Values copied exactly from the accepted combined normalized product."
+            )
+            out.conventions_note = (
+                "Campaign stage split and, for spinup, ten exact repeats of the "
+                "five-year normalized sequence; time is the ELM execution "
+                "calendar, distinct from the source predictor labels."
+            )
+            for key, value in ensemble_metadata.items():
+                out.setncattr(key, value)
 
 
 def _resolve(meta_val, arg_val, name, required):

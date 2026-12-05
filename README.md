@@ -96,6 +96,53 @@ campaign's current operational status is in [`log/CURRENT.md`](log/CURRENT.md);
 [`Implementation_Plan.md`](Implementation_Plan.md) holds the scientific and
 architectural contract.
 
+## Four-site ensemble EFC forcing preparation
+
+The campaign-side [06C3-C helper](scripts/prepare_06c3c_ensemble_forcing.py)
+consumes each accepted combined normalized member product and its frozen joint
+site reference. It writes one 50-year spinup file and one complete historical
+file per original `(site, member_id)`. The source predictor dates, joint
+normalization period, and ELM execution dates remain distinct. The helper
+repeats the five-year spinup prediction sequence ten times on actual
+0201–0250 noleap dates; it copies the entire historical prediction slice onto
+that site's accepted historical dates. It performs no inference,
+renormalization, clipping, or smoothing. The generic single-case exporter and
+[frozen ABBY forcing](efc-prediction/ABBY_ctrlvertsoc_efc_lignin_optA.nc)
+retain their original coverage and values.
+
+For each site, the historical start and duration come from its accepted native
+`[run_lengths]` config. The helper cross-checks them against the 06C2 schedule,
+06C3-A physical source window, 06C3-B phase slice, year map and decoded
+normalized dates. Filenames and day counts are derived from the validated
+site window; the current four sites happen to cover 2018–2024 (2,555 noleap
+days). A different period requires its own compatible, accepted combined
+upstream product and reference. Conflicts fail before export.
+
+Use a **fresh** versioned attempt under
+`efc-prediction/ensemble/06c3c_joint_v1/{test|operational}/attemptN/`.
+Run `preflight`, then `init --kind ... --attempt-root ...` once. The
+[site worker](scripts/run_06c3c_site.sh) runs `export-site` and the separate
+`validate-site` readback in order on a compute node. For a pilot, pass ordered
+original IDs with `--members` to both commands and use `--kind test`; a full
+operational site requires all 1,024 original rows. After all four operational
+site validations and recorded Slurm outcomes, run `finalize --kind operational
+--attempt-root ...` to publish the four-site root summary. The exact
+commands, attempt, source hashes and results are in
+[`log/06c3c_ensemble_forcing_preparation.md`](log/06c3c_ensemble_forcing_preparation.md).
+
+Each accepted site has a byte-identical `manifest/shared_reference.json`, an
+ordered `manifest/forcing_members.csv`, independently reopened
+`manifest/forcing_index.jsonl`, and `manifest/validation_summary.json`.
+Files live in `members/gNNNNN/` as
+`efc_lignin_spinup_0201_0250.nc` and a historical filename derived from the
+site's actual start/end years. The CSV supplies immutable absolute paths and
+checksums for later OLMT stage selection; it is not a runtime directory copy.
+The root `forcing_summary.json` is published last. Existing differing files
+are refused. A failed attempt retains its logs and partial files; with the
+same verified inputs, missing member files can be generated in place while
+existing files undergo exact provenance, calendar and value validation.
+Use a fresh attempt for any changed input or implementation.
+
 ## Repositories
 
 Campaign: [E3SM_Soil_EFC](https://github.com/TianyiHu123/E3SM_Soil_EFC).

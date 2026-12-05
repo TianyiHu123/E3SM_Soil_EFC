@@ -1,6 +1,6 @@
 # Operational handoff (not the campaign plan)
 
-**Updated:** 2026-12-04 (06C3-A native source handoff prepared)
+**Updated:** 2026-12-05 (06C3-C four-site forcing accepted)
 **Do not push.** Tianyi pushes to GitHub.
 
 ## Completed in this session
@@ -15,9 +15,12 @@
 
 - **Phase 06C3-A native handoff:** The accepted 06C2 summary and all four inventory digests were verified before reading 4,096 original member records. A new read-only audit checked per-member identity, source/product paths and metadata; representative nonconsecutive NetCDF headers and physical bounds were probed at each site. `06c3_handoff/<site>/members.csv` and `site_handoff.json` are the scratch handoff. `log/06c3a_handoff_summary.json` carries their hashes, and `log/06c3a_upstream_handoff.md` defines the two-segment input and combined-product contract. All four static surface/NEON inputs loaded with the reviewed upstream loader. No EFC, ELM, or prediction jobs were started. OLMT documentation commit `feba145751bc6917b054768e1416345d1c8e081b` amended the quick start and recovery guidance without functional code changes.
 
+- **Phase 06C3-B accepted upstream:** `efc-model-refactor` commit `832920312e1fb3ef3f76f123ac1c4eabaeb4084b` and summary SHA `943576ada874fa5b3434fa0ac6412ce803f18e8e6a1bc25bad86f7a126f85030` record 4,096/4,096 combined normalized members, four joint site references, 40 nondegenerate layer ranges, and zero failures. Upstream raw producer `e05aca3` and raw-identity correction `5f55cf6` remain separate identities.
+- **Phase 06C3-C campaign forcing:** Plan v0.9 clarification commit `27482eda95e9af197923aa6490b4e8140e2f3875` distinguishes the generic exporter from campaign-side split/repetition and derives complete historical windows by site. The isolated operational attempt `efc-prediction/ensemble/06c3c_joint_v1/operational/attempt1` passed 4,096 original members and 8,192 exact-copy ELM files across ABBY/JERC/OSBS/SOAP. Jobs `62683381`–`62683384` all completed `0:0`; each site passed independent full-member/file readback. Root `forcing_summary.json` SHA is `a5216ec303eb1011605edb9e9314cb8c00f1f089cbb07a130c8e65fb114cdb4a`; `log/06c3c_forcing_summary.json` is the compact Git index and `log/06c3c_ensemble_forcing_preparation.md` records provenance and validation. No ELM, OLMT, SourceMods or upstream code was run/edited.
+
 ## Phase boundary
 
-06C2 remains complete: **ABBY, JERC, OSBS and SOAP each passed 1,024/1,024 original members**, with all eight owner-approved retry model jobs and four corrected shared-QOS validators at `COMPLETED 0:0`. The archived first attempts and failed validator records remain in campaign scratch. `log/06c2_completion_summary.json` contains the compact four-site identities and hashes; full per-member output handoff records are at `06c2_native/<site>/manifest/validated_members.jsonl`. Accepted `runs/` storage is about 1.337 TB. The 06C1 pilot, original PPE2, pinned source and approved plan remain untouched. 06C3-A has completed the native-data handoff. Independent 06C3-B/C development and 06C4/06D EFC-ON work require separate phase authorization.
+06C3-C is complete at the forcing-artifact boundary: all four accepted 06C2 native populations and 06C3-B joint normalized populations join by the original `(site, member_id, sample_row)`, and each member has immutable 50-year spinup and full site-specific historical ELM forcing paths. The current four sites' historical interval is 2018–2024. The generic interface derives start, duration and filename from each accepted site contract. 06C4 OLMT runtime integration and 06D EFC-ON model production require separate authorization and owner review; no model job was submitted in 06C3-C. The plan remains an architecture contract, while attempt/job details live in the phase log.
 
 The accepted LITR3-only and LITR3+SOIL3 SourceMods profiles, the pinned scientific source, and original PPE2 data remain untouched. The original PPE2 has no native 2019 ELM restart; 06C1 branches from the original 0201 final-spinup state and starts its historical segment from the new 0211 land restart.
 
@@ -25,5 +28,5 @@ The accepted LITR3-only and LITR3+SOIL3 SourceMods profiles, the pinned scientif
 
 - Edit `efc-model-refactor` from this track.
 - Modify accepted LITR3-only EFC SourceMods, E3SM, original controls, or the frozen ABBY Option A file.
-- Submit duplicate 06C2 site jobs, bypass a failed `afterok` predecessor, or start 06C3/06C4/06D before the separate phase authorization.
+- Submit duplicate accepted site jobs, bypass a failed `afterok` predecessor, or start 06C4/06D before separate authorization.
 - Push local commits; Tianyi pushes to GitHub.
