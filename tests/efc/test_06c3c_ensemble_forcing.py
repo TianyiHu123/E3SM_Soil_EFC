@@ -46,6 +46,32 @@ def fixture(start, years):
 
 
 class Mapping(unittest.TestCase):
+    def test_finalization_counts_from_mixed_verified_schedules(self):
+        contracts=[]
+        for site,(start,years) in zip(m.SITES,[(2018,7),(2019,4),(2016,9),(2020,3)]):
+            schedule=m.history_schedule(*fixture(start,years))
+            record={'site':site,'schedule':schedule,'members':1024,'files':2048,
+                    'scalar_layer_days':1024*10*(schedule['spinup_days']+schedule['historical_days'])}
+            contracts.append((record,schedule,1024,10))
+        expected_historical=1024*365*(7+4+9+3)
+        expected_layers=1024*10*(4*18250+365*(7+4+9+3))
+        self.assertEqual(m.expected_finalization_counts(contracts),
+                         (4096,8192,expected_layers,expected_historical))
+        current=[]
+        for site in m.SITES:
+            schedule=m.history_schedule(*fixture(2018,7))
+            current.append(({'site':site,'schedule':schedule,'members':1024,'files':2048,
+                             'scalar_layer_days':1024*10*(18250+2555)},schedule,1024,10))
+        self.assertEqual(m.expected_finalization_counts(current),
+                         (4096,8192,852172800,10465280))
+        for defect in ('site_total','population','schedule'):
+            broken=copy.deepcopy(contracts)
+            if defect=='site_total':broken[1][0]['scalar_layer_days']-=10
+            elif defect=='population':broken[1]=(broken[1][0],broken[1][1],1023,10)
+            else:broken[1][0]['schedule']['historical_days']-=365
+            with self.subTest(defect=defect),self.assertRaises(ValueError):
+                m.expected_finalization_counts(broken)
+
     def test_three_site_specific_historical_windows(self):
         for start,years in [(2018,7),(2019,4),(2016,9)]:
             with self.subTest(start=start,years=years):

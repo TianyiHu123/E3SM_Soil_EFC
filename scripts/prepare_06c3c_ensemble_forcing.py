@@ -582,6 +582,31 @@ def validate_site(ctx,root,ids,kind):
     print(site,'accepted',len(ids), 'members',flush=True)
 
 
+def expected_finalization_counts(site_records):
+    """Check reported coverage against each independently verified site contract.
+
+    Each tuple is (site validation record, verified schedule, declared population,
+    validated layer count). The expected totals never use reported coverage.
+    """
+    expected_members = expected_files = expected_layerdays = expected_historical_memberdays = 0
+    for record, schedule, population, layers in site_records:
+        need(population == 1024 and layers == LAYER_COUNT,
+             f"{record['site']}: declared population/layers mismatch")
+        need(record['schedule'] == schedule, f"{record['site']}: schedule mismatch")
+        memberdays = population * (schedule['spinup_days'] + schedule['historical_days'])
+        layerdays = memberdays * layers
+        need(record['members'] == population and record['files'] == 2 * population and
+             record['scalar_layer_days'] == layerdays,
+             f"{record['site']}: reported site coverage mismatch")
+        expected_members += population
+        expected_files += 2 * population
+        expected_layerdays += layerdays
+        expected_historical_memberdays += population * schedule['historical_days']
+    need(len(site_records) == len(SITES) and expected_members == 4096 and expected_files == 8192,
+         'approved four-site population mismatch')
+    return expected_members, expected_files, expected_layerdays, expected_historical_memberdays
+
+
 def finalize(root):
     jobs_path=root/'job_records.json'
     need(jobs_path.is_file(), 'missing recorded site job evidence')
@@ -592,21 +617,24 @@ def finalize(root):
          digest(j['script'])==j['script_sha256'] and
          Path(j['script']).resolve().is_relative_to(root.resolve())
          for j in jobs), 'site scheduler evidence incomplete/mismatched')
-    sites=[]; members=files=bytes_total=layerdays=0
+    sites=[]; site_contracts=[]; members=files=bytes_total=layerdays=0
     for site in SITES:
         ctx=load_site(site)
         p=root/site/'manifest/validation_summary.json'
         need(p.is_file(),f'{site}: missing accepted validation summary')
         x=json.loads(p.read_text());sch=ctx['schedule']
-        need(x['accepted'] is True and x['members']==1024 and x['files']==2048 and x['schedule']==sch and
+        need(x['accepted'] is True and
              x['reference_sha256']==ctx['up']['reference_sha256'],f'{site}: incomplete site acceptance')
         for field,hashfield in [('forcing_members_csv','forcing_members_csv_sha256'),('forcing_index','forcing_index_sha256')]:
             need(digest(x[field])==x[hashfield],f'{site}: manifest changed')
         sites.append({'site':site,'validation_summary':str(p),'validation_summary_sha256':digest(p),**x})
+        site_contracts.append((x, sch, len(ctx['members']), len(ctx['reference']['soil_layer'])))
         members+=x['members'];files+=x['files'];bytes_total+=x['storage_bytes'];layerdays+=x['scalar_layer_days']
-    need(members==4096 and files==8192 and layerdays==852172800 and
-         sum(x['members']*x['schedule']['historical_days'] for x in sites)==10465280,
-         'frozen four-site aggregate count mismatch')
+    expected_members, expected_files, expected_layerdays, expected_historical_memberdays = (
+        expected_finalization_counts(site_contracts))
+    need((members, files, layerdays) == (expected_members, expected_files, expected_layerdays) and
+         sum(x['members'] * x['schedule']['historical_days'] for x in sites) == expected_historical_memberdays,
+         'four-site aggregate coverage mismatch')
     out=root/'forcing_summary.json';need(not out.exists(),'root summary already exists')
     record={'phase':'06C3-C','accepted':True,'members':members,'files':files,'scalar_layer_days':layerdays,
             'scalar_bytes_expected':layerdays*8,'storage_bytes_actual':bytes_total,
