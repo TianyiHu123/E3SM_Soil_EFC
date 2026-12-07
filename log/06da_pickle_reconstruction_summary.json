@@ -1,0 +1,128 @@
+{
+  "accepted": true,
+  "actual_adapter_exact_mismatches": 0,
+  "actual_adapter_gpp_sr_values_compared": 502333440,
+  "aggregate_exact_mismatches": 0,
+  "aggregate_values_independently_compared": 9293168640,
+  "amendment_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/06da_pickle_reconstruction/attempt1",
+  "downstream_readonly_head": "502c362de12b110fb51e297d208e5cea483d3437",
+  "executed_file_fingerprint_sha256": "e8ec6f61c401ed11a9afe8a6c23b6300e0afe54ad47a9cdfbc77556b7309b6e7",
+  "final_protection_sha256": "eb539a650fa7c911ebbd7f9ee93cee6fea07006f54e381158dc05d74b103306b",
+  "historical_fields_per_site": 37,
+  "hours_per_member": 61320,
+  "members_per_site": 1024,
+  "olmt_final_local_commit": "beab8a51fc5288a99b4e19b0a1ad9c8cd929b6c5",
+  "ordered_parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf",
+  "original_matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23",
+  "original_ppe2_source_head": "813321128e897db139593c517b4975d83036172d",
+  "phase": "06D-A",
+  "phase06d_root_summary_sha256": "006bf17a7c171e47b8f13842eaa0815389ca68513e57b06f550b0a8e7e069c5e",
+  "publication_allocated_cpus": 26,
+  "publication_batch_maxrss_kib": 22145556,
+  "publication_effective_memory_gib": 48,
+  "publication_elapsed_seconds": 303,
+  "publication_job": 62799913,
+  "publication_state": "COMPLETED 0:0",
+  "resource_accounting_sha256": "dacbcb8b259d9faab68cf8550f227001acb7cafaf42e373d8726f7216cdb130c",
+  "runtime_campaign_head": "b0188b5b2907b525028a781b91989b11bd725d9a",
+  "runtime_olmt_head": "448cc7f6be3cfc8a75319dd406f54c41f86acb36",
+  "scratch_manifest": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/06da_pickle_reconstruction/attempt1/amendment_summary.json",
+  "scratch_manifest_sha256": "358c0eb060099e05ad7d65554e7f425069150f23bcaa9a8dfa2a5f299ddc8a3e",
+  "sites": {
+    "ABBY": {
+      "actual_adapter_report_sha256": "3d5044c8475b5a6004e80fe676f57077b4a3c063d781afedac3da897dce3374f",
+      "build_report_sha256": "73364626c88ad295da6c0450340978b69b26cdbbd64a391cf63606fe158358a4",
+      "canonical": {
+        "bytes": 18587881800,
+        "path": "/pscratch/sd/t/tianyihu/elm-olmt-efc/pklfiles/ABBY_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC.pkl",
+        "sha256": "de160427c3ddb29d48302e5c7d68a3d17895f42eafd2778f89e7808ec0079e0f"
+      },
+      "case": "ABBY_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC",
+      "independent_report_sha256": "6b4eb19ee2b1472e31b2a720018dc9b22189a7338e3214dc959169a2e3f6eac7",
+      "inventory_sha256": "f022e98313c21e5f9d0775948a9e649dcda55d08f83c3871a06125851497fcc3",
+      "jobs": {
+        "adapter": 62791020,
+        "build": 62790828,
+        "independent": 62791008
+      },
+      "original_metadata_only_backup": {
+        "bytes": 993761,
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/06da_pickle_reconstruction/attempt1/input_metadata/ABBY_original_metadata_only.pkl",
+        "sha256": "2db40e80e6faa0efd5b289cf08d688bf135cd1be0012d587fc0de32cef053917"
+      },
+      "publication_report_sha256": "38fd93b6d52cac592ba52da1dc0f3dce1ee232e7c491065a1aa7b9ed4a43ce45"
+    },
+    "JERC": {
+      "actual_adapter_report_sha256": "0fd535b863fb4cd9d16de356f507a585c17f4d00aef2ed98fc61d219909a0497",
+      "build_report_sha256": "7594ff059cfacadf710de8cd7b18d650eed01d12bf2d4e4cfefd9a4be3f3ebf9",
+      "canonical": {
+        "bytes": 18587881800,
+        "path": "/pscratch/sd/t/tianyihu/elm-olmt-efc/pklfiles/JERC_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC.pkl",
+        "sha256": "ea163eab87e429e6d6c7b1679332f08af0a33339a2981fe05b7b83ac75016f01"
+      },
+      "case": "JERC_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC",
+      "independent_report_sha256": "501de63d3cc27adeb5a30cf4b89c358479122cc2025347341a374056c07937ac",
+      "inventory_sha256": "c844427371f08d3456c50eb2f8217c46b8fc99b8721d565bc2db27564e5e9a63",
+      "jobs": {
+        "adapter": 62793572,
+        "build": 62793562,
+        "independent": 62793563
+      },
+      "original_metadata_only_backup": {
+        "bytes": 993761,
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/06da_pickle_reconstruction/attempt1/input_metadata/JERC_original_metadata_only.pkl",
+        "sha256": "10e312fd8e74961e6697ac5d2fce76b7ac8990a69ced36a195700781c5c43523"
+      },
+      "publication_report_sha256": "0f32808bf7e4817f3bb70ec9e8ce3b515f6d534ac7eb790ee2c767b5c0ec6989"
+    },
+    "OSBS": {
+      "actual_adapter_report_sha256": "a6ba709232bdd471cb7d2a3977f9f2621ba954ae3f2fe9e1b20d9a00e042efd7",
+      "build_report_sha256": "cd5c7a5ff11ec48d914eee23952b5095d4f10150fb4a88695560856c7a810d22",
+      "canonical": {
+        "bytes": 18587881800,
+        "path": "/pscratch/sd/t/tianyihu/elm-olmt-efc/pklfiles/OSBS_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC.pkl",
+        "sha256": "eb390d7e838d840ac0b3f90070f0b1ac9d291e141de93dd71f674948632411ec"
+      },
+      "case": "OSBS_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC",
+      "independent_report_sha256": "79f11df472a992eab9668fbe0c4c8d4e040407f411ee2a8ae95bed8e1c60e016",
+      "inventory_sha256": "a48adabc2d58537236395900105ecc28ad7233dc8127cfea850cb7e889a77223",
+      "jobs": {
+        "adapter": 62796403,
+        "build": 62796367,
+        "independent": 62796400
+      },
+      "original_metadata_only_backup": {
+        "bytes": 993761,
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/06da_pickle_reconstruction/attempt1/input_metadata/OSBS_original_metadata_only.pkl",
+        "sha256": "2c360200faa1ce1d5c35ab3da5abf47061013d2f0ea372860c0f7615b692a58c"
+      },
+      "publication_report_sha256": "3658cd562b2c01f101e9e23278b0185ba2dafeefd1d4febe38e1c7b7d09c5526"
+    },
+    "SOAP": {
+      "actual_adapter_report_sha256": "907df7a615ec3a76b0f8ff10298d96008914f39ee5e02c1b4f1480806c88ebc8",
+      "build_report_sha256": "7be857fe5d395bbc91659458293036c001d4fb2be940b3d911bc08b6586ddcb5",
+      "canonical": {
+        "bytes": 18587881833,
+        "path": "/pscratch/sd/t/tianyihu/elm-olmt-efc/pklfiles/SOAP_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC.pkl",
+        "sha256": "5e628968d8c4c0c061ddb682b8842122118917544fd8d95b917893ef0ca7af3f"
+      },
+      "case": "SOAP_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC",
+      "independent_report_sha256": "594f9ef8ec1d240ae66048a0a2780f254be7745a0bbfcf7b30225a9bfe9fe69f",
+      "inventory_sha256": "8be28a841b9565ca0606b24851381d70f05cc49df1170c777cda17aac605f6b1",
+      "jobs": {
+        "adapter": 62796520,
+        "build": 62796510,
+        "independent": 62796512
+      },
+      "original_metadata_only_backup": {
+        "bytes": 993794,
+        "path": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/06da_pickle_reconstruction/attempt1/input_metadata/SOAP_original_metadata_only.pkl",
+        "sha256": "a0ae447b33ed1fcae78bfd6ea68b6e79c8b91350962553d54e6595d519aabdf8"
+      },
+      "publication_report_sha256": "fc7637c1986b3ef5868755bcf45806b2d1ccd7aa2321947cb18055e356c51dec"
+    }
+  },
+  "status": "accepted_four_site_historical_pickle_compatibility",
+  "taxis_label_offset_hours": 1,
+  "time_mode": "legacy-ppe2-shifted"
+}

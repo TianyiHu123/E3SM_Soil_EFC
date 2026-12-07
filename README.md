@@ -222,6 +222,34 @@ external-final-branch guide](https://github.com/TianyiHu123/elm-olmt/blob/featur
 documents the member/stage interface and annual-only controls. No surrogate
 training or calibration is part of 06D.
 
+## Phase 06D-A historical pickle handoff
+
+The opt-in 06D-A amendment reconstructs the four historical manager pickle
+`output` dictionaries from the accepted member products. The canonical
+downstream inputs are
+`/pscratch/sd/t/tianyihu/elm-olmt-efc/pklfiles/<site>_ppe2_vertc_efc_l3s3_I20TRCNPRDCTCBC.pkl`
+for `ABBY`, `JERC`, `OSBS` and `SOAP`; their original metadata-only bytes are
+preserved in the amendment root under
+`input_metadata/<site>_original_metadata_only.pkl`. The matching terminal
+C/N inputs remain
+`NEON_ppe2_vertc_efc_l3s3/spinup_preprocessing/<site>/<site>_spinup_preprocessing.nc`.
+See [`log/06da_historical_pickle_reconstruction.md`](log/06da_historical_pickle_reconstruction.md)
+and [`log/06da_pickle_reconstruction_summary.json`](log/06da_pickle_reconstruction_summary.json)
+for the exact paths, checksums, jobs and independent validation.
+
+Each enriched pickle carries the original 1,024 ordered members and 18-parameter
+matrix, 37 float64 hourly `(61320,1024)` arrays, and a 61,320-entry fractional
+year `taxis`. The standalone OLMT utility applies the original PPE2 direct
+variable index and unit conversions; the actual Iter019 source adapter consumes
+GPP and SR in gC/m^2/day with model window `[720,61320)`. The legacy aggregate
+sequence includes the native hour `2017-12-31 23:00→2018-01-01 00:00`, then
+the first 61,319 accepted product hours. Its `taxis` labels are one hour later
+than the physical interval starts. The accepted member NetCDFs still contain
+their full physical 2018–2024 window and are unchanged. This convention is
+retained for original PPE2 pickle compatibility and is explicit in the 06D-A
+reports. Phase 06D's metadata-only validation remains the original production
+gate; 06D-A has its own independent all-value and consumer gates.
+
 ## Repositories
 
 Campaign: [E3SM_Soil_EFC](https://github.com/TianyiHu123/E3SM_Soil_EFC).

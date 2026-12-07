@@ -1,6 +1,6 @@
 # Operational handoff (not the campaign plan)
 
-**Updated:** 2026-12-06 (06D four-site production and compatible-output handoff accepted)
+**Updated:** 2026-12-07 (06D-A historical pickle compatibility amendment accepted)
 **Do not push.** Tianyi pushes to GitHub.
 
 ## Completed in this session
@@ -28,3 +28,43 @@ ABBY production-compatible annual-only readiness members `g00237,g00819` complet
 Use `log/06d_completion_summary.json` as the tracked compact index. Each site's `manifest/full_validation/validated_members.jsonl` maps original sample row and member ID to new 0251 terminal restart, annual coverage, historical member directory, all 37 hourly variable paths and their physical-hour coverage. The matching `spinup_preprocessing/<site>/<site>_spinup_preprocessing.nc` uses the original ordered 1..1,024 member coordinate and accepted soil1–4 C/N operator; its checksum is in the root summary and compact index. Historical dual-pool rate reconstruction was bounded to two selected members/site; the accepted 06C4 pilot remains the full 50-year hourly spinup-rate authority. The 50-year adjustment is fixed and does not establish equilibrium. Native 10+7 versus EFC 50+7 is a combined formulation-and-adjustment-duration comparison.
 
 OLMT parser fix `448cc7f6be3cfc8a75319dd406f54c41f86acb36` and campaign 06D commits are local only. The approved plan remains v0.9 at `27482eda95e9af197923aa6490b4e8140e2f3875`; no plan amendment, surrogate training, MCMC or additional model comparison was made. Owner pushes to GitHub. The chronological report lists all production/review deviations, effective resource requests and measurements. Scientific comparison, surrogate development and calibration require separate authorization.
+
+## Phase 06D-A additive historical pickle handoff
+
+The accepted 06D production summary and physical-hour member NetCDFs remain
+unchanged. Phase 06D-A enriched only the four canonical historical OLMT manager
+pickles in `/pscratch/sd/t/tianyihu/elm-olmt-efc/pklfiles/`, using original
+metadata-only bytes preserved under
+`NEON_ppe2_vertc_efc_l3s3/06da_pickle_reconstruction/attempt1/input_metadata/`.
+The standalone opt-in `reconstruct_ensemble_pickle.py` in OLMT rebuilt the
+legacy PPE2 aggregate interface from validated member inputs: 1,024 original
+members, the ordered 18-parameter design, 37 float64 `(61320,1024)` historical
+arrays and the original fractional-year taxis at each site. The accepted
+terminal C/N products are the corresponding downstream inputs.
+
+The original PPE2 aggregate uses a native hour beginning
+`2017-12-31 23:00` at array index 0 and omits the accepted final physical
+hour. Its taxis labels are one hour later than each aggregate value's physical
+interval start. The EFC native h1 tape retains that early hour, and the owner
+directed preserving original PPE2 value ordering. The accepted EFC per-variable
+NetCDFs retain their full physical 2018–2024 window. This one-hour label
+offset is explicit in the 06D-A report and in the actual Iter019 adapter
+smoke evidence; downstream prepared target coordinates inherit the legacy
+label convention.
+
+Four independent validators compared all 9,293,168,640 aggregate variable
+values against EFC source products and native first-hour records exactly, with
+zero mismatches. Original PPE2 numerical regression covered four separated
+members per site and all 37 fields exactly. The unmodified Iter019
+source-to-prepared adapter consumed each staged site pickle and its accepted
+terminal C/N file, verified all 1,024 members and 61,320 source hours, and
+matched every prepared GPP/SR value in gC/m²/day for model window
+`[720,61320)`. Shared-QOS publisher `62799913` completed `0:0` and atomically
+promoted all four after byte-identical backups, read-only preflights,
+full candidate hashes and canonical reopen checks. The 06D metadata-only
+validator remains the original production gate; the new independent validator
+is the enriched-output gate. See
+`log/06da_historical_pickle_reconstruction.md` and
+`log/06da_pickle_reconstruction_summary.json` for paths, hashes, jobs, tests
+and source-protection evidence. No surrogate snapshot, training or MCMC was
+run. Owner pushes the two final local commits after review.
