@@ -156,7 +156,7 @@ member's parameter values. See the four-site production-style config examples
 in [`configs/`](configs/) and the OLMT worktree guide at
 `examples/README_external_final_branch_ensemble.md`
 for the interface, preparation, annual-only spinup and dependent historical
-workflow. The proposed isolated production sibling is
+workflow. The isolated 06D production sibling is
 `NEON_ppe2_vertc_efc_l3s3`; the bounded 06C4 ABBY model pilot uses a separate
 `NEON_ppe2_vertc_efc_l3s3_pilot/attemptN` sibling.
 The actual `attempt1` two-member validation, including its bounded OLMT
@@ -165,8 +165,62 @@ measurements, is in
 [`log/06c4_olmt_efc_ensemble_integration.md`](log/06c4_olmt_efc_ensemble_integration.md)
 and its compact index
 [`log/06c4_pilot_validation.json`](log/06c4_pilot_validation.json).
-Full model and validation artifacts remain in the isolated scratch pilot root;
-the proposed production root has not been created.
+Full 06C4 model and validation artifacts remain in the isolated scratch pilot root.
+
+## Phase 06D production quick start and recovery
+
+The current chronological status, exact job IDs, hashes and gate results are in
+[`log/06d_efc_ensemble_production.md`](log/06d_efc_ensemble_production.md).
+The accepted four-site handoff is indexed by
+[`log/06d_completion_summary.json`](log/06d_completion_summary.json), which
+points to the independent scratch root manifest and four compatible terminal
+C/N products. All 4,096 original members and both stages passed acceptance;
+the owner has not pushed these local commits.
+The four curated production configs are `configs/<site>_ppe2_vertc_efc_l3s3.cfg` for
+ABBY, JERC, OSBS and SOAP. The original `.example.cfg` files remain accepted
+preparation evidence. The production root has direct
+`<site>/UQ/<case>/gNNNNN` member paths; it does not use the 06C4 pilot cases.
+
+Preparation is one site at a time on shared compute using
+`scripts/prepare_06d_site.py --root <production-root> --site <site>`; it invokes
+OLMT `elm_olmt_Tianyi.py --config <executed-site-cfg> --prepare-only` exactly
+once, copies full prepared pickles, and audits both cases. Do not invoke normal
+OLMT mode again on populated targets. ABBY's two annual-only readiness members
+use `scripts/stage_06d_readiness.py` and a retained shared launcher; after its
+independent `scripts/validate_06d_efc.py --mode readiness` gate passes,
+`scripts/restore_06d_full_pickle.py` restores the exact full manager pickle and
+proves which two members `--resume_strict` retains. The initial ABBY prepared
+audit parser incident and read-only retry are documented in the 06D report.
+
+After all four prepared audits pass, `scripts/submit_06d_pair.py --site <site>`
+checks each full pickle and effective six-hour regular-QOS launcher, submits the
+final job, records its ID, then submits historical with `afterok:<final-id>`.
+ABBY uses its retained `--resume_strict` final launcher; the other sites start
+fresh. Validate each completed site independently with
+`scripts/validate_06d_efc.py --mode full`, including two frozen-forcing-selected
+historical rate members from `scripts/select_06d_rate_members.py`. Only after
+full site acceptance, `scripts/preprocess_06d_cn.py` writes the compatible
+terminal 0251 soil C/N product under the new root. The four-site summary is
+published last by `scripts/summarize_06d_production.py`.
+
+For downstream processing, each accepted site's `manifest/full_validation/validated_members.jsonl`
+is ordered by original PPE2 sample row. Its `sample_row` and `member_id` map to
+the same numbered `member` row in `spinup_preprocessing/<site>/<site>_spinup_preprocessing.nc`;
+`final_terminal.elm.r` identifies the new 0251 stock source,
+`historical_run_dir` identifies the member simulation, and
+`historical_products` maps all 37 variables to paths and physical-hour coverage.
+The site `manifest/cn_summary.json` and root `manifest/production_summary.json`
+retain the accepted file hashes. These manifests are published only after the
+independent gates pass.
+
+For a final-stage failure, preserve the attempt and check completed member
+sidecars, terminal states, reader evidence and inputs before same-input
+`--resume_strict`; use OLMT `--postproc_only` when all ELM steps completed and
+only postprocessing failed. Historical model-step partial failures require
+owner review; do not use final-stage resume there. The [current OLMT
+external-final-branch guide](https://github.com/TianyiHu123/elm-olmt/blob/feature/pmcpu-efc/examples/README_external_final_branch_ensemble.md)
+documents the member/stage interface and annual-only controls. No surrogate
+training or calibration is part of 06D.
 
 ## Repositories
 

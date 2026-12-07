@@ -1,0 +1,147 @@
+{
+  "phase": "06D",
+  "accepted": true,
+  "production_root": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3",
+  "four_site_manifest": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/manifest/production_summary.json",
+  "four_site_manifest_sha256": "006bf17a7c171e47b8f13842eaa0815389ca68513e57b06f550b0a8e7e069c5e",
+  "accepted_members": 4096,
+  "accepted_member_stage_runs": 8192,
+  "spinup_member_years": 204800,
+  "historical_member_years": 28672,
+  "total_member_years": 233472,
+  "spinup_annual_intervals": 204800,
+  "historical_per_variable_products": 151552,
+  "historical_physical_member_hours": 251166720,
+  "accepted_forcing_compact_sha256": "0aaa99394e263c2111542a7e321cad0e1ae3c8caf8280a43f2e08180477df7e1",
+  "accepted_forcing_root_sha256": "a5216ec303eb1011605edb9e9314cb8c00f1f089cbb07a130c8e65fb114cdb4a",
+  "accepted_pilot_sha256": "fe7896d8c49adfecba45018085c5c1edbefd24df449194bee6ba399aeeab2aa5",
+  "original_parameter_matrix_sha256": "fc5524902e98b801f5130147779eb38f44695143b1f30e10555e7a8156905b23",
+  "original_parameter_list_sha256": "77faf93901e6cb0d7a8d8f31ed161161d573ac26f12515b36e61f979ecea87bf",
+  "olmt_parser_revision": "448cc7f6be3cfc8a75319dd406f54c41f86acb36",
+  "campaign_model_submission_revision": "7f528923447f1357e3d9548f7d79c044568e01e0",
+  "campaign_source_audit_correction_revision": "ab3eae14123919d83cd5018ac1ce961806443040",
+  "publisher_job": "62754014",
+  "cancelled_unrunnable_publisher_job": "62733880",
+  "readiness": {
+    "site": "ABBY",
+    "member_ids": [
+      "g00237",
+      "g00819"
+    ],
+    "model_job": "62720571",
+    "validator_job": "62722169",
+    "retained_in_full_final": 2
+  },
+  "sites": [
+    {
+      "site": "ABBY",
+      "accepted_members": 1024,
+      "historical_years_per_member": 7,
+      "original_branch_manifest_sha256": "7585d523423cefbfe4823d67b1e8034bab33150baf3b747950b71df29f98cb45",
+      "forcing_manifest_sha256": "6c0795a160e305bd1fc1abce124b712533073fe94ccb6042528e41de06ae5fd1",
+      "prepared_identity_sha256": "fe25e64cb0044fccaf3f080e1dc1cca5107f9ad01abcb189a27a5764acdf356a",
+      "model_jobs": {
+        "final_spinup": "62733332",
+        "historical": "62733333"
+      },
+      "validation_jobs": {
+        "full_validation": "62733778",
+        "terminal_cn": "62733787",
+        "source_after": "62754001"
+      },
+      "validated_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/ABBY/manifest/full_validation/validated_members.jsonl",
+      "validated_inventory_sha256": "f022e98313c21e5f9d0775948a9e649dcda55d08f83c3871a06125851497fcc3",
+      "validation_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/ABBY/manifest/full_validation/validation_summary.json",
+      "validation_summary_sha256": "cbd78838059bad1cc25d54c2cef84892c6796dfe3d190b25aa314c70cb0aa410",
+      "cn_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/ABBY/manifest/cn_summary.json",
+      "cn_summary_sha256": "6c32a1d203931e9dd9549c57a61b9d20a79ed15c7e8b0626f3b1686036c7bddc",
+      "terminal_cn_output": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/spinup_preprocessing/ABBY/ABBY_spinup_preprocessing.nc",
+      "terminal_cn_output_sha256": "44776e04332a18072f3eb9a201ff2df518dde321064011e3ea793a00d7f3fec2",
+      "source_before_sha256": "82dd221625b83418ced1874d76f637029bbb217ea4c7083185dcefbabb96f82e",
+      "source_after_sha256": "08dedf3b6b606a471a41bd70db1dc52497816d8dc647a388c52ce6085fb6a6d9",
+      "original_failed_source_after_job": "62733793"
+    },
+    {
+      "site": "JERC",
+      "accepted_members": 1024,
+      "historical_years_per_member": 7,
+      "original_branch_manifest_sha256": "0d19ba198b4979bbe07c799dd83c45f3b9d7fe0551d5c2c3756dbd7a3ad557ed",
+      "forcing_manifest_sha256": "cdde7bfbb88616d5998bc34e53ea8efd2e2bc7dbb2f4af22de789cabed6f0e21",
+      "prepared_identity_sha256": "3e58d7b17bfb5d4b2b3ebe6919262a317f22ffa243e8f20b7a7830a118ed6fae",
+      "model_jobs": {
+        "final_spinup": "62733338",
+        "historical": "62733339"
+      },
+      "validation_jobs": {
+        "full_validation": "62733832",
+        "terminal_cn": "62733837",
+        "source_after": "62733842"
+      },
+      "validated_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/JERC/manifest/full_validation/validated_members.jsonl",
+      "validated_inventory_sha256": "c844427371f08d3456c50eb2f8217c46b8fc99b8721d565bc2db27564e5e9a63",
+      "validation_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/JERC/manifest/full_validation/validation_summary.json",
+      "validation_summary_sha256": "63e61c59714c40746320e2f90f4d3da13b70c723d6cc2c8829ce2b345466ff39",
+      "cn_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/JERC/manifest/cn_summary.json",
+      "cn_summary_sha256": "56cb46a792f81e161f541c83ba2076cc8884c0c10bdd72d940f986b40e5d0e5d",
+      "terminal_cn_output": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/spinup_preprocessing/JERC/JERC_spinup_preprocessing.nc",
+      "terminal_cn_output_sha256": "38763176c194edf6fa1003568e129c121d9fb710d590c89a52f937ffd3b71db6",
+      "source_before_sha256": "32fd788b8af9069852b2d369cdf114359cb1de07dfaa5e3ba843eb9b20780548",
+      "source_after_sha256": "eb1852c35bcc49e20075e18c567cd75191db14b01afc5b3a1207ae9b5955778c"
+    },
+    {
+      "site": "OSBS",
+      "accepted_members": 1024,
+      "historical_years_per_member": 7,
+      "original_branch_manifest_sha256": "a632f0701cc6b13b5fc66c360d91d6332e1b23c9b8f5b2cd17a8a5526e66a438",
+      "forcing_manifest_sha256": "9e51509e9026b7c6b41c1a435db904b4afba005778c2dfa587e0361ab69ed925",
+      "prepared_identity_sha256": "bade81d9934b33e29d40bfccaa5f865b4079708e0d8974a681083a82d55dac92",
+      "model_jobs": {
+        "final_spinup": "62733342",
+        "historical": "62733343"
+      },
+      "validation_jobs": {
+        "full_validation": "62733847",
+        "terminal_cn": "62733851",
+        "source_after": "62733854"
+      },
+      "validated_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/OSBS/manifest/full_validation/validated_members.jsonl",
+      "validated_inventory_sha256": "a48adabc2d58537236395900105ecc28ad7233dc8127cfea850cb7e889a77223",
+      "validation_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/OSBS/manifest/full_validation/validation_summary.json",
+      "validation_summary_sha256": "2ad6d650069d209dc1a7c91a8724b9d10afc3b8e2ea0863a1f4cc8c5b42f92f4",
+      "cn_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/OSBS/manifest/cn_summary.json",
+      "cn_summary_sha256": "f32d4f280f92810415ecbd774d2f9c7beb3a576c1fb143e50fad7bcf1a70c9d0",
+      "terminal_cn_output": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/spinup_preprocessing/OSBS/OSBS_spinup_preprocessing.nc",
+      "terminal_cn_output_sha256": "5b51d1888f63bb805c4cf048088c41f7654ed0f3800d71a9e4a7610536c91bb1",
+      "source_before_sha256": "2614c2a4c0bedc13837d876753d5806ef8d75868a3cfe1f7f784012c5ac43363",
+      "source_after_sha256": "8cf3bc67519bafac0526dc0fad71b00d3daf3225a7bc95789b9567f96a7a8649"
+    },
+    {
+      "site": "SOAP",
+      "accepted_members": 1024,
+      "historical_years_per_member": 7,
+      "original_branch_manifest_sha256": "0c2452377e7186906b264a237ff061d15e2b623ea594e5a3e3afb53d7cba37e1",
+      "forcing_manifest_sha256": "8b979d189debc1299ea888e31d1886490eea1e6b97332c93cd6425d202526ad2",
+      "prepared_identity_sha256": "b8e06368b962feb1cd68d8662f40bde7a57def73a68a6878b1da9de529f1e085",
+      "model_jobs": {
+        "final_spinup": "62733362",
+        "historical": "62733363"
+      },
+      "validation_jobs": {
+        "full_validation": "62733856",
+        "terminal_cn": "62733858",
+        "source_after": "62733860"
+      },
+      "validated_inventory": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/SOAP/manifest/full_validation/validated_members.jsonl",
+      "validated_inventory_sha256": "8be28a841b9565ca0606b24851381d70f05cc49df1170c777cda17aac605f6b1",
+      "validation_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/SOAP/manifest/full_validation/validation_summary.json",
+      "validation_summary_sha256": "fafdbc227bc2f59280ce74cac3eaa95b3841c7fc781593d76ef4e89fe689953a",
+      "cn_summary": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/SOAP/manifest/cn_summary.json",
+      "cn_summary_sha256": "7080773991b1f85209e30426173b8ab148ea2398df6784931042a8c3c7ed2727",
+      "terminal_cn_output": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/spinup_preprocessing/SOAP/SOAP_spinup_preprocessing.nc",
+      "terminal_cn_output_sha256": "606ec2929a94d54fa9d0a42790a3469d8cbea4652300de391dcdbd1db14bbd4b",
+      "source_before_sha256": "15bd315887e07d8036e177b875b584fdd0fa4643810dbcd023d0bee1deece8e6",
+      "source_after_sha256": "5937ba5adf3fb43c0a681daa83e9bbb1b88ce8dd9f9815a7f448039eb3fa7d2e"
+    }
+  ],
+  "handoff_mapping": "For each site, validated inventory line n has original sample_row n and gNNNNN; the compatible C/N file member coordinate n uses that member new 0251 restart, while historical_products maps all 37 paths and physical hours."
+}
