@@ -109,3 +109,33 @@ unavailable. EFC features were computed from the original control stream and
 are shared across cases; they are not each case's prognostic state. Binned
 relationships are descriptive and can reflect seasonality and autocorrelation.
 No ELM job was launched. Reruns remain postponed.
+
+## Follow-up: observation x reference and paired comparison
+
+The observed GPP/SR curve in each model-state panel now uses the pointwise
+mean of the plotted cases' daily H2OSOI or TSOI as its x value before binning.
+The three model curves continue to use their own case's state. In the
+three-case package the observation x is the mean of OFF, L3, and L3S3; in the
+paired package it is the mean of OFF and L3S3. EFC predictor x values are
+already shared across cases. Each observation panel therefore has exactly
+one red dashed observation curve with median and 25th–75th percentile bars.
+The observation x method is stated on each panel and in its provenance JSON.
+
+The predictor labels now read `Rolling annual mean temperature` (`A_Y_T`),
+`Rolling annual mean drying intensity` (`SM_theta_res_Y_esm`), and
+`Rolling annual mean drying duration` (`SM_tau_Y_esm`). The original feature
+column names remain in filenames for traceability. Two self-contained figure
+packages are generated under `figures/06b2_l3s3/hydrothermal/`: `three_case/`
+and `control_vs_efc_lignin/`. The latter calls L3S3 `EFC_lignin` throughout
+its legends and titles. Each package includes its own annual layer HR and
+2 m stock figures as well as the flux curves and provenance. The prior
+top-level figures are superseded and removed after verifying both packages.
+No additional model calculation or rerun is needed for these revisions.
+
+The final render completed on the login node. Each replacement folder has
+85 PNG files, 85 PDF files, and one provenance JSON. Representative observed
+model-state and EFC predictor panels from both folders were visually checked
+after shortening the headings to prevent clipping. The three-case and paired
+provenance files each contain one observed bin-count series per GPP/SR panel
+and record their respective model-state mean reference. The obsolete 170
+top-level figure files and provenance JSON were removed after these checks.

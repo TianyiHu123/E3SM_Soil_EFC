@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ABBY three-case moisture/temperature response plots from accepted 06B2 output.
+"""ABBY moisture/temperature response plots from accepted 06B2 output.
 
 Reads one annual h1 file at a time, retaining only daily aggregates. No ELM jobs.
 """
@@ -31,12 +31,16 @@ NAMES = ("SR", "HR", "GPP", "NEE", "LITR3_HR", "SOIL3_HR")
 XINFO = {
     "H2OSOI": ("Model soil water", "m³ m⁻³"),
     "TSOI": ("Model soil temperature", "°C"),
-    "SM_theta_res_Y_esm": ("EFC annual-window residual moisture", "m³ m⁻³"),
-    "SM_tau_Y_esm": ("EFC annual-window moisture memory", "feature units"),
-    "A_Y_T": ("EFC annual-window temperature", "°C"),
+    "SM_theta_res_Y_esm": ("Rolling annual mean drying intensity", "m³ m⁻³"),
+    "SM_tau_Y_esm": ("Rolling annual mean drying duration", "feature units"),
+    "A_Y_T": ("Rolling annual mean temperature", "°C"),
 }
 COLORS = ("#555555", "#d87918", "#2369a8")
 LABELS = ("Control", "L3", "L3S3")
+SETS = (
+    ("three_case", (0, 1, 2), {0: "Control", 1: "L3", 2: "L3S3"}),
+    ("control_vs_efc_lignin", (0, 2), {0: "Control", 2: "EFC_lignin"}),
+)
 
 
 def clean(a):
@@ -181,20 +185,19 @@ def summary(x, y, edges, min_n=8):
     return q, counts
 
 
-def save(fig, name):
-    fig.savefig(OUT / f"{name}.png", dpi=145)
-    fig.savefig(OUT / f"{name}.pdf")
+def save(fig, out, name):
+    fig.savefig(out / f"{name}.png", dpi=145)
+    fig.savefig(out / f"{name}.pdf")
     plt.close(fig)
 
 
-def plot_curves(fluxes, states, predictors, observed, metadata):
+def plot_curves(fluxes, states, predictors, observed, selected, labels, out, metadata):
     for var in NAMES:
-        if var == "SOIL3_HR":
-            available = (0, 2)
-        else:
-            available = (0, 1, 2)
+        available = tuple(c for c in selected if var != "SOIL3_HR" or c != 1)
         for xname in XINFO:
             xdata = [s[xname] if xname in s else predictors[xname] for s in states]
+            obs_x = (np.mean(np.stack([xdata[c] for c in selected]), axis=0)
+                     if xname in ("H2OSOI", "TSOI") else predictors[xname])
             for mode in (("full", "observed") if var in observed else ("full",)):
                 for group, layers in (("shallow", range(0,5)), ("deep", range(5,10))):
                     fig, axes = plt.subplots(5, 1, figsize=(9, 13), sharex=False, constrained_layout=True)
@@ -206,7 +209,7 @@ def plot_curves(fluxes, states, predictors, observed, metadata):
                             continue
                         edges, center = bins(finite)
                         shift = (edges[1]-edges[0]) * 0.11
-                        for c in available:
+                        for pos, c in enumerate(available):
                             x = xdata[c][:, j]
                             y = fluxes[c][var]
                             if mode == "observed":
@@ -214,103 +217,120 @@ def plot_curves(fluxes, states, predictors, observed, metadata):
                                 y = np.where(mask, y, np.nan)
                             q, cnt = summary(x, y, edges)
                             good = np.isfinite(q[1])
-                            ax.errorbar(center[good] + (c-1)*shift, q[1,good],
+                            ax.errorbar(center[good] + (pos-(len(available)-1)/2)*shift, q[1,good],
                                         yerr=np.vstack((q[1,good]-q[0,good], q[2,good]-q[1,good])),
-                                        fmt="o-", ms=3.5, lw=1, capsize=2, color=COLORS[c], label=LABELS[c])
-                            metadata[f"{var}/{xname}/{mode}/L{j+1}/{LABELS[c]}"] = cnt.tolist()
+                                        fmt="o-", ms=3.5, lw=1, capsize=2, color=COLORS[c], label=labels[c])
+                            metadata[f"{var}/{xname}/{mode}/L{j+1}/{labels[c]}"] = cnt.tolist()
                         if mode == "observed":
-                            # For model-state x, each observation is paired with each case's own x.
-                            obs_cases = (0,) if xname not in ("H2OSOI", "TSOI") else available
-                            for c in obs_cases:
-                                oq, _ = summary(xdata[c][:, j], observed[var], edges)
-                                good = np.isfinite(oq[1])
-                                ax.errorbar(center[good] + (c-1)*shift, oq[1,good],
-                                            yerr=np.vstack((oq[1,good]-oq[0,good], oq[2,good]-oq[1,good])),
-                                            fmt="s--", ms=3, lw=1, capsize=2,
-                                            color="black" if len(obs_cases) == 1 else COLORS[c],
-                                            alpha=0.8, label="Obs" if len(obs_cases) == 1 else f"Obs @ {LABELS[c]} x")
+                            oq, ocnt = summary(obs_x[:, j], observed[var], edges)
+                            good = np.isfinite(oq[1])
+                            ax.errorbar(center[good], oq[1,good],
+                                        yerr=np.vstack((oq[1,good]-oq[0,good], oq[2,good]-oq[1,good])),
+                                        fmt="s--", ms=3, lw=1, capsize=2,
+                                        color="#c62828", label="Observed")
+                            metadata[f"{var}/{xname}/{mode}/L{j+1}/Observed"] = ocnt.tolist()
                         ax.set_ylabel(f"L{j+1}\ng C m⁻² d⁻¹")
                         ax.grid(alpha=0.2)
                         ax.legend(fontsize=6, ncol=3, loc="best")
                     axes[-1].set_xlabel(f"{XINFO[xname][0]} ({XINFO[xname][1]})")
-                    extra = "observation matched" if mode == "observed" else "all common days"
-                    fig.suptitle(f"ABBY {var} vs {XINFO[xname][0]} — {group} layers, {extra}\n"
-                                 "dots: median; bars: 25th–75th percentiles; bins: shared range"
-                                 + ("; L3 hourly unavailable" if var == "SOIL3_HR" else ""), fontsize=11)
-                    save(fig, f"{var}_{xname}_{mode}_{group}")
+                    comparison = "Three cases" if len(selected) == 3 else "Control vs EFC_lignin"
+                    period = "observed days" if mode == "observed" else "all common days"
+                    if var == "SOIL3_HR" and len(selected) == 3:
+                        period += "; L3 unavailable"
+                    if mode == "observed":
+                        obs_note = (f"obs x: mean of {len(selected)} model states"
+                                    if xname in ("H2OSOI", "TSOI")
+                                    else "obs x: shared EFC predictor")
+                    else:
+                        obs_note = "shared bins"
+                    fig.suptitle(f"ABBY {var} vs {XINFO[xname][0]}\n"
+                                 f"{comparison} · {group} layers · {period}\n"
+                                 f"Median [25th, 75th] · {obs_note}", fontsize=10.5)
+                    save(fig, out, f"{var}_{xname}_{mode}_{group}")
 
 
-def plot_annual(layer_hr, states):
+def plot_annual(layer_hr, states, selected, labels, out):
     for xname in ("H2OSOI", "TSOI"):
         for group, layers in (("shallow", range(0,5)), ("deep", range(5,10))):
             fig, axes = plt.subplots(5, 1, figsize=(9, 12), constrained_layout=True)
             for ax, j in zip(axes, layers):
-                for c in range(3):
+                for c in selected:
                     x = np.array([np.nanmean(states[c][xname][365*y:365*(y+1), j]) for y in range(6)])
                     y = layer_hr[c][:, j]
-                    ax.plot(x, y, "o", color=COLORS[c], label=LABELS[c])
+                    ax.plot(x, y, "o", color=COLORS[c], label=labels[c])
                     for xx, yy, year in zip(x, y, YEARS):
                         ax.annotate(str(year)[2:], (xx, yy), fontsize=6, xytext=(3,3), textcoords="offset points")
                 ax.set_ylabel(f"L{j+1}\ng C m⁻² d⁻¹")
                 ax.grid(alpha=0.2)
                 ax.legend(fontsize=7, ncol=3)
             axes[-1].set_xlabel(f"Annual mean {XINFO[xname][0]} ({XINFO[xname][1]})")
-            fig.suptitle(f"ABBY layer total HR vs {XINFO[xname][0]} — {group}\n"
+            comparison = "three cases" if len(selected) == 3 else "Control vs EFC_lignin"
+            fig.suptitle(f"ABBY {comparison}: layer total HR vs {XINFO[xname][0]} — {group}\n"
                          "Six annual means per case; labels are year suffixes", fontsize=11)
-            save(fig, f"HR_vr_annual_{xname}_{group}")
+            save(fig, out, f"HR_vr_annual_{xname}_{group}")
 
 
-def plot_stocks(stocks):
+def plot_stocks(stocks, selected, labels, out):
     obs = json.loads(SOIL_OBS.read_text())
     fig, axes = plt.subplots(2, 2, figsize=(13, 7), sharex="col", constrained_layout=True)
     for row, (kind, unit, key) in enumerate(zip(("C", "N"), ("g C m⁻²", "g N m⁻²"),
                                                 ("TOTSOMC_gC_m2", "TOTSOMN_gN_m2"))):
         for col, ax in enumerate(axes[row]):
-            for c in range(3):
-                ax.plot(YEARS, stocks[c][kind], "o-", label=LABELS[c], color=COLORS[c])
+            for c in selected:
+                ax.plot(YEARS, stocks[c][kind], "o-", label=labels[c], color=COLORS[c])
             if col == 0:
-                ax.axhline(obs[key], ls="--", color="black", lw=1.4, label="NEON observed")
+                ax.axhline(obs[key], ls="--", color="#c62828", lw=1.4, label="NEON observed")
             ax.set_title("Absolute comparison" if col == 0 else "Model range close-up")
             ax.set_ylabel(f"Soil {kind}, 0–2 m ({unit})")
             ax.grid(alpha=0.2)
             ax.legend(fontsize=8, ncol=4)
     for ax in axes[-1]:
         ax.set_xlabel("Averaging year (annual h0)")
-    fig.suptitle("ABBY depth-matched soil stocks; soil1–4 pools with partial-layer integration")
-    save(fig, "soil_CN_2m_annual")
+    comparison = "three cases" if len(selected) == 3 else "Control vs EFC_lignin"
+    fig.suptitle(f"ABBY {comparison}: depth-matched soil stocks; soil1–4 pools with partial-layer integration")
+    save(fig, out, "soil_CN_2m_annual")
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
     fluxes, states, stocks, layer_hr = [], [], [], []
-    meta = {"case_daily_coverage": {}, "bin_counts": {}, "source_notes":
-            "Daily h1 integrals; observed days from release_0002; EFC annual-window features from original control attempt3."}
+    coverage = {}
     for c, (label, run, case, _) in enumerate(CASES_3):
         flux, state, cover = read_daily(run, case)
         stock, hr = read_annual(run, case)
         fluxes.append(flux); states.append(state); stocks.append(stock); layer_hr.append(hr)
-        meta["case_daily_coverage"][label] = cover
+        coverage[label] = cover
         print(label, cover, flush=True)
     predictors = read_predictors()
     observed = read_obs()
-    meta["observation_skill"] = {}
+    skill = {}
     for var, obs in observed.items():
-        meta["observation_skill"][var] = {}
+        skill[var] = {}
         for c, label in enumerate(LABELS):
             model = fluxes[c][var]
             ok = np.isfinite(obs) & np.isfinite(model)
             err = model[ok] - obs[ok]
-            meta["observation_skill"][var][label] = {
+            skill[var][label] = {
                 "n_days": int(np.sum(ok)),
                 "bias_gC_m2_day": float(np.mean(err)),
                 "mae_gC_m2_day": float(np.mean(np.abs(err))),
                 "rmse_gC_m2_day": float(np.sqrt(np.mean(err**2))),
             }
-    plot_curves(fluxes, states, predictors, observed, meta["bin_counts"])
-    plot_annual(layer_hr, states)
-    plot_stocks(stocks)
-    (OUT / "provenance.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print("Figures saved to", OUT, flush=True)
+    for folder, selected, labels in SETS:
+        out = OUT / folder
+        out.mkdir(parents=True, exist_ok=True)
+        meta = {
+            "case_daily_coverage": {labels[c]: coverage[CASES_3[c][0]] for c in selected},
+            "observation_skill": {v: {labels[c]: skill[v][LABELS[c]] for c in selected} for v in observed},
+            "observation_x": ("mean of " + ", ".join(labels[c] for c in selected)
+                              + " model states for H2OSOI/TSOI; shared original-control EFC predictor for other x variables"),
+            "source_notes": "Daily h1 integrals; observed days from release_0002; EFC rolling annual features from original control attempt3.",
+            "bin_counts": {},
+        }
+        plot_curves(fluxes, states, predictors, observed, selected, labels, out, meta["bin_counts"])
+        plot_annual(layer_hr, states, selected, labels, out)
+        plot_stocks(stocks, selected, labels, out)
+        (out / "provenance.json").write_text(json.dumps(meta, indent=2) + "\n")
+        print("Figures saved to", out, flush=True)
 
 
 if __name__ == "__main__":
