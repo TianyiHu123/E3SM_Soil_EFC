@@ -1,0 +1,9 @@
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 128/1024
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 256/1024
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 384/1024
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 512/1024
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 640/1024
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 768/1024
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 896/1024
+OSBS NEON_ppe2_vertc_efc_l3s3: scored 1024/1024
+{"site": "OSBS", "ensemble": "NEON_ppe2_vertc_efc_l3s3", "top5": ["g00331", "g00375", "g00641", "g00805", "g00210"]}

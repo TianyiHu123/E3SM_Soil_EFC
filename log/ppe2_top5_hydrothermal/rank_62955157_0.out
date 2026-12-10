@@ -1,0 +1,9 @@
+ABBY NEON_ppe2_vertc: scored 128/1024
+ABBY NEON_ppe2_vertc: scored 256/1024
+ABBY NEON_ppe2_vertc: scored 384/1024
+ABBY NEON_ppe2_vertc: scored 512/1024
+ABBY NEON_ppe2_vertc: scored 640/1024
+ABBY NEON_ppe2_vertc: scored 768/1024
+ABBY NEON_ppe2_vertc: scored 896/1024
+ABBY NEON_ppe2_vertc: scored 1024/1024
+{"site": "ABBY", "ensemble": "NEON_ppe2_vertc", "top5": ["g00637", "g00454", "g00506", "g00187", "g00673"]}

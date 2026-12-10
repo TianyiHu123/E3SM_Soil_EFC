@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/scripts/rank_ppe2_hydrothermal.py", line 246, in <module>
+    main()
+  File "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/scripts/rank_ppe2_hydrothermal.py", line 241, in main
+    result = rank_site_ensemble(site, ensemble)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/scripts/rank_ppe2_hydrothermal.py", line 187, in rank_site_ensemble
+    raise ValueError(f"{site} {ensemble}: fewer than five eligible members")
+ValueError: ABBY NEON_ppe2_vertc_efc_l3s3: fewer than five eligible members
+srun: error: nid004135: task 0: Exited with exit code 1
+srun: Terminating StepId=62955163.0

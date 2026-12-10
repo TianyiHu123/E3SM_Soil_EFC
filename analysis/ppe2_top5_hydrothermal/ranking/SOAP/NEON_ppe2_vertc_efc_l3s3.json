@@ -1,0 +1,111 @@
+{
+  "eligible_members": 1024,
+  "ensemble": "NEON_ppe2_vertc_efc_l3s3",
+  "excluded_members": {},
+  "methods": {
+    "cn": "r.T @ inv(observation_log_covariance[cv=0.3]) @ r, r=ln(observed_depth_stock)-ln(model_depth_stock); no surrogate or depth-estimator bias/covariance",
+    "flux": "sqrt(mean((model_daily_integral - released_daily_observation)^2)) on all eligible observed days; require all model days",
+    "ranking": "ordinal 1-based ranks for GPP, SR, joint C/N within each site and ensemble; sum; ties by GPP RMSE, SR RMSE, C/N q, member ID"
+  },
+  "observations": {
+    "cn_observation_cv": 0.3,
+    "cn_observation_log_covariance": [
+      [
+        0.08617769624105233,
+        0.0
+      ],
+      [
+        0.0,
+        0.08617769624105233
+      ]
+    ],
+    "effective_depth_m": 2.13,
+    "gpp_days": 183,
+    "gpp_field": "GPP_gated",
+    "observation_release": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc/observation_products/release_0003",
+    "observed_cn": [
+      20195.272135546555,
+      1492.5166377125506
+    ],
+    "release_manifest_sha256": "599b3151e07e8904d3dcdeed698be559186011d97d005772b2f7e5f979474f60",
+    "sr_days": 1068,
+    "sr_field": "SR"
+  },
+  "period": "2019-01-01/2024-12-31",
+  "schema": "ppe2-top5-hydrothermal-ranking-v1",
+  "score_table": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ctrlvertc_efc/analysis/ppe2_top5_hydrothermal/ranking/SOAP/NEON_ppe2_vertc_efc_l3s3.csv",
+  "site": "SOAP",
+  "spinup_file": "/pscratch/sd/t/tianyihu/E3SM_out/SOIL_project/NEON_ppe2_vertc_efc_l3s3/spinup_preprocessing/SOAP/SOAP_spinup_preprocessing.nc",
+  "top5": [
+    {
+      "cn_joint_log_q": 0.5337816307829983,
+      "cn_rank": 29,
+      "gpp_rank": 312,
+      "gpp_rmse_gC_m2_day": 7.928105851433466,
+      "member_id": "g00598",
+      "overall_rank": 1,
+      "rank_sum": 458,
+      "sample_row": 598,
+      "spinup_carbon_gC_m2": 16870.43354923912,
+      "spinup_nitrogen_gN_m2": 1677.4234171614037,
+      "sr_rank": 117,
+      "sr_rmse_gC_m2_day": 6.755382995895632
+    },
+    {
+      "cn_joint_log_q": 1.1922864633905133,
+      "cn_rank": 141,
+      "gpp_rank": 286,
+      "gpp_rmse_gC_m2_day": 7.772930222343615,
+      "member_id": "g00334",
+      "overall_rank": 2,
+      "rank_sum": 586,
+      "sample_row": 334,
+      "spinup_carbon_gC_m2": 14673.103607455037,
+      "spinup_nitrogen_gN_m2": 1453.2330305231358,
+      "sr_rank": 159,
+      "sr_rmse_gC_m2_day": 6.819824676187745
+    },
+    {
+      "cn_joint_log_q": 0.49468617749334853,
+      "cn_rank": 13,
+      "gpp_rank": 261,
+      "gpp_rmse_gC_m2_day": 7.624974143242969,
+      "member_id": "g00403",
+      "overall_rank": 3,
+      "rank_sum": 627,
+      "sample_row": 403,
+      "spinup_carbon_gC_m2": 18474.425507151922,
+      "spinup_nitrogen_gN_m2": 1798.117815255934,
+      "sr_rank": 353,
+      "sr_rmse_gC_m2_day": 6.980378818592436
+    },
+    {
+      "cn_joint_log_q": 0.9953106852774481,
+      "cn_rank": 120,
+      "gpp_rank": 203,
+      "gpp_rmse_gC_m2_day": 7.270859779327167,
+      "member_id": "g00314",
+      "overall_rank": 4,
+      "rank_sum": 637,
+      "sample_row": 314,
+      "spinup_carbon_gC_m2": 20206.812685425357,
+      "spinup_nitrogen_gN_m2": 2000.374530901753,
+      "sr_rank": 314,
+      "sr_rmse_gC_m2_day": 6.947902114195172
+    },
+    {
+      "cn_joint_log_q": 0.5891297475103513,
+      "cn_rank": 48,
+      "gpp_rank": 472,
+      "gpp_rmse_gC_m2_day": 8.730138927340581,
+      "member_id": "g00524",
+      "overall_rank": 5,
+      "rank_sum": 640,
+      "sample_row": 524,
+      "spinup_carbon_gC_m2": 16357.150919232572,
+      "spinup_nitrogen_gN_m2": 1616.218588555017,
+      "sr_rank": 120,
+      "sr_rmse_gC_m2_day": 6.764493957210546
+    }
+  ]
+}
